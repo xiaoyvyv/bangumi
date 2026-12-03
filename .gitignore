@@ -35,9 +35,9 @@ captures
 /actions-runner/
 /internal/SniShaper/
 /internal/bgm-ktor-client/
-/internal/pixiv/pixiv-client/
+/internal/open-api/pixiv/pixiv-client/
 /android/release/
-/internal/pixiv/ProjectU/
+/internal/open-api/pixiv/ProjectU/
 /shared/core-native/native/CubismSdkForNative-5-r.5/
 /shared/core-native/src/cpp/build_arm64/
 /shared/core-native/src/cpp/build_ios_dev/
