@@ -5,7 +5,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalHapticFeedback
 import com.multiplatform.webview.cookie.WebViewCookieManager
 import com.xiaoyv.bangumi.shared.data.api.client.cookie.WorkflowCookiesStorage
@@ -44,7 +45,7 @@ import org.koin.compose.koinInject
  * 全自动接入 UI 模块基建，无需传入任何回调参数：
  * - [LocalActionHandler]（剪贴板、浏览器、第三方应用、应用内网页、图片画廊、分享）
  * - [LocalPopupTipState]（Toast 提示）
- * - [LocalClipboardManager]（读取剪贴板）
+ * - [LocalClipboard]（读取剪贴板）
  * - [LocalHapticFeedback]（震动/触觉反馈）
  * - 默认 M3 二次确认对话框、文本输入对话框与列表选择对话框（[WorkflowConfirmAlertDialog] / [WorkflowInputAlertDialog] / [WorkflowSelectAlertDialog]）
  *
@@ -58,14 +59,14 @@ fun WorkflowSideEffectHost(
 ) {
     val actionHandler = LocalActionHandler.current
     val popupTipState = LocalPopupTipState.current
-    val clipboardManager = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
     val hapticFeedback = LocalHapticFeedback.current
 
     WorkflowSideEffectHost(
         hostState = hostState,
         onShowToast = { message -> popupTipState.showToast(message) },
         onWriteClipboard = actionHandler::copyContent,
-        onReadClipboard = { clipboardManager.getText()?.text },
+        onReadClipboard = { clipboard.getClipEntry()?.readWorkflowClipboardText() },
         onOpenExternalUrl = actionHandler::openInBrowser,
         onOpenExternalApp = { uri, fallbackUrl ->
             val url = if (fallbackUrl.isNullOrBlank()) uri else fallbackUrl
@@ -107,6 +108,8 @@ fun WorkflowSideEffectHost(
         modifier = modifier,
     )
 }
+
+internal expect fun ClipEntry.readWorkflowClipboardText(): String?
 
 /**
  * 工作流 SideEffect 宿主容器（纯回调版本）。

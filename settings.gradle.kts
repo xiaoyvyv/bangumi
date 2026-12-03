@@ -13,7 +13,6 @@ pluginManagement {
         }
         mavenCentral()
         gradlePluginPortal()
-        maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
     }
 }
 
@@ -29,7 +28,6 @@ dependencyResolutionManagement {
         mavenCentral()
         mavenLocal()
         maven("https://jogamp.org/deployment/maven")
-        maven("https://maven.pkg.jetbrains.space/public/p/compose/dev")
         maven("https://maven.aliyun.com/repository/public")
         maven("https://jitpack.io")
     }

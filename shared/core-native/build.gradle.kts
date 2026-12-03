@@ -1,7 +1,4 @@
-@file:OptIn(ExperimentalKotlinGradlePluginApi::class)
-
 import org.gradle.jvm.tasks.Jar
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 val appVersionCode = providers.gradleProperty("appVersionCode").get()
@@ -9,12 +6,20 @@ val appVersionName = providers.gradleProperty("appVersionName").get()
 
 plugins {
     id("bgm.library")
-    id("bgm.native")
-    id("app.cash.sqldelight") version "2.3.2"
+    id("bgm.native") apply false
+    id("app.cash.sqldelight") version "2.4.1"
     alias(libs.plugins.googleKsp)
 }
 
+if (providers.gradleProperty("enableIos").map { it.toBoolean() }.orElse(false).get()) {
+    pluginManager.apply("bgm.native")
+}
+
 kotlin {
+    val enableIos = providers.gradleProperty("enableIos")
+        .map { it.toBoolean() }
+        .orElse(false)
+
     android {
         namespace = "com.xiaoyv.bangumi.shared.libnative"
     }
@@ -25,24 +30,22 @@ kotlin {
         }
     }
 
-    cocoapods {
-        pod("libavif")
-    }
-
-    listOf(
-        iosArm64(),
-        iosSimulatorArm64()
-    ).forEach { iosTarget ->
-        iosTarget.compilations.getByName("main") {
-            val myInterop = cinterops.create("myInterop") {
-                defFile(project.file("src/iosMain/cinterop/BridgeSwift.def"))
-                includeDirs(project.file("headers"))
-            }
-            val live2dInterop = cinterops.create("live2d") {
-                defFile(project.file("src/iosMain/cinterop/live2d.def"))
-                includeDirs(project.file("src/cpp"))
-                val targetDir = if (iosTarget.name.contains("Simulator")) "iphonesimulator" else "iphoneos"
-                extraOpts("-libraryPath", project.file("src/iosMain/libs/$targetDir").absolutePath)
+    if (enableIos.get()) {
+        listOf(
+            iosArm64(),
+            iosSimulatorArm64()
+        ).forEach { iosTarget ->
+            iosTarget.compilations.getByName("main") {
+                val myInterop = cinterops.create("myInterop") {
+                    defFile(project.file("src/iosMain/cinterop/BridgeSwift.def"))
+                    includeDirs(project.file("headers"))
+                }
+                val live2dInterop = cinterops.create("live2d") {
+                    defFile(project.file("src/iosMain/cinterop/live2d.def"))
+                    includeDirs(project.file("src/cpp"))
+                    val targetDir = if (iosTarget.name.contains("Simulator")) "iphonesimulator" else "iphoneos"
+                    extraOpts("-libraryPath", project.file("src/iosMain/libs/$targetDir").absolutePath)
+                }
             }
         }
     }
@@ -54,9 +57,11 @@ kotlin {
             implementation(libs.conscrypt.android)
         }
 
-        iosMain.dependencies {
-            implementation(libs.sqldelight.native.driver)
-            implementation(libs.ktor.client.darwin)
+        if (enableIos.get()) {
+            iosMain.dependencies {
+                implementation(libs.sqldelight.native.driver)
+                implementation(libs.ktor.client.darwin)
+            }
         }
 
         jvmMain.dependencies {

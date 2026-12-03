@@ -20,7 +20,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.SecondaryScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -217,7 +217,7 @@ private fun WorkflowsScreenContent(
                         if (isHeightBounded) Modifier.weight(1.2f) else Modifier.height(320.dp),
                     ),
             ) {
-                ScrollableTabRow(
+                SecondaryScrollableTabRow(
                     selectedTabIndex = selectedCategory.ordinal,
                     edgePadding = ContentMargin,
                     divider = { HorizontalDivider() },

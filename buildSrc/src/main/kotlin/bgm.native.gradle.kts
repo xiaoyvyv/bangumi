@@ -13,6 +13,7 @@ kotlin {
         version = "1.0.0"
         summary = "Some description for the Shared Module"
         homepage = "Link to the Shared Module homepage"
+        pod("libavif")
 
         ios.deploymentTarget = "15"
     }

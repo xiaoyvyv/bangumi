@@ -9,7 +9,7 @@ package com.xiaoyv.bangumi.shared.data.constant
 object WebConstant {
     const val APP_ID = "bgm285565606da641d78"
     const val APP_SECRET = "2f6af7bc16f05f70537ec24076164d5c"
-    const val APP_CALLBACK = "http://localhost/callback"
+    const val APP_CALLBACK = "bangumi-cmp://"
     const val URL_BASE_NEXT_API = "https://next.bgm.tv/"
     const val URL_BASE_APP_API = "https://api.xiaoyv.com.cn/"
     const val URL_BASE_API_DOUBAN = "https://frodo.douban.com/"
