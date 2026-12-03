@@ -4,6 +4,8 @@ import androidx.compose.runtime.Immutable
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_unknown
 import com.xiaoyv.bangumi.shared.core.types.CareerType
+import com.xiaoyv.bangumi.shared.core.types.CharacterType
+import com.xiaoyv.bangumi.shared.core.types.PersonType
 import com.xiaoyv.bangumi.shared.core.types.MonoType
 import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeDateLong
 import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeList
@@ -28,7 +30,7 @@ data class ComposeMono(
     @SerialName("updatedAt") val updatedAt: SerializeDateLong = 0,
     @SerialName("collectedAt") val collectedAt: SerializeDateLong = 0,
     @SerialName("collects") val collects: Int = 0,
-    @SerialName("redirect") val redirect: Int = 0,
+    @SerialName("redirect") val redirect: Long = 0,
     @SerialName("summary") val summary: String = "",
 
     /**
@@ -39,7 +41,7 @@ data class ComposeMono(
     /**
      * Only for person
      */
-    @SerialName("type") val type: Int = 0,
+    @SerialName("type") @PersonType val type: Int = PersonType.UNKNOWN,
 
     /**
      * Only for person
@@ -52,7 +54,7 @@ data class ComposeMono(
     /**
      * Only for character
      */
-    @SerialName("role") val role: Int = 0,
+    @SerialName("role") @CharacterType val role: Int = CharacterType.UNKNOWN,
 
     /**
      * 本地内容扩展

@@ -20,7 +20,7 @@ import kotlinx.serialization.Serializable
 data class ComposeSubjectInterest(
     @SerialName("comment") val comment: String = "",
     @SerialName("epStatus") val epStatus: Int = 0,
-    @SerialName("id") val id: Int = 0,
+    @SerialName("id") val id: Long = 0,
     @SerialName("private") val isPrivate: Boolean = false,
     @SerialName("rate") val rate: Int = 0,
     @SerialName("tags") val tags: SerializeList<String> = persistentListOf(),

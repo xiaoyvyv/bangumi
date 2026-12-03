@@ -52,6 +52,7 @@ data class ComposeBlogDisplay(
 }
 
 
+@Immutable
 @Serializable
 data class ComposeBlogEntry(
     @SerialName("createdAt") val createdAt: SerializeDateLong = 0,

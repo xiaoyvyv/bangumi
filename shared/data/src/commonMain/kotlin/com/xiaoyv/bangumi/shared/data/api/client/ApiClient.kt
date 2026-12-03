@@ -40,6 +40,7 @@ import com.xiaoyv.bangumi.shared.data.api.next.TerminalApi
 import com.xiaoyv.bangumi.shared.data.api.next.TimelineApi
 import com.xiaoyv.bangumi.shared.data.api.next.TopicApi
 import com.xiaoyv.bangumi.shared.data.api.next.UserApi
+import com.xiaoyv.bangumi.shared.data.api.next.WikiApi
 import com.xiaoyv.bangumi.shared.data.api.next.createBlogApi
 import com.xiaoyv.bangumi.shared.data.api.next.createCharacterApi
 import com.xiaoyv.bangumi.shared.data.api.next.createCollectionApi
@@ -55,6 +56,7 @@ import com.xiaoyv.bangumi.shared.data.api.next.createTerminalApi
 import com.xiaoyv.bangumi.shared.data.api.next.createTimelineApi
 import com.xiaoyv.bangumi.shared.data.api.next.createTopicApi
 import com.xiaoyv.bangumi.shared.data.api.next.createUserApi
+import com.xiaoyv.bangumi.shared.data.api.next.createWikiApi
 import com.xiaoyv.bangumi.shared.data.api.pixiv.PixivAjaxApi
 import com.xiaoyv.bangumi.shared.data.api.pixiv.PixivApi
 import com.xiaoyv.bangumi.shared.data.api.pixiv.createPixivAjaxApi
@@ -183,6 +185,7 @@ class ApiClient(
 
     val nextRelationshipApi by lazy { nextApiKtorfit.createRelationshipApi() }
     val nextUserApi by lazy { nextApiKtorfit.createUserApi() }
+    val nextWikiApi by lazy { nextApiKtorfit.createWikiApi() }
     val nextGroupApi by lazy { nextApiKtorfit.createGroupApi() }
     val nextHomeApi by lazy { nextApiKtorfit.createHomeApi() }
     val nextCharacterApi by lazy { nextApiKtorfit.createCharacterApi() }
@@ -224,6 +227,7 @@ class ApiClient(
     suspend fun <R> requestNextHomeApi(block: suspend HomeApi.() -> R) = requestApi(nextHomeApi, block = block)
     suspend fun <R> requestNextGroupApi(block: suspend GroupApi.() -> R) = requestApi(nextGroupApi, block = block)
     suspend fun <R> requestNextUserApi(block: suspend UserApi.() -> R) = requestApi(nextUserApi, block = block)
+    suspend fun <R> requestNextWikiApi(block: suspend WikiApi.() -> R) = requestApi(nextWikiApi, block = block)
     suspend fun <R> requestNextRelationshipApi(block: suspend RelationshipApi.() -> R) = requestApi(nextRelationshipApi, block = block)
     suspend fun <R> requestNextCharacterApi(block: suspend CharacterApi.() -> R) = requestApi(nextCharacterApi, block = block)
     suspend fun <R> requestNextSubjectApi(block: suspend SubjectApi.() -> R) = requestApi(nextSubjectApi, block = block)

@@ -12,7 +12,7 @@ data class ComposeIndexStats(
     @SerialName("episode") val episode: Int = 0,
     @SerialName("groupTopic") val groupTopic: Int = 0,
     @SerialName("person") val person: Int = 0,
-    @SerialName("subject") val subject: StatsSubject = StatsSubject(),
+    @SerialName("subject") val subject: StatsSubject = StatsSubject.Empty,
     @SerialName("subjectTopic") val subjectTopic: Int = 0,
 ) {
     @Immutable
@@ -23,5 +23,13 @@ data class ComposeIndexStats(
         @SerialName("game") val game: Int = 0,
         @SerialName("music") val music: Int = 0,
         @SerialName("real") val real: Int = 0,
-    )
+    ) {
+        companion object {
+            val Empty = StatsSubject()
+        }
+    }
+
+    companion object {
+        val Empty = ComposeIndexStats()
+    }
 }

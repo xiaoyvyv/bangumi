@@ -19,11 +19,18 @@ data class ComposePage<T>(
     @SerialName("total") val total: Int = 0,
 )
 
+/**
+ * 转换分页数据，并保留分页信息。
+ *
+ * @param transform 每条数据的转换函数
+ * @return 包含转换后数据的分页结果
+ */
 fun <T, R> ComposePage<T>.transform(transform: (T) -> R): ComposePage<R> {
     return ComposePage(
         result = result.map(transform),
         limit = limit,
         offset = offset,
+        total = total,
     )
 }
 

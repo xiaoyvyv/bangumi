@@ -13,16 +13,46 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNames
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonPrimitive
 
+/**
+ * 条目信息框中的字段。
+ *
+ * @param key 字段名称
+ * @param value 字段原始值；兼容数组、字符串等历史格式
+ */
 @Immutable
 @Serializable
 data class ComposeInfobox(
-    @SerialName("key") val key: String? = null,
-    @SerialName("value") @JsonNames("values", "value") @Serializable(JsonElementSerializer::class) val value: JsonElement? = null,
+    @SerialName("key") val key: String = "",
+    @SerialName("value") @JsonNames("values", "value") @Serializable(JsonElementSerializer::class) val value: JsonElement = JsonNull,
 ) {
+    companion object {
+        val Empty = ComposeInfobox()
+    }
+
+    /**
+     * 按最新 API 的信息框值结构读取字段内容。
+     */
+    val values: List<ComposeInfoboxValue>
+        get() = when (value) {
+            is JsonArray -> value.mapNotNull { entry ->
+                when (entry) {
+                    is JsonObject -> ComposeInfoboxValue(
+                        key = (entry["k"] as? JsonPrimitive)?.contentOrNull.orEmpty(),
+                        value = (entry["v"] as? JsonPrimitive)?.contentOrNull.orEmpty(),
+                    )
+                    is JsonPrimitive -> entry.contentOrNull?.let { ComposeInfoboxValue(value = it) }
+                    else -> null
+                }
+            }
+            is JsonPrimitive -> value.contentOrNull?.let { listOf(ComposeInfoboxValue(value = it)) }.orEmpty()
+            else -> emptyList()
+        }
+
     val displayInfo: String
         get() = "$key：$displayValue"
 
@@ -39,6 +69,23 @@ data class ComposeInfobox(
 
             else -> value.toString()
         }
+}
+
+/**
+ * 信息框字段中的单个值。
+ *
+ * @param key 子字段名称
+ * @param value 子字段内容
+ */
+@Immutable
+@Serializable
+data class ComposeInfoboxValue(
+    @SerialName("k") val key: String = "",
+    @SerialName("v") val value: String = "",
+) {
+    companion object {
+        val Empty = ComposeInfoboxValue()
+    }
 }
 
 /**

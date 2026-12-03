@@ -6,6 +6,16 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 
+/**
+ * 向目录添加关联内容的请求。
+ *
+ * @param cat 关联内容的类型
+ * @param sid 关联内容的 ID
+ * @param order 排序
+ * @param comment 说明
+ * @param award 奖项说明
+ * @param displayName 本地显示名称，不参与请求序列化
+ */
 @Serializable
 @Immutable
 data class IndexCreateParam(

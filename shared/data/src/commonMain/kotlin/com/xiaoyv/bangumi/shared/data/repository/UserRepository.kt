@@ -10,7 +10,7 @@ import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeMap
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.NextWebLoginParam
 import com.xiaoyv.bangumi.shared.data.model.request.list.user.ListUserParam
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeAuthToken
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeEmptyBody
+import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeReportResult
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeFriend
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposePage
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeUnRead
@@ -94,5 +94,5 @@ interface UserRepository {
 
     suspend fun submitDeleteMessage(ids: SerializeList<Long>): Result<Unit>
 
-    suspend fun submitReport(id: Long, @ReportType type: Int, @ReportReason reason: Int, comment: String): Result<ComposeEmptyBody>
+    suspend fun submitReport(id: Long, @ReportType type: Int, @ReportReason reason: Int, comment: String): Result<ComposeReportResult>
 }

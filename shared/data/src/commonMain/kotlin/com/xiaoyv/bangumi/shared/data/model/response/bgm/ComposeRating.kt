@@ -7,6 +7,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonPrimitive
 
@@ -21,7 +22,7 @@ data class ComposeRating(
      * private api 结构为 list
      * public  api 结构为 map
      */
-    @SerialName("count") @Serializable(JsonElementSerializer::class) val element: JsonElement? = null,
+    @SerialName("count") @Serializable(JsonElementSerializer::class) val element: JsonElement = JsonNull,
 ) {
 
     val count: List<Int>

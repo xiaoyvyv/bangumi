@@ -9,6 +9,10 @@ import com.xiaoyv.bangumi.shared.core.utils.fetchAllPages
 import com.xiaoyv.bangumi.shared.core.utils.toApiPage
 import com.xiaoyv.bangumi.shared.data.api.client.ApiClient
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.CreateCommentParam
+import com.xiaoyv.bangumi.shared.data.model.request.bgm.SearchCharacterFilter
+import com.xiaoyv.bangumi.shared.data.model.request.bgm.SearchCharacterParam
+import com.xiaoyv.bangumi.shared.data.model.request.bgm.SearchPersonFilter
+import com.xiaoyv.bangumi.shared.data.model.request.bgm.SearchPersonParam
 import com.xiaoyv.bangumi.shared.data.model.request.list.mono.ListMonoParam
 import com.xiaoyv.bangumi.shared.data.model.request.list.mono.ListPersonCastParam
 import com.xiaoyv.bangumi.shared.data.model.response.base.ComposeId
@@ -182,7 +186,10 @@ class MonoRepositoryImpl(
 
             ListMonoType.SEARCH_CHARACTER -> client.requestNextSearchApi {
                 searchCharacters(
-                    searchCharacter = param.search,
+                    searchCharacter = SearchCharacterParam(
+                        keyword = param.search.keyword,
+                        filter = SearchCharacterFilter(nsfw = param.search.filter.nsfw),
+                    ),
                     offset = offset,
                     limit = limit
                 ).result.map { ComposeMonoDisplay(type = MonoType.CHARACTER, info = ComposeMonoInfo(mono = it)) }
@@ -191,7 +198,10 @@ class MonoRepositoryImpl(
 
             ListMonoType.SEARCH_PERSON -> client.requestNextSearchApi {
                 searchPersons(
-                    searchPerson = param.search,
+                    searchPerson = SearchPersonParam(
+                        keyword = param.search.keyword,
+                        filter = SearchPersonFilter(career = param.search.filter.career),
+                    ),
                     offset = offset,
                     limit = limit
                 ).result.map { ComposeMonoDisplay(type = MonoType.PERSON, info = ComposeMonoInfo(mono = it)) }

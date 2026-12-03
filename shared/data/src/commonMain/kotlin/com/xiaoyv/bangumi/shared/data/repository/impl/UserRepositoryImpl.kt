@@ -15,12 +15,15 @@ import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeList
 import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeMap
 import com.xiaoyv.bangumi.shared.data.api.client.ApiClient
 import com.xiaoyv.bangumi.shared.data.manager.app.PreferenceStore
+import com.xiaoyv.bangumi.shared.data.model.request.bgm.UpdatePrivacyParam
+import com.xiaoyv.bangumi.shared.data.model.request.bgm.UpdatePrivacyPreferences
+import com.xiaoyv.bangumi.shared.data.model.request.bgm.UpdatePrivacySettings
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.ClearNoticeRequest
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.CreateReportParam
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.NextWebLoginParam
 import com.xiaoyv.bangumi.shared.data.model.request.list.user.ListUserParam
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeAuthToken
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeEmptyBody
+import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeReportResult
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeFriend
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposePage
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeUnRead
@@ -90,7 +93,7 @@ class UserRepositoryImpl(
         type: Int,
         reason: Int,
         comment: String
-    ): Result<ComposeEmptyBody> = client.requestNextUserApi {
+    ): Result<ComposeReportResult> = client.requestNextUserApi {
         createReport(CreateReportParam(id = id, type = type, reason = reason, comment = comment))
     }
 
@@ -125,7 +128,7 @@ class UserRepositoryImpl(
             ListUserType.GROUP_MEMBER -> {
                 client.nextGroupApi.getGroupMembers(
                     groupName = param.groupName,
-                    role = param.groupRole,
+                    role = param.groupRole.value,
                     limit = limit,
                     offset = offset
                 )
@@ -219,7 +222,22 @@ class UserRepositoryImpl(
     }
 
     override suspend fun submitUserPrivacy(privacy: ComposeUserPrivacy): Result<ComposeUserPrivacy> = client.requestNextUserApi {
-        patchPrivacy(privacy)
+        patchPrivacy(
+            UpdatePrivacyParam(
+                settings = UpdatePrivacySettings(
+                    privateMessage = privacy.settings.privateMessage.value,
+                    timelineReply = privacy.settings.timelineReply.value,
+                    timelineCollectReply = privacy.settings.timelineCollectReply.value,
+                    follow = privacy.settings.follow.value,
+                    mentionNotification = privacy.settings.mentionNotification.value,
+                    commentNotification = privacy.settings.commentNotification.value,
+                    friendNotification = privacy.settings.friendNotification.value,
+                ),
+                preferences = UpdatePrivacyPreferences(
+                    showNsfwSubject = privacy.preferences.showNsfwSubject.takeIf { privacy.preferences.canSetNsfwSubject },
+                ),
+            )
+        )
     }
 
     override suspend fun fetchUserNotify(unread: Boolean?): Result<List<ComposeNotice>> = client.requestNextUserApi {

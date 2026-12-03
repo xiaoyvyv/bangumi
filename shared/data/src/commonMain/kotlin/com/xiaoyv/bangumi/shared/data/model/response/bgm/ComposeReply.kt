@@ -1,11 +1,14 @@
 package com.xiaoyv.bangumi.shared.data.model.response.bgm
 
+import androidx.compose.runtime.Immutable
+
 import com.xiaoyv.bangumi.shared.core.types.CollectionType
 import com.xiaoyv.bangumi.shared.core.utils.Node
 import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeDateLong
 import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeList
 import com.xiaoyv.bangumi.shared.data.manager.bbcodeToHtml
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.reaction.ComposeReaction
+import com.xiaoyv.bangumi.shared.data.model.response.bgm.topic.ComposeTopicDetail
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.user.ComposeUser
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -18,6 +21,7 @@ private const val REPLY_STATE_NORMAL = 0
 private const val REPLY_STATE_DELETED = 6
 
 @OptIn(ExperimentalSerializationApi::class)
+@Immutable
 @Serializable
 data class ComposeReply(
     @SerialName("id") val id: Long = 0,
@@ -30,6 +34,7 @@ data class ComposeReply(
     @SerialName("mainID") val mainID: Long = 0,
     @SerialName("relatedPhotoID") val relatedPhotoID: Long = 0,
     @SerialName("relatedID") val relatedID: Long = 0,
+
     @SerialName("reactions") val reactions: SerializeList<ComposeReaction> = persistentListOf(),
     @SerialName("replies") val replies: SerializeList<ComposeReply> = persistentListOf(),
 
@@ -37,7 +42,12 @@ data class ComposeReply(
      * 条目吐槽的额外数据
      */
     @SerialName("rate") val rate: Double = 0.0,
-    @SerialName("type") @CollectionType val type: Int = CollectionType.UNKNOWN
+    @SerialName("type") @CollectionType val type: Int = CollectionType.UNKNOWN,
+
+    /**
+     * 讨论帖子所属的话题。
+     */
+    @SerialName("topic") val topic: ComposeTopicDetail = ComposeTopicDetail.Empty,
 ) : Node<ComposeReply> {
 
     fun updateCommentById(updates: Map<Long, ComposeReply>): ComposeReply {

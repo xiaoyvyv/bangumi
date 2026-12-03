@@ -1,14 +1,14 @@
 package com.xiaoyv.bangumi.shared.data.api.next
 
 import com.xiaoyv.bangumi.shared.data.marker.AppJsonApiDsl
-import com.xiaoyv.bangumi.shared.data.model.emnu.GroupFilterMode
-import com.xiaoyv.bangumi.shared.data.model.emnu.GroupMemberRole
+import com.xiaoyv.bangumi.shared.core.types.GroupFilterType
+import com.xiaoyv.bangumi.shared.core.types.GroupMemberRoleType
 import com.xiaoyv.bangumi.shared.data.model.emnu.GroupSortType
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.CreateGroupTopicRequest
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.GroupTopicFilter
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeGroup
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposePage
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeStatus
+import com.xiaoyv.bangumi.shared.data.model.response.base.ComposeId
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.topic.ComposeTopicDetail
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.user.ComposeUserDisplay
 import de.jensklingenberg.ktorfit.http.Body
@@ -22,19 +22,19 @@ interface GroupApi {
     /**
      * 创建小组话题
      *
-     * @param groupName
-     * @param createGroupTopicRequest  (optional)
+     * @param groupName 小组名称
+     * @param createGroupTopicRequest 话题标题、内容和验证令牌
      */
     @POST("p1/groups/{groupName}/topics")
     suspend fun createGroupTopic(
         @Path("groupName") groupName: String,
-        @Body createGroupTopicRequest: CreateGroupTopicRequest? = null,
-    ): ComposeStatus
+        @Body createGroupTopicRequest: CreateGroupTopicRequest,
+    ): ComposeId
 
     /**
      * 获取小组详情
      *
-     * @param groupName
+     * @param groupName 小组名称
      */
     @GET("p1/groups/{groupName}")
     suspend fun getGroup(@Path("groupName") groupName: String): ComposeGroup
@@ -42,7 +42,7 @@ interface GroupApi {
     /**
      * 获取小组成员列表
      *
-     * @param groupName
+     * @param groupName 小组名称
      * @param role  (optional)
      * @param limit  (optional, default to 20)
      * @param offset  (optional, default to 0)
@@ -50,7 +50,7 @@ interface GroupApi {
     @GET("p1/groups/{groupName}/members")
     suspend fun getGroupMembers(
         @Path("groupName") groupName: String,
-        @Query("role") role: GroupMemberRole? = null,
+        @Query("role") @GroupMemberRoleType role: Int? = null,
         @Query("limit") limit: Int? = 20,
         @Query("offset") offset: Int? = 0,
     ): ComposePage<ComposeUserDisplay>
@@ -58,7 +58,7 @@ interface GroupApi {
     /**
      * 获取小组话题列表
      *
-     * @param groupName
+     * @param groupName 小组名称
      * @param limit  (optional, default to 20)
      * @param offset  (optional, default to 0)
      */
@@ -80,7 +80,7 @@ interface GroupApi {
     @GET("p1/groups")
     suspend fun getGroups(
         @Query("sort") @GroupSortType sort: String = GroupSortType.CREATED,
-        @Query("mode") mode: GroupFilterMode? = null,
+        @Query("mode") @GroupFilterType mode: String? = null,
         @Query("limit") limit: Int? = 20,
         @Query("offset") offset: Int? = 0,
     ): ComposePage<ComposeGroup>
