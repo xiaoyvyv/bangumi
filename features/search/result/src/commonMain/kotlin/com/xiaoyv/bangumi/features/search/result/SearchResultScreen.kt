@@ -35,6 +35,8 @@ import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
 import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Search
 
 @Composable
 fun SearchResultRoute(
@@ -99,6 +101,7 @@ private fun SearchResultScreenContent(
     BgmTabHorizontalPager(
         modifier = Modifier.fillMaxSize(),
         tabs = state.tabs,
+        floating = true,
         pagerState = rememberPagerState(
             initialPage = state.tabs.indexOfFirst { it.type == state.selectedType }.coerceAtLeast(0),
             onPageChange = { index ->
@@ -146,7 +149,7 @@ private fun SearchResultTopBar(
                 },
                 content = {
                     Icon(
-                        imageVector = BgmIcons.Search,
+                        imageVector = MiuixIcons.Search,
                         contentDescription = stringResource(Res.string.global_search)
                     )
                 }

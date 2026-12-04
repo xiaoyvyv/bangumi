@@ -42,6 +42,9 @@ import com.xiaoyv.bangumi.core_resource.resources.timeline_add_publish
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Create
+import top.yukonga.miuix.kmp.icon.extended.Search
 
 @Composable
 fun TimelineRoute(
@@ -90,7 +93,7 @@ private fun TimelineScreen(
                     onNavigationClick = { onUiEvent(TimelineEvent.UI.OnNavUp) },
                     actions = {
                         IconButton(onClick = { onUiEvent(TimelineEvent.UI.OnNavScreen(Screen.SearchInput())) }) {
-                            Icon(BgmIcons.Search, contentDescription = null)
+                            Icon(MiuixIcons.Search, contentDescription = null)
                         }
                         DropMenuActionButton(
                             options = uiState.data.actions,
@@ -106,7 +109,7 @@ private fun TimelineScreen(
                 BgmFloatingActionButton(
                     onClick = { onUiEvent(TimelineEvent.UI.OnNavScreen(Screen.PublishMain(PublishPostType.TIMELINE_STATUS))) },
                 ) {
-                    Icon(BgmIcons.Create, contentDescription = stringResource(Res.string.timeline_add_publish))
+                    Icon(MiuixIcons.Create, contentDescription = stringResource(Res.string.timeline_add_publish))
                 }
             },
         ) {
@@ -131,6 +134,7 @@ private fun TimelineScreenContent(
     BgmTabHorizontalPager(
         modifier = modifier.fillMaxSize(),
         tabs = timelineTabs,
+        floating = true,
     ) {
         val cat = timelineTabs[it].type
         val username = currentUser().username

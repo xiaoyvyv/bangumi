@@ -94,6 +94,8 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Edit
 
 @Composable
 fun MonoDetailRoute(
@@ -196,7 +198,7 @@ private fun MonoDetailScreen(
                             }
                         ) {
                             Icon(
-                                imageVector = BgmIcons.Edit,
+                                imageVector = MiuixIcons.Edit,
                                 contentDescription = stringResource(Res.string.subject_action_more)
                             )
                         }

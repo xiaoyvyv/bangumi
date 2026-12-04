@@ -29,6 +29,8 @@ import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
 import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Search
 
 @Composable
 fun TagDetailRoute(
@@ -69,7 +71,7 @@ private fun TagDetailScreen(
                 actions = {
                     IconButton(onClick = { onUiEvent(TagDetailEvent.UI.OnNavScreen(Screen.SearchInput())) }) {
                         Icon(
-                            imageVector = BgmIcons.Search,
+                            imageVector = MiuixIcons.Search,
                             contentDescription = stringResource(Res.string.global_search)
                         )
                     }
@@ -100,6 +102,7 @@ private fun TagDetailScreenContent(
     BgmTabHorizontalPager(
         modifier = Modifier.fillMaxSize(),
         tabs = subjectTypeTabs,
+        floating = true,
         initialPage = subjectTypeTabs.indexOfFirst { it.type == state.type }.coerceAtLeast(0),
     ) {
         TagPageRoute(

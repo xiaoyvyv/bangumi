@@ -47,6 +47,8 @@ import com.xiaoyv.bangumi.shared.ui.view.pixiv.PixivUserProfileHeader
 import kotlinx.collections.immutable.toPersistentList
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Edit
 
 @Composable
 fun PixivUserRoute(
@@ -108,7 +110,7 @@ private fun PixivUserScreen(
                                 onClick = { onUiEvent(PixivUserEvent.UI.OnNavScreen(Screen.PixivUserEdit)) }
                             ) {
                                 Icon(
-                                    imageVector = BgmIcons.Edit,
+                                    imageVector = MiuixIcons.Edit,
                                     contentDescription = stringResource(Res.string.global_edit),
                                 )
                             }

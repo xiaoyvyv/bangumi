@@ -164,6 +164,8 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.toPersistentList
 import org.jetbrains.compose.resources.DrawableResource
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Home
 
 object TabTokens {
     const val TAB_GROUP_HOMEPAGE = "TAB_GROUP_HOT"
@@ -283,7 +285,7 @@ object TabTokens {
         Screen.Home to ComposeVectorTab(
             type = FeatureType.TYPE_HOME,
             label = Res.string.type_feature_discover,
-            icon = BgmIcons.Home
+            icon = MiuixIcons.Home
         ),
         Screen.Timeline to ComposeVectorTab(
             type = FeatureType.TYPE_TIMELINE,

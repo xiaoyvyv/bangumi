@@ -59,6 +59,8 @@ import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.view.magnet.MikanMagnetItem
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Search
 
 @Composable
 fun GardenRoute(
@@ -176,7 +178,7 @@ private fun GardenScreenContent(
                     }
                 ) {
                     Icon(
-                        imageVector = BgmIcons.Search,
+                        imageVector = MiuixIcons.Search,
                         contentDescription = stringResource(Res.string.global_search)
                     )
                 }

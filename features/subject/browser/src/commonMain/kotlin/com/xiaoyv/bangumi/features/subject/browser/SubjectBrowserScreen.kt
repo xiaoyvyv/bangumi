@@ -52,6 +52,8 @@ import com.xiaoyv.bangumi.shared.ui.view.BgmFilterChip
 import kotlinx.collections.immutable.toPersistentList
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Search
 
 @Composable
 fun SubjectBrowserRoute(
@@ -113,7 +115,7 @@ private fun SubjectBrowserScreen(
                     }
                     IconButton(onClick = { onUiEvent(SubjectBrowserEvent.UI.OnNavScreen(Screen.SearchInput())) }) {
                         Icon(
-                            imageVector = BgmIcons.Search,
+                            imageVector = MiuixIcons.Search,
                             contentDescription = stringResource(Res.string.global_search)
                         )
                     }

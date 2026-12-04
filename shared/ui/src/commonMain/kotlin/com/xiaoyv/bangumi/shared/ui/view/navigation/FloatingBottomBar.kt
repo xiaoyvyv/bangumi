@@ -107,7 +107,12 @@ val LocalMainBottomBarOverlap = staticCompositionLocalOf { 0.dp }
 val LocalFloatingContentBottomPadding = staticCompositionLocalOf { 0.dp }
 
 /**
- * 合并列表原有边距与悬浮底栏避让，保留列表视口的完整高度。
+ * 悬浮玻璃标签栏盖住内容的高度。滚动内容用它往后让，视口仍延伸到标签栏后方。
+ */
+val LocalFloatingContentTopPadding = staticCompositionLocalOf { 0.dp }
+
+/**
+ * 合并列表原有边距与悬浮底栏/标签栏避让，保留列表视口的完整高度。
  *
  * @param padding 列表原有的内容边距。
  */
@@ -116,7 +121,7 @@ fun floatingContentPadding(padding: PaddingValues = PaddingValues()): PaddingVal
     val direction = LocalLayoutDirection.current
     return PaddingValues(
         start = padding.calculateStartPadding(direction),
-        top = padding.calculateTopPadding(),
+        top = padding.calculateTopPadding() + LocalFloatingContentTopPadding.current,
         end = padding.calculateEndPadding(direction),
         bottom = padding.calculateBottomPadding() + LocalFloatingContentBottomPadding.current,
     )

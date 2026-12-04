@@ -3,9 +3,7 @@ package com.xiaoyv.bangumi.shared.ui.view
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -14,35 +12,24 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
-import top.yukonga.miuix.kmp.basic.BasicComponent
+import kotlinx.coroutines.delay
 import top.yukonga.miuix.kmp.basic.BasicComponentColors
 import top.yukonga.miuix.kmp.basic.BasicComponentDefaults
-import top.yukonga.miuix.kmp.basic.DropdownArrowEndAction
-import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.blur.Backdrop
-import top.yukonga.miuix.kmp.glass.GlassDropdownPopupContent
+import top.yukonga.miuix.kmp.glass.GlassDropdownPopup
+import top.yukonga.miuix.kmp.glass.GlassDropdownPreference
 import top.yukonga.miuix.kmp.glass.GlassPopupDefaults
-import top.yukonga.miuix.kmp.glass.GlassPopupItem
 import top.yukonga.miuix.kmp.glass.GlassPopupSizing
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.utils.WindowNavigationEventScope
 
 /**
@@ -52,8 +39,8 @@ import top.yukonga.miuix.kmp.utils.WindowNavigationEventScope
 val LocalGlassBackdrop = staticCompositionLocalOf<Backdrop?> { null }
 
 /**
- * OS4 玻璃下拉弹窗，移植自 Halcyon 的 EllaGlassListPopup：在平台 [Popup] 中承载
- * [GlassDropdownPopupContent]，未指定锚点时以父布局边界为锚点，退出动画播放完毕前保持组合。
+ * OS4 玻璃下拉弹窗。官方 [GlassDropdownPopup] 需要在全屏宿主中定位，这里保留项目原有的
+ * 平台 [Popup] 承载方式，并在退出动画结束后移除宿主，避免列表中积累不可见弹窗。
  */
 @Composable
 fun GlassListPopup(
@@ -64,14 +51,22 @@ fun GlassListPopup(
     backdrop: Backdrop? = LocalGlassBackdrop.current,
     maxHeight: Dp = GlassPopupDefaults.MaxHeight,
     onDismissFinished: (() -> Unit)? = null,
-    adjacent: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
     var capturedAnchor by remember { mutableStateOf(Rect.Zero) }
     val anchorBounds = anchorBoundsOverride ?: capturedAnchor
     val latestOnDismissFinished by rememberUpdatedState(onDismissFinished)
-    LaunchedEffect(show) { if (show) open = true }
+    LaunchedEffect(show) {
+        if (show) {
+            open = true
+        } else {
+            // GlassPopup 的退出动画由弹簧驱动，官方公开 API 不暴露完成回调。
+            delay(500)
+            open = false
+            latestOnDismissFinished?.invoke()
+        }
+    }
     if (!open) return
     Popup(
         popupPositionProvider = remember {
@@ -95,18 +90,13 @@ fun GlassListPopup(
     ) {
         WindowNavigationEventScope {
             Box(Modifier.fillMaxSize()) {
-                GlassDropdownPopupContent(
+                GlassDropdownPopup(
                     show = show,
                     onDismissRequest = onDismissRequest,
                     anchorBounds = anchorBounds,
                     backdrop = backdrop,
-                    sizing = GlassPopupSizing(maxHeight = maxHeight),
                     modifier = modifier,
-                    adjacent = adjacent,
-                    onDismissFinished = {
-                        open = false
-                        latestOnDismissFinished?.invoke()
-                    },
+                    sizing = GlassPopupSizing(maxHeight = maxHeight),
                     content = content,
                 )
             }
@@ -115,8 +105,8 @@ fun GlassListPopup(
 }
 
 /**
- * WindowDropdownPreference 的 OS4 版本（对应 Halcyon 的 EllaSpinnerPreference）：
- * 行布局与标准偏好项一致，选项列表为锚定在该行的玻璃下拉弹窗。
+ * WindowDropdownPreference 的 OS4 版本。该项目包装保留现有调用参数，并委托给官方
+ * [GlassDropdownPreference]，避免继续维护 fork 的偏好项行和弹层挂载逻辑。
  */
 @Composable
 fun Os4DropdownPreference(
@@ -136,72 +126,21 @@ fun Os4DropdownPreference(
     onExpandedChange: ((Boolean) -> Unit)? = null,
     onSelectedIndexChange: ((Int) -> Unit)? = null,
 ) {
-    var expanded by remember { mutableStateOf(false) }
-    var rowBounds by remember { mutableStateOf(Rect.Zero) }
-    val actualEnabled = enabled && items.isNotEmpty()
-    val currentOnExpandedChange by rememberUpdatedState(onExpandedChange)
-    val hapticFeedback = LocalHapticFeedback.current
-    val actionColor = if (actualEnabled) {
-        MiuixTheme.colorScheme.onSurfaceVariantActions
-    } else {
-        MiuixTheme.colorScheme.disabledOnSecondaryVariant
-    }
-    val setExpanded: (Boolean) -> Unit = { next ->
-        if (expanded != next) {
-            expanded = next
-            currentOnExpandedChange?.invoke(next)
-        }
-    }
-
-    BasicComponent(
-        modifier = modifier.onGloballyPositioned { rowBounds = it.boundsInWindow() },
+    GlassDropdownPreference(
+        onSelectedIndexChange = { index -> onSelectedIndexChange?.invoke(index) },
+        items = items,
+        selectedIndex = selectedIndex,
         title = title,
+        backdrop = backdrop,
+        modifier = modifier,
+        enabled = enabled,
+        showValue = showValue,
         titleColor = titleColor,
         summary = summary,
         summaryColor = summaryColor,
         startAction = startAction,
-        endActions = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                val value = items.getOrNull(selectedIndex)
-                if (showValue && !value.isNullOrEmpty()) {
-                    Text(
-                        text = value,
-                        modifier = Modifier.padding(end = 8.dp).weight(1f, fill = false),
-                        fontSize = MiuixTheme.textStyles.body2.fontSize,
-                        color = actionColor,
-                        textAlign = TextAlign.End,
-                    )
-                }
-                DropdownArrowEndAction(actionColor = actionColor)
-            }
-        },
         insideMargin = insideMargin,
-        onClick = {
-            setExpanded(!expanded)
-            if (expanded) hapticFeedback.performHapticFeedback(HapticFeedbackType.ContextClick)
-        },
-        role = Role.DropdownList,
-        holdDownState = expanded,
-        enabled = actualEnabled,
+        sizing = GlassPopupSizing(maxHeight = maxHeight ?: GlassPopupDefaults.MaxHeight),
+        onExpandedChange = onExpandedChange,
     )
-
-    GlassListPopup(
-        show = expanded && actualEnabled,
-        onDismissRequest = { setExpanded(false) },
-        anchorBoundsOverride = rowBounds,
-        backdrop = backdrop,
-        maxHeight = maxHeight ?: GlassPopupDefaults.MaxHeight,
-    ) {
-        items.forEachIndexed { index, item ->
-            GlassPopupItem(
-                text = item,
-                selected = index == selectedIndex,
-                onClick = {
-                    hapticFeedback.performHapticFeedback(HapticFeedbackType.Confirm)
-                    setExpanded(false)
-                    onSelectedIndexChange?.invoke(index)
-                },
-            )
-        }
-    }
 }

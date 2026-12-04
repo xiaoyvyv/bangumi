@@ -76,6 +76,8 @@ import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
+import com.xiaoyv.bangumi.shared.ui.theme.isMiuixUi
+import com.xiaoyv.bangumi.shared.ui.view.BgmScrollableGlassTabRow
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -217,27 +219,39 @@ private fun WorkflowsScreenContent(
                         if (isHeightBounded) Modifier.weight(1.2f) else Modifier.height(320.dp),
                     ),
             ) {
-                ScrollableTabRow(
-                    selectedTabIndex = selectedCategory.ordinal,
-                    edgePadding = ContentMargin,
-                    divider = { HorizontalDivider() },
-                ) {
-                    WorkflowCategory.entries.forEach { category ->
-                        val tabText = when (category) {
-                            WorkflowCategory.ALL -> stringResource(Res.string.workflow_tab_all)
-                            WorkflowCategory.PRACTICE -> stringResource(Res.string.workflow_tab_practice)
-                            WorkflowCategory.FLOW_CONTROL -> stringResource(Res.string.workflow_tab_flow_control)
-                            WorkflowCategory.DATA_MATH -> stringResource(Res.string.workflow_tab_data)
-                            WorkflowCategory.TEXT_NET -> stringResource(Res.string.workflow_tab_text_net)
-                            WorkflowCategory.UI_SIDE_EFFECT -> stringResource(Res.string.workflow_tab_ui_side_effect)
-                            WorkflowCategory.ERROR_TEST -> stringResource(Res.string.workflow_tab_error)
-                            WorkflowCategory.SAVED -> stringResource(Res.string.workflow_tab_saved)
+                val tabTexts = WorkflowCategory.entries.map { category ->
+                    when (category) {
+                        WorkflowCategory.ALL -> stringResource(Res.string.workflow_tab_all)
+                        WorkflowCategory.PRACTICE -> stringResource(Res.string.workflow_tab_practice)
+                        WorkflowCategory.FLOW_CONTROL -> stringResource(Res.string.workflow_tab_flow_control)
+                        WorkflowCategory.DATA_MATH -> stringResource(Res.string.workflow_tab_data)
+                        WorkflowCategory.TEXT_NET -> stringResource(Res.string.workflow_tab_text_net)
+                        WorkflowCategory.UI_SIDE_EFFECT -> stringResource(Res.string.workflow_tab_ui_side_effect)
+                        WorkflowCategory.ERROR_TEST -> stringResource(Res.string.workflow_tab_error)
+                        WorkflowCategory.SAVED -> stringResource(Res.string.workflow_tab_saved)
+                    }
+                }
+                if (isMiuixUi()) {
+                    BgmScrollableGlassTabRow(
+                        tabs = tabTexts,
+                        selectedIndex = selectedCategory.ordinal,
+                        onSelect = { selectedCategory = WorkflowCategory.entries[it] },
+                        backdrop = null,
+                        horizontalPadding = ContentMargin,
+                    )
+                } else {
+                    ScrollableTabRow(
+                        selectedTabIndex = selectedCategory.ordinal,
+                        edgePadding = ContentMargin,
+                        divider = { HorizontalDivider() },
+                    ) {
+                        WorkflowCategory.entries.forEachIndexed { index, category ->
+                            Tab(
+                                selected = selectedCategory == category,
+                                onClick = { selectedCategory = category },
+                                text = { Text(text = tabTexts[index], style = MaterialTheme.typography.titleSmall) }
+                            )
                         }
-                        Tab(
-                            selected = selectedCategory == category,
-                            onClick = { selectedCategory = category },
-                            text = { Text(text = tabText, style = MaterialTheme.typography.titleSmall) }
-                        )
                     }
                 }
 

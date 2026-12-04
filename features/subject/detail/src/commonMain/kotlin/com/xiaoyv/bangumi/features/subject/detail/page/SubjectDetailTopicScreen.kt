@@ -22,6 +22,8 @@ import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import org.jetbrains.compose.resources.stringResource
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Edit
 
 /**
  * [SubjectDetailTopicScreen]
@@ -63,7 +65,7 @@ fun SubjectDetailTopicScreen(
             }
         ) {
             Icon(
-                imageVector = BgmIcons.Edit,
+                imageVector = MiuixIcons.Edit,
                 contentDescription = stringResource(Res.string.subject_action_more)
             )
         }

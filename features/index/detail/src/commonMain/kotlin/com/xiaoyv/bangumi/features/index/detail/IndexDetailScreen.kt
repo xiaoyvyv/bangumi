@@ -78,6 +78,8 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.drop
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Edit
 
 @Composable
 fun IndexDetailRoute(
@@ -155,7 +157,7 @@ private fun IndexDetailScreen(
                             }
                         ) {
                             Icon(
-                                imageVector = BgmIcons.Edit,
+                                imageVector = MiuixIcons.Edit,
                                 contentDescription = stringResource(Res.string.subject_action_more)
                             )
                         }

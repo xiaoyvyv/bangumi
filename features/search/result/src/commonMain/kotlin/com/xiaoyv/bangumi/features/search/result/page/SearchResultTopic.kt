@@ -24,6 +24,7 @@ import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.searchMatchTabs
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.searchSummaryTabs
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.searchTopicSort
+import com.xiaoyv.bangumi.shared.ui.view.navigation.LocalFloatingContentTopPadding
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -39,7 +40,7 @@ fun SearchResultTopic(
             modifier = Modifier
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
-                .padding(vertical = ContentMarginHalf, horizontal = 12.dp),
+                .padding(top = LocalFloatingContentTopPadding.current + ContentMarginHalf, bottom = ContentMarginHalf, start = 12.dp, end = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             DropMenuChip(

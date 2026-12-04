@@ -81,6 +81,8 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
 import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpScrollState as rememberScrollState
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Edit
 
 @Composable
 fun ProfileRoute(
@@ -270,7 +272,7 @@ private fun ProfileScreenHeader(
                             .size(24.dp)
                             .background(MaterialTheme.colorScheme.surface, CircleShape)
                             .padding(4.dp),
-                        imageVector = BgmIcons.Edit,
+                        imageVector = MiuixIcons.Edit,
                         contentDescription = stringResource(Res.string.global_edit)
                     )
                 }

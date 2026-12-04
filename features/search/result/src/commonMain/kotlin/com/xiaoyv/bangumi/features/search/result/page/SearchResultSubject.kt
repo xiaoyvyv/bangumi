@@ -74,6 +74,7 @@ import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.filterNsfw
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.subjectTypeTabs
 import com.xiaoyv.bangumi.shared.ui.view.subject.SubjectAdvanceFilterTextField
 import com.xiaoyv.bangumi.shared.ui.view.subject.splitValue
+import com.xiaoyv.bangumi.shared.ui.view.navigation.LocalFloatingContentTopPadding
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
@@ -95,7 +96,7 @@ fun SearchResultSubject(
             modifier = Modifier
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
-                .padding(vertical = ContentMarginHalf, horizontal = 12.dp),
+                .padding(top = LocalFloatingContentTopPadding.current + ContentMarginHalf, bottom = ContentMarginHalf, start = 12.dp, end = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             val advanceDialogState = rememberSheetDialogState()

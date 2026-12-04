@@ -62,6 +62,9 @@ import org.jetbrains.skia.EncodedImageFormat
 import top.yukonga.miuix.kmp.basic.Icon as MiuixIcon
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
 import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Home
+import top.yukonga.miuix.kmp.icon.extended.Search
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -257,9 +260,9 @@ class BgmScaffoldVisualTest {
                             ) {
                                 val tabs = remember {
                                     listOf(
-                                        "首页" to BgmIcons.Home,
+                                        "首页" to MiuixIcons.Home,
                                         "动态" to BgmIcons.DateRange,
-                                        "发现" to BgmIcons.Search,
+                                        "发现" to MiuixIcons.Search,
                                         "乐园" to BgmIcons.Favorite,
                                         "我的" to BgmIcons.Person,
                                     )

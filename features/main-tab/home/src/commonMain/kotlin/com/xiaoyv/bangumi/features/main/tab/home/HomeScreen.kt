@@ -52,6 +52,8 @@ import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Search
 
 @Composable
 fun HomeRoute(
@@ -120,7 +122,7 @@ private fun HomeScreen(
                 actions = {
                     IconButton(onClick = { onUiEvent(HomeEvent.UI.OnNavScreen(Screen.SearchInput())) }) {
                         Icon(
-                            imageVector = BgmIcons.Search,
+                            imageVector = MiuixIcons.Search,
                             contentDescription = stringResource(Res.string.global_search)
                         )
                     }
@@ -153,6 +155,7 @@ private fun HomeScreenContent(
             .fillMaxSize()
             .semantics { contentDescription = "home_main_pager" },
         tabs = mainHomeTabs,
+        floating = true,
     ) {
         when (mainHomeTabs[it].type) {
             HomeTab.HOME -> HomeMainScreen(uiState, onUiEvent, onActionEvent)

@@ -118,6 +118,8 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
 import kotlin.math.roundToLong
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Close
 
 @Composable
 fun ReceiveRoute(
@@ -484,7 +486,7 @@ private fun ReceiveScreenSubjectDialog(
                         }
                     }
                 ) {
-                    Icon(BgmIcons.Close, stringResource(Res.string.global_close))
+                    Icon(MiuixIcons.Close, stringResource(Res.string.global_close))
                 }
             }
         }
@@ -537,7 +539,7 @@ private fun ReceiveScreenCharacterDialog(
                         }
                     }
                 ) {
-                    Icon(BgmIcons.Close, stringResource(Res.string.global_close))
+                    Icon(MiuixIcons.Close, stringResource(Res.string.global_close))
                 }
             }
         }

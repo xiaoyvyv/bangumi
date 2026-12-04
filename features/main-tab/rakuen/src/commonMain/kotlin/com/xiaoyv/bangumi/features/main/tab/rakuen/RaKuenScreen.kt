@@ -30,6 +30,8 @@ import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Search
 
 @Composable
 fun RaKuenRoute(
@@ -74,7 +76,7 @@ private fun RaKuenScreen(
                     actions = {
                         IconButton(onClick = { onUiEvent(RaKuenEvent.UI.OnNavScreen(Screen.SearchInput())) }) {
                             Icon(
-                                BgmIcons.Search,
+                                MiuixIcons.Search,
                                 contentDescription = null
                             )
                         }
@@ -131,6 +133,7 @@ private fun RaKuenScreenContent(
     BgmTabHorizontalPager(
         modifier = modifier.fillMaxSize(),
         tabs = state.tabs,
+        floating = true,
     ) {
         RaKuenPageScreen(
             type = state.tabs[it].type,

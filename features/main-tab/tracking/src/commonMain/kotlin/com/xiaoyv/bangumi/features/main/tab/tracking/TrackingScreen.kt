@@ -30,6 +30,8 @@ import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import kotlinx.collections.immutable.persistentListOf
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Search
 
 @Composable
 fun TrackingRoute(
@@ -69,7 +71,7 @@ private fun TrackingScreen(
                 actions = {
                     IconButton(onClick = { onUiEvent(TrackingEvent.UI.OnNavScreen(Screen.SearchInput())) }) {
                         Icon(
-                            imageVector = BgmIcons.Search,
+                            imageVector = MiuixIcons.Search,
                             contentDescription = stringResource(Res.string.global_search)
                         )
                     }
@@ -102,6 +104,7 @@ private fun TrackingScreenContent(
     BgmTabHorizontalPager(
         modifier = Modifier.fillMaxSize(),
         tabs = state.tabs,
+        floating = true,
     ) {
         TrackingPageScreen(
             subjectType = state.tabs[it].type,

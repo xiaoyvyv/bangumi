@@ -88,6 +88,8 @@ import kotlinx.coroutines.flow.drop
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
 import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpScrollState as rememberScrollState
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Edit
 
 @Composable
 fun GroupsDetailRoute(
@@ -161,7 +163,7 @@ private fun GroupsDetailScreen(
                             }
                         ) {
                             Icon(
-                                imageVector = BgmIcons.Edit,
+                                imageVector = MiuixIcons.Edit,
                                 contentDescription = stringResource(Res.string.subject_action_more)
                             )
                         }

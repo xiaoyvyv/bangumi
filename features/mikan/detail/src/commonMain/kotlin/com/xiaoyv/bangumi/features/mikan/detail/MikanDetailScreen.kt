@@ -49,6 +49,8 @@ import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.view.magnet.MikanMagnetItem
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Close
 
 @Composable
 fun MikanDetailRoute(
@@ -111,7 +113,7 @@ private fun MikanDetailScreen(
                         }
                         IconButton(onClick = { onActionEvent(MikanDetailEvent.Action.OnToggleCheckMode) }) {
                             Icon(
-                                imageVector = if (checkMode) BgmIcons.Close else BgmIcons.Checklist,
+                                imageVector = if (checkMode) MiuixIcons.Close else BgmIcons.Checklist,
                                 contentDescription = null
                             )
                         }

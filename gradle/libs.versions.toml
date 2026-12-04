@@ -1,16 +1,17 @@
 [versions]
 desugar_jdk_libs = "2.1.5"
-kotlin = "2.4.10"
-kotlin-compose-compiler = "2.4.10"
+kotlin = "2.4.21"
+kotlin-compose-compiler = "2.4.21"
 kotlin-serialization = "1.11.0"
 kotlin-datetime = "0.8.0"
 kotlin-atomicfu = "0.33.0"
 kotlin-immutable = "0.5.2"
-agp = "9.4.0"
-compose-multiplatform = "1.12.0"
+agp = "9.5.2"
+compose-multiplatform = "1.13.0-rc01"
 compose-material3 = "1.12.0-alpha03"
 compose-material-icon = "1.7.3"
 android-compileSdk = "37"
+android-compileSdkMinor = "2"
 android-minSdk = "24"
 android-targetSdk = "37"
 androidx-activityCompose = "1.13.0"
@@ -53,7 +54,7 @@ conscrypt = "2.6.3"
 compose-kuiver = "0.4.1"
 mediamp = "0.3.2"
 avifCoder = "3.0.0-alpha07"
-miuix = "0.9.4"
+miuix = "0.9.5-rc01"
 reorderable = "3.1.0"
 
 [libraries]
@@ -62,6 +63,8 @@ miuix-ui = { module = "top.yukonga.miuix.kmp:miuix-ui", version.ref = "miuix" }
 miuix-preference = { module = "top.yukonga.miuix.kmp:miuix-preference", version.ref = "miuix" }
 miuix-icons = { module = "top.yukonga.miuix.kmp:miuix-icons", version.ref = "miuix" }
 miuix-blur = { module = "top.yukonga.miuix.kmp:miuix-blur", version.ref = "miuix" }
+miuix-material = { module = "top.yukonga.miuix.kmp:miuix-material", version.ref = "miuix" }
+miuix-glass = { module = "top.yukonga.miuix.kmp:miuix-glass", version.ref = "miuix" }
 gradle-plugin-compose-compiler = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin-compose-compiler" }
 gradle-plugin-compose = { module = "org.jetbrains.compose:compose-gradle-plugin", version.ref = "compose-multiplatform" }
 gradle-plugin-agp = { module = "com.android.tools.build:gradle", version.ref = "agp" }

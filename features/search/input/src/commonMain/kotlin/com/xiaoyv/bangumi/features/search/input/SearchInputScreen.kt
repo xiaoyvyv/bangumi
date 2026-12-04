@@ -64,6 +64,10 @@ import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Close
+import top.yukonga.miuix.kmp.icon.extended.Search
+import top.yukonga.miuix.kmp.icon.extended.Delete
 
 @Composable
 fun SearchInputRoute(
@@ -115,11 +119,11 @@ private fun SearchInputScreen(
                         modifier = Modifier.align(Alignment.Center),
                         query = uiState.data.query.text,
                         label = stringResource(Res.string.global_search),
-                        searchIcon = BgmIcons.Search,
+                        searchIcon = MiuixIcons.Search,
                         backIcon = Icons.AutoMirrored.Rounded.ArrowBack,
                         backLabel = stringResource(Res.string.global_back),
                         clearLabel = stringResource(Res.string.global_clear),
-                        clearIcon = BgmIcons.Close,
+                        clearIcon = MiuixIcons.Close,
                         onQueryChange = { onActionEvent(SearchInputEvent.Action.OnQueryChange(it.asTextFieldValue())) },
                         onSearch = { onActionEvent(SearchInputEvent.Action.OnSearch) },
                         onBack = { onUiEvent(SearchInputEvent.UI.OnNavUp) },
@@ -154,7 +158,7 @@ private fun SearchInputScreen(
                         onClick = { onActionEvent(SearchInputEvent.Action.OnSearch) },
                     ) {
                         Icon(
-                            imageVector = BgmIcons.Search,
+                            imageVector = MiuixIcons.Search,
                             contentDescription = stringResource(Res.string.global_search),
                         )
                     }
@@ -263,7 +267,7 @@ private fun SearchInputHistory(
             Spacer(modifier = Modifier.weight(1f))
             IconButton(onClick = { clearHistoryDialogState.show() }) {
                 Icon(
-                    imageVector = BgmIcons.Delete,
+                    imageVector = MiuixIcons.Delete,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     contentDescription = stringResource(Res.string.global_clear)
                 )
@@ -301,7 +305,7 @@ private fun SearchInputHistory(
                         },
                     ) {
                         Icon(
-                            imageVector = BgmIcons.Close,
+                            imageVector = MiuixIcons.Close,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             contentDescription = stringResource(Res.string.global_clear),
                         )

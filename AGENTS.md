@@ -16,3 +16,7 @@
   的注解定义类型的风格，少用枚举，然后需要在对应的模型或参数标记该注解，各个方法默认值都需要引用这个，不能写魔法值；
 * 代码注释使用 `KDoc`，不要用一行 `/** comment */` 的单行注释，指定参数说明 `@param`，未特殊说明默认中文注释；
 * UI 设计尽量能复用，且按结构拆分多个 Composable 块；
+
+### 构建验证
+
+* Windows 上非 MSI 打包验证建议附加 `-Pcompose.desktop.application.downloadWix=false`；否则 Compose Desktop 的 WiX 配置会在 Gradle Isolated Projects 下访问根项目布局并导致配置失败。需要构建 Windows MSI 时不要添加该参数。

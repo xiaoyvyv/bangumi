@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -88,6 +87,8 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.floor
 import kotlin.math.roundToInt
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.extended.Close
 
 private fun tab(@EpisodeActionMenu action: Int, label: StringResource) = ComposeTextTab(action, label = label)
 
@@ -126,7 +127,6 @@ val episodeOptions: Map<Int, ImmutableList<ComposeTextTab<Int>>> =
     )
 
 @Composable
-@OptIn(ExperimentalGridApi::class)
 fun EpisodeGrid(
     episodes: SerializeList<ComposeEpisode>,
     modifier: Modifier = Modifier,
@@ -343,7 +343,7 @@ fun EpisodeDropMenu(
                             EpisodeActionMenu.DONE -> BgmDefaultIcons.Done
                             EpisodeActionMenu.SKIP_TO -> BgmDefaultIcons.DoneAll
                             EpisodeActionMenu.DROP -> BgmDefaultIcons.DeleteSweep
-                            else -> BgmIcons.Close
+                            else -> MiuixIcons.Close
                         },
                         contentDescription = null
                     )

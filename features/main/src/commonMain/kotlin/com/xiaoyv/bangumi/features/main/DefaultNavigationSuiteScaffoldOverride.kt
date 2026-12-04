@@ -61,7 +61,7 @@ import top.yukonga.miuix.kmp.basic.NavigationRail as MiuixNavigationRail
 import top.yukonga.miuix.kmp.basic.NavigationRailItem as MiuixNavigationRailItem
 import top.yukonga.miuix.kmp.basic.Text as MiuixText
 import top.yukonga.miuix.kmp.blur.LayerBackdrop
-import top.yukonga.miuix.kmp.blur.isRuntimeShaderSupported
+import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
 import top.yukonga.miuix.kmp.blur.layerBackdrop as miuixLayerBackdrop
 import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop as rememberMiuixLayerBackdrop
 import top.yukonga.miuix.kmp.glass.GlassNavigationBar
@@ -428,7 +428,7 @@ private fun Os4GlassNavigation(
             icon = item.second.icon,
             label = label,
             contentDescription = label,
-            badge = if (unreadBadge > 0 && item.first == Screen.Profile) unreadBadge.toString() else null,
+            badge = miuixProfileBadge(item.first, unreadBadge),
         )
     }
 

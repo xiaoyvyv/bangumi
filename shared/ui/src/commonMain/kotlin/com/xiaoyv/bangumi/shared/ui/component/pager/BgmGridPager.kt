@@ -4,7 +4,6 @@ import androidx.annotation.IntRange
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -35,7 +34,6 @@ import kotlin.math.roundToInt
  * @since 2025/5/8
  */
 @Composable
-@OptIn(ExperimentalGridApi::class)
 fun <T> BgmGridPager(
     items: List<T>,
     modifier: Modifier = Modifier,

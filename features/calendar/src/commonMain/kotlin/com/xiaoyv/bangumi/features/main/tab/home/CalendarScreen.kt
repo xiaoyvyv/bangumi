@@ -125,6 +125,7 @@ private fun CalendarScreenContent(
     BgmTabHorizontalPager(
         modifier = Modifier.fillMaxSize(),
         tabs = calendarWeekDays,
+        floating = true,
         initialPage = currentWeekDay().let { if (state.isToday) it - 1 else if (it == 7) 0 else it },
     ) {
         val type = calendarWeekDays[it].type.toString()

@@ -89,6 +89,7 @@ private fun NewestScreenContent(
     BgmTabHorizontalPager(
         modifier = Modifier.fillMaxSize(),
         tabs = state.tabs,
+        floating = true,
         initialPage = state.defaultMonth - 1,
     ) {
         if (!LocalInspectionMode.current) {
