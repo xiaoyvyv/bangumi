@@ -2,7 +2,6 @@ package com.xiaoyv.bangumi.shared.data.model.response.bgm.index
 
 import androidx.compose.runtime.Immutable
 import com.xiaoyv.bangumi.shared.core.types.IndexCatType
-import com.xiaoyv.bangumi.shared.core.types.SubjectType
 import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeDateLong
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeBlogEntry
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeEpisode
@@ -23,7 +22,7 @@ data class ComposeIndexRelated(
     @SerialName("order") val order: Int = 0,
     @SerialName("rid") val rid: Long = 0,
     @SerialName("sid") val sid: Long = 0,
-    @SerialName("type") @field:SubjectType val type: Int = SubjectType.UNKNOWN,
+    @SerialName("type") val type: Int = 0,
     @SerialName("subject") val subject: ComposeSubject = ComposeSubject.Empty,
     @SerialName("episode") val episode: ComposeEpisode = ComposeEpisode.Empty,
     @SerialName("groupTopic") val groupTopic: ComposeTopicDetail = ComposeTopicDetail.Empty,

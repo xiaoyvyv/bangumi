@@ -56,6 +56,15 @@ import kotlin.math.pow
 import kotlin.math.round
 import kotlin.math.sqrt
 
+/**
+ * 条目的播出或发售时间。
+ *
+ * @param date 日期
+ * @param month 月份
+ * @param weekday 星期
+ * @param year 年份
+ */
+@Immutable
 @Serializable
 data class Airtime(
     @SerialName("date") val date: String = "",
@@ -89,7 +98,7 @@ data class Airtime(
 @Immutable
 @Serializable
 data class ComposeSubject(
-    @SerialName("airtime") val airtime: Airtime = Airtime(),
+    @SerialName("airtime") val airtime: Airtime = Airtime.Empty,
     @SerialName("collection") val collection: ComposeCollectionInfo = ComposeCollectionInfo.Empty,
     @SerialName("eps") val eps: Int = 0,
     @SerialName("volumes") val volumes: Int = 0,
@@ -108,9 +117,9 @@ data class ComposeSubject(
     @SerialName("summary") val summary: String = "",
     @SerialName("info") val info: String = "",
     @SerialName("tags") val tags: SerializeList<ComposeTag> = persistentListOf(),
-    @SerialName("type") @field:SubjectType val type: Int = 0,
+    @SerialName("type") @field:SubjectType val type: Int = SubjectType.UNKNOWN,
     @SerialName("interest") val interest: ComposeSubjectInterest = ComposeSubjectInterest.Empty,
-    @SerialName("redirect") val redirect: Int = 0,
+    @SerialName("redirect") val redirect: Long = 0,
 
     /**
      * 首页的追踪进度的条目复用填充的数据

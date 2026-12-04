@@ -81,9 +81,9 @@ class TopicRepositoryImpl(
     ): Result<Unit> = when (type) {
         TopicType.TYPE_GROUP -> client.requestNextTopicApi { deleteGroupPost(commentId) }
         TopicType.TYPE_SUBJECT -> client.requestNextTopicApi { deleteSubjectPost(commentId) }
-        TopicType.TYPE_EP -> client.requestNextEpisodeApi { deleteEpisodeComment(commentId.toInt()) }
-        TopicType.TYPE_PERSON -> client.requestNextPersonApi { deletePersonComment(commentId.toInt()) }
-        TopicType.TYPE_CRT -> client.requestNextCharacterApi { deleteCharacterComment(commentId.toInt()) }
+        TopicType.TYPE_EP -> client.requestNextEpisodeApi { deleteEpisodeComment(commentId) }
+        TopicType.TYPE_PERSON -> client.requestNextPersonApi { deletePersonComment(commentId) }
+        TopicType.TYPE_CRT -> client.requestNextCharacterApi { deleteCharacterComment(commentId) }
         TopicType.TYPE_INDEX -> client.requestNextIndexApi { deleteIndexComment(commentId) }
         TopicType.TYPE_BLOG -> client.requestNextBlogApi { deleteBlogComment(commentId) }
         else -> Result.failure(IllegalArgumentException("Unsupported topic type: $type"))
@@ -170,12 +170,12 @@ class TopicRepositoryImpl(
         turnstile: String
     ): Result<ComposeId> = client.requestNextSubjectApi {
         createSubjectTopic(
-            subjectID = subjectId,
+            subjectID = subjectId.toLong(),
             createGroupTopicRequest = CreateGroupTopicRequest(
                 title = title,
                 content = content,
                 turnstileToken = turnstile
             )
         )
-    }.map { ComposeId(it.id) }
+    }
 }

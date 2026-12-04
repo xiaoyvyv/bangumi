@@ -4,8 +4,18 @@ import androidx.compose.runtime.Immutable
 import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeList
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeCollectionInfo
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
+import kotlinx.serialization.json.JsonDecoder
+import kotlinx.serialization.json.JsonEncoder
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.decodeFromJsonElement
+import kotlinx.serialization.json.encodeToJsonElement
 
 @Immutable
 @Serializable
@@ -40,22 +50,44 @@ data class ComposeUserStats(
         }
     }
 
+    /**
+     * 用户按条目类型分组的收藏统计。
+     *
+     * @param book 书籍统计
+     * @param anime 动画统计
+     * @param music 音乐统计
+     * @param game 游戏统计
+     * @param real 三次元统计
+     * @param additionalCategories 其他服务端返回的条目类型及统计
+     */
     @Immutable
-    @Serializable
+    @Serializable(with = ComposeUserSubjectStatsSerializer::class)
     data class Subject(
-        @SerialName("1") val book: ComposeCollectionInfo = ComposeCollectionInfo.Companion.Empty,
-        @SerialName("2") val anime: ComposeCollectionInfo = ComposeCollectionInfo.Companion.Empty,
-        @SerialName("3") val music: ComposeCollectionInfo = ComposeCollectionInfo.Companion.Empty,
-        @SerialName("4") val game: ComposeCollectionInfo = ComposeCollectionInfo.Companion.Empty,
-        @SerialName("6") val real: ComposeCollectionInfo = ComposeCollectionInfo.Companion.Empty,
+        @SerialName("1") val book: ComposeCollectionInfo = ComposeCollectionInfo.Empty,
+        @SerialName("2") val anime: ComposeCollectionInfo = ComposeCollectionInfo.Empty,
+        @SerialName("3") val music: ComposeCollectionInfo = ComposeCollectionInfo.Empty,
+        @SerialName("4") val game: ComposeCollectionInfo = ComposeCollectionInfo.Empty,
+        @SerialName("6") val real: ComposeCollectionInfo = ComposeCollectionInfo.Empty,
+        val additionalCategories: Map<String, ComposeCollectionInfo> = emptyMap(),
     ) {
-        val all = ComposeCollectionInfo(
-            wish = book.wish + anime.wish + music.wish + game.wish + real.wish,
-            collect = book.collect + anime.collect + music.collect + game.collect + real.collect,
-            doing = book.doing + anime.doing + music.doing + game.doing + real.doing,
-            onHold = book.onHold + anime.onHold + music.onHold + game.onHold + real.onHold,
-            dropped = book.dropped + anime.dropped + music.dropped + game.dropped + real.dropped
-        )
+        val all: ComposeCollectionInfo
+            get() {
+                val categories = listOf(book, anime, music, game, real)
+                val otherCounts = mutableMapOf<String, Int>()
+                categories.forEach { category ->
+                    category.additionalCounts.forEach { (key, count) ->
+                        otherCounts[key] = (otherCounts[key] ?: 0) + count
+                    }
+                }
+                return ComposeCollectionInfo(
+                    wish = categories.sumOf { it.wish },
+                    collect = categories.sumOf { it.collect },
+                    doing = categories.sumOf { it.doing },
+                    onHold = categories.sumOf { it.onHold },
+                    dropped = categories.sumOf { it.dropped },
+                    additionalCounts = otherCounts,
+                )
+            }
 
         val done: Int
             get() = book.collect + anime.collect + music.collect + game.collect + real.collect
@@ -104,4 +136,101 @@ data class ComposeUserStats(
         @SerialName("count") val count: Int = 0,
         @SerialName("percent") val percent: Float = 0f,
     )
+}
+
+/**
+ * 序列化用户条目收藏统计，保留服务端返回的其他条目类型。
+ */
+object ComposeUserSubjectStatsSerializer : KSerializer<ComposeUserStats.Subject> {
+    override val descriptor: SerialDescriptor = UserSubjectStatsFields.serializer().descriptor
+
+    override fun serialize(encoder: Encoder, value: ComposeUserStats.Subject) {
+        if (encoder !is JsonEncoder) {
+            encoder.encodeSerializableValue(UserSubjectStatsFields.serializer(), UserSubjectStatsFields.from(value))
+            return
+        }
+        val known = mapOf(
+            "1" to value.book,
+            "2" to value.anime,
+            "3" to value.music,
+            "4" to value.game,
+            "6" to value.real,
+        )
+        encoder.encodeJsonElement(buildJsonObject {
+            value.additionalCategories.forEach { (key, stats) ->
+                if (key !in known) put(key, encoder.json.encodeToJsonElement(stats))
+            }
+            known.forEach { (key, stats) ->
+                if (encoder.json.configuration.encodeDefaults || stats != ComposeCollectionInfo.Empty) {
+                    put(key, encoder.json.encodeToJsonElement(stats))
+                }
+            }
+        })
+    }
+
+    override fun deserialize(decoder: Decoder): ComposeUserStats.Subject {
+        if (decoder !is JsonDecoder) {
+            return decoder.decodeSerializableValue(UserSubjectStatsFields.serializer()).toModel()
+        }
+        val fields = decoder.decodeJsonElement() as JsonObject
+        val known = setOf("1", "2", "3", "4", "6")
+        fun category(key: String): ComposeCollectionInfo = fields[key]?.let {
+            decoder.json.decodeFromJsonElement<ComposeCollectionInfo>(it)
+        } ?: ComposeCollectionInfo.Empty
+        return ComposeUserStats.Subject(
+            book = category("1"),
+            anime = category("2"),
+            music = category("3"),
+            game = category("4"),
+            real = category("6"),
+            additionalCategories = fields.filterKeys { it !in known }
+                .mapValues { (_, stats) -> decoder.json.decodeFromJsonElement<ComposeCollectionInfo>(stats) },
+        )
+    }
+}
+
+/**
+ * 用户条目收藏统计的非 JSON 序列化字段。
+ *
+ * @param book 书籍统计
+ * @param anime 动画统计
+ * @param music 音乐统计
+ * @param game 游戏统计
+ * @param real 三次元统计
+ * @param legacyAll 兼容旧缓存的汇总统计
+ * @param additionalCategories 其他条目类型及统计
+ */
+@Immutable
+@Serializable
+private data class UserSubjectStatsFields(
+    @SerialName("1") val book: ComposeCollectionInfo = ComposeCollectionInfo.Empty,
+    @SerialName("2") val anime: ComposeCollectionInfo = ComposeCollectionInfo.Empty,
+    @SerialName("3") val music: ComposeCollectionInfo = ComposeCollectionInfo.Empty,
+    @SerialName("4") val game: ComposeCollectionInfo = ComposeCollectionInfo.Empty,
+    @SerialName("6") val real: ComposeCollectionInfo = ComposeCollectionInfo.Empty,
+    @SerialName("all") val legacyAll: ComposeCollectionInfo = ComposeCollectionInfo.Empty,
+    @SerialName("additionalCategories") val additionalCategories: Map<String, ComposeCollectionInfo> = emptyMap(),
+) {
+    fun toModel(): ComposeUserStats.Subject = ComposeUserStats.Subject(
+        book = book,
+        anime = anime,
+        music = music,
+        game = game,
+        real = real,
+        additionalCategories = additionalCategories,
+    )
+
+    companion object {
+        val Empty = UserSubjectStatsFields()
+
+        fun from(value: ComposeUserStats.Subject): UserSubjectStatsFields = UserSubjectStatsFields(
+            book = value.book,
+            anime = value.anime,
+            music = value.music,
+            game = value.game,
+            real = value.real,
+            legacyAll = value.all,
+            additionalCategories = value.additionalCategories,
+        )
+    }
 }

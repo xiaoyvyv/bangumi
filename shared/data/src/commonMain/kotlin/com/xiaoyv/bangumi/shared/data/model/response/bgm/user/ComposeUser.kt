@@ -41,6 +41,7 @@ data class ComposeUser(
     @SerialName("formHash") val formHash: String = "",
     @SerialName("updateAt") val updateAt: SerializeDateLong = System.currentTimeMillis(),
     @SerialName("online") val online: String = "",
+    @SerialName("permissions") val permissions: ComposeUserPermissions = ComposeUserPermissions.Empty,
 ) {
     val shareUrl: String get() = WebConstant.URL_BASE_WEB + "user/" + username
 

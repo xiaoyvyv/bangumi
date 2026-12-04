@@ -4,8 +4,17 @@ import androidx.compose.runtime.Immutable
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+/**
+ * 创建操作返回的对象 ID。
+ *
+ * @param id 新对象 ID
+ */
 @Immutable
 @Serializable
 data class ComposeId(
-    @SerialName(value = "id") val id: Long
-)
+    @SerialName("id") val id: Long = 0,
+) {
+    companion object {
+        val Empty = ComposeId()
+    }
+}

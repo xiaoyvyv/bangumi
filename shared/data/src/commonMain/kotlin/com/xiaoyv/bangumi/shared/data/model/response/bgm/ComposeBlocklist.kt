@@ -6,8 +6,17 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-@Serializable
+/**
+ * 当前用户的屏蔽用户 ID 列表。
+ *
+ * @param blocklist 被屏蔽的用户 ID 列表
+ */
 @Immutable
+@Serializable
 data class ComposeBlocklist(
     @SerialName("blocklist") val blocklist: SerializeList<Long> = persistentListOf(),
-)
+) {
+    companion object {
+        val Empty = ComposeBlocklist()
+    }
+}

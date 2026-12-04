@@ -40,24 +40,24 @@ data class ComposeEpisode(
     @SerialName("ep") val episodeNumber: Double = 0.0,
     @SerialName("id") val id: Long = 0,
     @SerialName("name") val name: String = "",
-    @SerialName("name_cn") @JsonNames("name_cn", "nameCN", "nameCn") val chineseName: String? = null,
+    @SerialName("name_cn") @JsonNames("name_cn", "nameCN", "nameCn") val chineseName: String = "",
     @SerialName("sort") val sortOrder: Double = 0.0,
     @SerialName("subject_id") @JsonNames("subjectID", "subject_id") val subjectId: Long = 0,
     @SerialName("subject") val subject: ComposeSubject = ComposeSubject.Empty,
     @SerialName("type") @field:EpisodeType val episodeType: Int = 0,
     @SerialName("airdate") val airdate: String = "",
-    @SerialName("collection") val collection: EpCollection = EpCollection(),
+    @SerialName("collection") val collection: EpCollection = EpCollection.Empty,
 
 
     /**
      * Local fields
      */
-    @SerialName("splitter") val splitter: String? = null,
+    @SerialName("splitter") val splitter: String = "",
 ) {
-    val key = id.toString() + splitter.orEmpty()
+    val key = id.toString() + splitter
 
     val displayName: String
-        get() = chineseName.orEmpty().ifBlank { name }.ifBlank { "？" }
+        get() = chineseName.ifBlank { name }.ifBlank { "？" }
 
     val displayTitle: String
         get() = buildString {

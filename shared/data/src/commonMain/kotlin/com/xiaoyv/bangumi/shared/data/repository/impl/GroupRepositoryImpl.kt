@@ -26,7 +26,7 @@ class GroupRepositoryImpl(
             onLoadData = {
                 when (param.type) {
                     ListGroupType.BROWSER -> client.nextGroupApi.getGroups(
-                        mode = param.browser.mode,
+                        mode = param.browser.mode.value,
                         sort = param.browser.sort,
                         offset = it,
                         limit = pagingConfig.pageSize,
@@ -74,5 +74,5 @@ class GroupRepositoryImpl(
                 turnstileToken = turnstile
             )
         )
-    }.map { ComposeId(it.id) }
+    }
 }

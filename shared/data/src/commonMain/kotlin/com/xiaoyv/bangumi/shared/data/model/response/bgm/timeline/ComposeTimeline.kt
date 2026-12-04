@@ -101,5 +101,10 @@ data class ComposeTimeline(
             )
         )
     }
+
+    companion object {
+        val Empty = ComposeTimeline()
+    }
+
 }
 

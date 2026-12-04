@@ -46,7 +46,7 @@ fun MemoryPagingController<ComposeSubject, Long>.bindCollectionSubjectPersonalSt
         updateById(event.id) { current ->
             subject.copy(
                 episodes = current.episodes.map { episode ->
-                    if (episode.splitter != null) episode
+                    if (episode.splitter.isNotEmpty()) episode
                     else subject.episodes.find { it.id == episode.id } ?: episode
                 }.toImmutableList().grouped()
             )

@@ -20,27 +20,27 @@ interface EpisodeApi {
     /**
      * 创建条目的剧集吐槽
      *
-     * @param episodeID
-     * @param param (optional)
+     * @param episodeID 章节 ID
+     * @param param 请求参数
      */
     @POST("p1/episodes/{episodeID}/comments")
     suspend fun createEpisodeComment(
         @Path("episodeID") episodeID: Long,
-        @Body param: CreateCommentParam? = null,
+        @Body param: CreateCommentParam,
     ): ComposeId
 
     /**
      * 删除条目的剧集吐槽
      *
-     * @param commentID
+     * @param commentID 评论 ID
      */
     @DELETE("p1/episodes/-/comments/{commentID}")
-    suspend fun deleteEpisodeComment(@Path("commentID") commentID: Int): HttpResponse
+    suspend fun deleteEpisodeComment(@Path("commentID") commentID: Long): HttpResponse
 
     /**
      * 获取剧集信息
      *
-     * @param episodeID
+     * @param episodeID 章节 ID
      */
     @GET("p1/episodes/{episodeID}")
     suspend fun getEpisode(@Path("episodeID") episodeID: Long): ComposeEpisode
@@ -48,7 +48,7 @@ interface EpisodeApi {
     /**
      * 获取条目的剧集吐槽箱
      *
-     * @param episodeID
+     * @param episodeID 章节 ID
      */
     @GET("p1/episodes/{episodeID}/comments")
     suspend fun getEpisodeComments(@Path("episodeID") episodeID: Long): List<ComposeReply>
@@ -56,8 +56,8 @@ interface EpisodeApi {
     /**
      * 给条目的剧集吐槽点赞
      *
-     * @param commentID
-     * @param param
+     * @param commentID 评论 ID
+     * @param param 请求参数
      */
     @PUT("p1/episodes/-/comments/{commentID}/like")
     suspend fun likeEpisodeComment(
@@ -68,7 +68,7 @@ interface EpisodeApi {
     /**
      * 取消条目的剧集吐槽点赞
      *
-     * @param commentID
+     * @param commentID 评论 ID
      */
     @DELETE("p1/episodes/-/comments/{commentID}/like")
     suspend fun unlikeEpisodeComment(@Path("commentID") commentID: Long): HttpResponse
@@ -76,12 +76,12 @@ interface EpisodeApi {
     /**
      * 编辑条目的剧集吐槽
      *
-     * @param commentID
-     * @param updateContent  (optional)
+     * @param commentID 评论 ID
+     * @param updateContent 更新后的内容
      */
     @PUT("p1/episodes/-/comments/{commentID}")
     suspend fun updateEpisodeComment(
-        @Path("commentID") commentID: Int,
-        @Body updateContent: UpdateContent? = null,
+        @Path("commentID") commentID: Long,
+        @Body updateContent: UpdateContent,
     ): HttpResponse
 }

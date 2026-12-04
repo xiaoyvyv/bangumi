@@ -6,6 +6,9 @@ import com.xiaoyv.bangumi.shared.core.types.IndexType
 import com.xiaoyv.bangumi.shared.core.types.SubjectType
 import com.xiaoyv.bangumi.shared.data.marker.AppJsonApiDsl
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.CreateCommentParam
+import com.xiaoyv.bangumi.shared.data.model.request.bgm.CreateIndexParam
+import com.xiaoyv.bangumi.shared.data.model.request.bgm.UpdateIndexParam
+import com.xiaoyv.bangumi.shared.data.model.request.bgm.UpdateContent
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.IndexCreateParam
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.UpdateIndexRelatedParam
 import com.xiaoyv.bangumi.shared.data.model.response.base.ComposeId
@@ -22,6 +25,7 @@ import de.jensklingenberg.ktorfit.http.PUT
 import de.jensklingenberg.ktorfit.http.Path
 import de.jensklingenberg.ktorfit.http.Query
 import io.ktor.client.statement.HttpResponse
+import kotlinx.serialization.json.JsonObject
 
 @AppJsonApiDsl
 interface IndexApi {
@@ -45,27 +49,37 @@ interface IndexApi {
 
     /**
      * 创建目录的评论
+     *
+     * @param indexID 目录 ID
+     * @param param 请求参数
      */
     @POST("p1/indexes/{indexID}/comments")
     suspend fun createIndexComment(
         @Path("indexID") indexID: Long,
-        @Body param: CreateCommentParam? = null
+        @Body param: CreateCommentParam
     ): ComposeId
 
     /**
      * 删除目录的评论
+     *
+     * @param commentID 评论 ID
      */
     @DELETE("p1/indexes/-/comments/{commentID}")
     suspend fun deleteIndexComment(@Path("commentID") commentID: Long): HttpResponse
 
     /**
      * 删除目录
+     *
+     * @param indexID 目录 ID
      */
     @DELETE("p1/indexes/{indexID}")
     suspend fun deleteIndex(@Path("indexID") indexID: Long): HttpResponse
 
     /**
      * 删除目录关联内容
+     *
+     * @param indexID 目录 ID
+     * @param id 关联内容 ID
      */
     @DELETE("p1/indexes/{indexID}/related/{id}")
     suspend fun deleteIndexRelated(
@@ -77,13 +91,15 @@ interface IndexApi {
     /**
      * 获取目录详情
      *
-     * @param indexID
+     * @param indexID 目录 ID
      */
     @GET("p1/indexes/{indexID}")
     suspend fun getIndex(@Path("indexID") indexID: Long): ComposeIndex
 
     /**
      * 获取目录的评论
+     *
+     * @param indexID 目录 ID
      */
     @GET("p1/indexes/{indexID}/comments")
     suspend fun getIndexComments(@Path("indexID") indexID: Long): List<ComposeReply>
@@ -91,7 +107,7 @@ interface IndexApi {
     /**
      * 获取目录的关联内容
      *
-     * @param indexID
+     * @param indexID 目录 ID
      * @param cat  (optional)
      * @param type  (optional)
      * @param limit max 100 (optional, default to 20)
@@ -108,6 +124,10 @@ interface IndexApi {
 
     /**
      * 更新目录关联内容
+     *
+     * @param indexID 目录 ID
+     * @param id 关联内容 ID
+     * @param param 请求参数
      */
     @PATCH("p1/indexes/{indexID}/related/{id}")
     suspend fun patchIndexRelated(
@@ -118,10 +138,45 @@ interface IndexApi {
 
     /**
      * 添加目录关联内容
+     *
+     * @param indexID 目录 ID
+     * @param param 请求参数
      */
     @PUT("p1/indexes/{indexID}/related")
     suspend fun putIndexRelated(
         @Path("indexID") indexID: Long,
         @Body param: IndexCreateParam
     ): ComposeId
+
+    /**
+     * 创建目录。
+     *
+     * @param param 目录标题、描述和可见性
+     */
+    @POST("p1/indexes")
+    suspend fun createIndex(@Body param: CreateIndexParam): ComposeId
+
+    /**
+     * 更新目录。
+     *
+     * @param indexID 目录 ID
+     * @param param 需要更新的字段
+     */
+    @PATCH("p1/indexes/{indexID}")
+    suspend fun updateIndex(
+        @Path("indexID") indexID: Long,
+        @Body param: UpdateIndexParam,
+    ): JsonObject
+
+    /**
+     * 编辑目录评论。
+     *
+     * @param commentID 评论 ID
+     * @param param 更新后的内容
+     */
+    @PUT("p1/indexes/-/comments/{commentID}")
+    suspend fun updateIndexComment(
+        @Path("commentID") commentID: Long,
+        @Body param: UpdateContent,
+    ): JsonObject
 }

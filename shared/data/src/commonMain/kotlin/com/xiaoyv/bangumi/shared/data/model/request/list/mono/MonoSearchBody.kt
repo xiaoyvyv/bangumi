@@ -17,6 +17,7 @@ data class MonoSearchBody(
     }
 }
 
+@Immutable
 @Serializable
 data class MonoSearchFilter(
     /**

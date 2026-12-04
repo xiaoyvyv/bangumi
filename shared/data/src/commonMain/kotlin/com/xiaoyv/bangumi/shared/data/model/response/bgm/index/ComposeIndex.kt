@@ -10,6 +10,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
+import com.xiaoyv.bangumi.shared.core.types.IndexType
 import com.xiaoyv.bangumi.shared.core.utils.addUrl
 import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeDateLong
 import com.xiaoyv.bangumi.shared.data.constant.WebConstant
@@ -29,11 +30,11 @@ data class ComposeIndex(
     @SerialName("id") val id: Long = 0,
     @SerialName("private") val `private`: Boolean = false,
     @SerialName("replies") val replies: Int = 0,
-    @SerialName("stats") val stats: ComposeIndexStats = ComposeIndexStats(),
+    @SerialName("stats") val stats: ComposeIndexStats = ComposeIndexStats.Empty,
     @SerialName("title") val title: String = "",
     @SerialName("total") val total: Int = 0,
-    @SerialName("type") val type: Int = 0,
-    @SerialName("uid") val uid: Int = 0,
+    @SerialName("type") @IndexType val type: Int = IndexType.USER,
+    @SerialName("uid") val uid: Long = 0,
     @SerialName("user") val creator: ComposeUser = ComposeUser.Empty,
 ) {
     val isBookmarked get() = collectedAt > 0

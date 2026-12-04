@@ -217,7 +217,7 @@ private fun BoxScope.EpisodeCell(
     textStyle: TextStyle,
 ) {
     val buttonColors = episodeCollectionButtonColors(item.collection.status, item.isAiring, item.isAired)
-    val isSplitter = item.splitter != null
+    val isSplitter = item.splitter.isNotEmpty()
     val showTypeBadge = !isSplitter && item.episodeType != EpisodeType.TYPE_MAIN
     var expanded by remember { mutableStateOf(false) }
     val openingFeedback = rememberMenuHapticFeedback()
@@ -258,7 +258,7 @@ private fun BoxScope.EpisodeCell(
             }
         } else {
             Text(
-                text = item.splitter ?: item.sortOrder.toTrimString(),
+                text = item.splitter.ifEmpty { item.sortOrder.toTrimString() },
                 color = if (isSplitter) MaterialTheme.colorScheme.onSecondaryContainer else buttonColors.contentColor,
                 style = if (isSplitter) MaterialTheme.typography.labelMedium else textStyle,
                 autoSize = if (isSplitter) null else episodeNumberAutoSize,

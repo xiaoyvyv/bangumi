@@ -14,17 +14,120 @@ import com.xiaoyv.bangumi.shared.core.utils.addUrl
 import com.xiaoyv.bangumi.shared.core.utils.forEachWithSeparator
 import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeList
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.subject.ComposeSubject
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
+import kotlinx.serialization.json.JsonDecoder
+import kotlinx.serialization.json.JsonEncoder
 
+/**
+ * 时间线中的条目收藏信息。
+ *
+ * @param subject 收藏的条目
+ * @param comment 评价
+ * @param rate 评分
+ * @param collectID 收藏 ID
+ */
+@Immutable
+@Serializable(with = ComposeTimelineSubjectSerializer::class)
+data class ComposeTimelineSubject(
+    @SerialName("subject") val subject: ComposeSubject = ComposeSubject.Empty,
+    @SerialName("comment") val comment: String = "",
+    @SerialName("rate") val rate: Double = 0.0,
+    @SerialName("collectID") val collectID: Long = 0,
+) {
+    companion object {
+        val Empty = ComposeTimelineSubject()
+    }
+}
+
+/**
+ * 兼容旧缓存中的整数评分，同时支持 API 返回的小数评分。
+ */
+object ComposeTimelineSubjectSerializer : KSerializer<ComposeTimelineSubject> {
+    override val descriptor: SerialDescriptor = TimelineSubjectBinaryFields.serializer().descriptor
+
+    override fun serialize(encoder: Encoder, value: ComposeTimelineSubject) {
+        if (encoder is JsonEncoder) {
+            encoder.encodeSerializableValue(
+                TimelineSubjectJsonFields.serializer(),
+                TimelineSubjectJsonFields(value.subject, value.comment, value.rate, value.collectID),
+            )
+        } else {
+            encoder.encodeSerializableValue(
+                TimelineSubjectBinaryFields.serializer(),
+                TimelineSubjectBinaryFields(
+                    subject = value.subject,
+                    comment = value.comment,
+                    rate = value.rate.toInt(),
+                    collectID = value.collectID,
+                    preciseRate = value.rate,
+                ),
+            )
+        }
+    }
+
+    override fun deserialize(decoder: Decoder): ComposeTimelineSubject {
+        if (decoder is JsonDecoder) {
+            val fields = decoder.decodeSerializableValue(TimelineSubjectJsonFields.serializer())
+            return ComposeTimelineSubject(fields.subject, fields.comment, fields.rate, fields.collectID)
+        }
+        val fields = decoder.decodeSerializableValue(TimelineSubjectBinaryFields.serializer())
+        return ComposeTimelineSubject(
+            subject = fields.subject,
+            comment = fields.comment,
+            rate = fields.preciseRate.takeUnless { it.isNaN() } ?: fields.rate.toDouble(),
+            collectID = fields.collectID,
+        )
+    }
+}
+
+/**
+ * 时间线条目的 JSON 字段。
+ *
+ * @param subject 收藏的条目
+ * @param comment 评价
+ * @param rate 评分
+ * @param collectID 收藏 ID
+ */
 @Immutable
 @Serializable
-data class ComposeTimelineSubject(
+private data class TimelineSubjectJsonFields(
+    @SerialName("subject") val subject: ComposeSubject = ComposeSubject.Empty,
+    @SerialName("comment") val comment: String = "",
+    @SerialName("rate") val rate: Double = 0.0,
+    @SerialName("collectID") val collectID: Long = 0,
+) {
+    companion object {
+        val Empty = TimelineSubjectJsonFields()
+    }
+}
+
+/**
+ * 时间线条目的二进制缓存字段。
+ *
+ * @param subject 收藏的条目
+ * @param comment 评价
+ * @param rate 兼容旧缓存的整数评分
+ * @param collectID 收藏 ID
+ * @param preciseRate 完整评分
+ */
+@Immutable
+@Serializable
+private data class TimelineSubjectBinaryFields(
     @SerialName("subject") val subject: ComposeSubject = ComposeSubject.Empty,
     @SerialName("comment") val comment: String = "",
     @SerialName("rate") val rate: Int = 0,
     @SerialName("collectID") val collectID: Long = 0,
-)
+    @SerialName("preciseRate") val preciseRate: Double = Double.NaN,
+) {
+    companion object {
+        val Empty = TimelineSubjectBinaryFields()
+    }
+}
 
 @Composable
 fun SerializeList<ComposeTimelineSubject>.rememberTimelineTitle(

@@ -85,14 +85,14 @@ fun SubjectDetailEpisodeScreen(
             contentPadding = PaddingValues(bottom = if (showSlider) 120.dp else 0.dp)
         ) {
             items.forEach { episode ->
-                if (!episode.splitter.isNullOrBlank()) {
+                if (episode.splitter.isNotBlank()) {
                     stickyHeader(key = "header_${episode.splitter}") {
                         DetailSectionTitle(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .background(MaterialTheme.colorScheme.surface)
                                 .padding(top = ContentMargin),
-                            title = episode.splitter.orEmpty(),
+                            title = episode.splitter,
                             divider = true
                         )
                     }

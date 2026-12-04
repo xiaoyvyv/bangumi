@@ -7,9 +7,9 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
- * 
+ * 举报内容的请求。
  *
- * @param type
+ * @param type 举报对象类型
  * @param id 被举报对象的 ID
  * @param reason 原因分类
  * @param comment 举报说明（可选）

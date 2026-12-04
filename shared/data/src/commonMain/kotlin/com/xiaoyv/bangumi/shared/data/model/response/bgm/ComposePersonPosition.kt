@@ -9,6 +9,7 @@ import kotlinx.serialization.Serializable
 data class ComposePersonPosition(
     @SerialName("summary") val summary: String = "",
     @SerialName("type") val type: ComposePersonPersonType = ComposePersonPersonType.Empty,
+    @SerialName("appearEps") val appearEps: String = "",
 ) {
     companion object {
         val All = ComposePersonPosition(

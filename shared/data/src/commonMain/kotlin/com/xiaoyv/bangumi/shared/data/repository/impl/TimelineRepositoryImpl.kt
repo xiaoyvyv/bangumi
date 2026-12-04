@@ -6,6 +6,7 @@ import com.xiaoyv.bangumi.shared.core.types.TimelineTarget
 import com.xiaoyv.bangumi.shared.data.api.client.ApiClient
 import com.xiaoyv.bangumi.shared.data.manager.app.PreferenceStore
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.CreateCommentParam
+import com.xiaoyv.bangumi.shared.data.model.request.bgm.CreateTimelineSayRequest
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.LikeCommentParam
 import com.xiaoyv.bangumi.shared.data.model.response.base.ComposeId
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeReply
@@ -70,7 +71,6 @@ class TimelineRepositoryImpl(
 
                         getUserTimeline(
                             username = username,
-                            cat = null,
                             limit = pagingConfig.pageSize,
                             until = it?.toLong()
                         ).map { timeline -> timeline.copy(user = user).normalized() }
@@ -79,7 +79,6 @@ class TimelineRepositoryImpl(
                     client.requestNextTimelineApi {
                         getTimeline(
                             mode = target,
-                            cat = null,
                             limit = pagingConfig.pageSize,
                             until = it?.toLong()
                         ).map { timeline -> timeline.normalized() }
@@ -91,7 +90,7 @@ class TimelineRepositoryImpl(
     }
 
     override suspend fun fetchTimelineReplies(timelineId: Long): Result<List<ComposeReply>> = client.requestNextTimelineApi {
-        getTimelineReplies(timelineId.toInt()).normalizedReplies()
+        getTimelineReplies(timelineId).normalizedReplies()
     }
 
     override suspend fun submitCreateTimeline(
@@ -99,7 +98,7 @@ class TimelineRepositoryImpl(
         turnstileToken: String
     ): Result<ComposeId> = client.requestNextTimelineApi {
         createTimelineSay(
-            CreateCommentParam(
+            CreateTimelineSayRequest(
                 content = content,
                 turnstileToken = turnstileToken
             )
@@ -113,7 +112,7 @@ class TimelineRepositoryImpl(
         replyTo: Long?,
     ): Result<ComposeId> = client.requestNextTimelineApi {
         createTimelineReply(
-            timelineID = timelineId.toInt(),
+            timelineID = timelineId,
             param = CreateCommentParam(
                 content = content,
                 turnstileToken = turnstile,

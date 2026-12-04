@@ -19,8 +19,8 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import com.xiaoyv.bangumi.shared.ui.view.BgmListItem as ListItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SecondaryScrollableTabRow
 import com.xiaoyv.bangumi.shared.ui.view.BgmScaffold as Scaffold
-import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -240,7 +240,7 @@ private fun WorkflowsScreenContent(
                         horizontalPadding = ContentMargin,
                     )
                 } else {
-                    ScrollableTabRow(
+                    SecondaryScrollableTabRow(
                         selectedTabIndex = selectedCategory.ordinal,
                         edgePadding = ContentMargin,
                         divider = { HorizontalDivider() },
