@@ -105,11 +105,13 @@ fun VideoControllerBar(
                 fontFamily = FontFamily.Monospace,
                 style = MaterialTheme.typography.labelMedium,
             )
+            val sliderState = remember { SliderState() }
+            sliderState.value = progress.coerceIn(0f, 1f)
             Slider(
                 modifier = Modifier
                     .weight(1f)
                     .padding(horizontal = VideoMarginHalf),
-                value = progress.coerceIn(0f, 1f),
+                state = sliderState,
                 onValueChange = {
                     if (duration > 0L) sliderPreviewPositionMillis = (duration * it).toLong()
                     onInteraction()
@@ -209,7 +211,7 @@ internal fun VideoProgressSliderTrack(
     progressColor: Color,
     trackColor: Color,
 ) {
-    val valueRange = sliderState.valueRange
+    val valueRange = sliderState.trackRange
     val progress = if (valueRange.endInclusive > valueRange.start) {
         (sliderState.value - valueRange.start) / (valueRange.endInclusive - valueRange.start)
     } else {

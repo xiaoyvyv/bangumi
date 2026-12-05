@@ -4,6 +4,7 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
     repositories {
+        mavenCentral()
         google {
             mavenContent {
                 includeGroupAndSubgroups("androidx")
@@ -11,13 +12,14 @@ pluginManagement {
                 includeGroupAndSubgroups("com.google")
             }
         }
-        mavenCentral()
+        maven("https://maven.aliyun.com/repository/gradle-plugin")
         gradlePluginPortal()
     }
 }
 
 dependencyResolutionManagement {
     repositories {
+        mavenCentral()
         google {
             mavenContent {
                 includeGroupAndSubgroups("androidx")
@@ -25,10 +27,9 @@ dependencyResolutionManagement {
                 includeGroupAndSubgroups("com.google")
             }
         }
-        mavenCentral()
+        maven("https://maven.aliyun.com/repository/public")
         mavenLocal()
         maven("https://jogamp.org/deployment/maven")
-        maven("https://maven.aliyun.com/repository/public")
         maven("https://jitpack.io")
     }
 }

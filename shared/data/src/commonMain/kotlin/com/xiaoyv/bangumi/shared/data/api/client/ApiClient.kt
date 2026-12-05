@@ -68,6 +68,7 @@ import com.xiaoyv.bangumi.shared.data.repository.impl.UserRepositoryImpl.Compani
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.logging.LogLevel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.CoroutineContext
 

@@ -988,7 +988,8 @@ private fun NavigationSuiteItem(
                 if ((!isNavigationSuite && navigationItemColors == null) || isNavigationSuite) {
                     ShortNavigationBarItemDefaults.colors(
                         selectedIconColor = defaultColors.selectedIconColor,
-                        selectedTextColor = defaultColors.selectedTextColor,
+                        selectedTextColorTopIconPosition = defaultColors.selectedTextColor,
+                        selectedTextColorStartIconPosition = defaultColors.selectedTextColor,
                         selectedIndicatorColor = defaultColors.selectedIndicatorColor,
                         unselectedIconColor = defaultColors.unselectedIconColor,
                         unselectedTextColor = defaultColors.unselectedTextColor,
