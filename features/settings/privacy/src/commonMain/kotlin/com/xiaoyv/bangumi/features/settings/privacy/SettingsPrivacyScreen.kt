@@ -3,7 +3,6 @@ package com.xiaoyv.bangumi.features.settings.privacy
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpScrollState as rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.Scaffold
@@ -23,9 +22,9 @@ import com.xiaoyv.bangumi.core_resource.resources.settings_privacy_friend_notify
 import com.xiaoyv.bangumi.core_resource.resources.settings_privacy_interactive
 import com.xiaoyv.bangumi.core_resource.resources.settings_privacy_mention_notify
 import com.xiaoyv.bangumi.core_resource.resources.settings_privacy_notification
-import com.xiaoyv.bangumi.core_resource.resources.settings_privacy_nsfw_allow
 import com.xiaoyv.bangumi.core_resource.resources.settings_privacy_nsfw_show
 import com.xiaoyv.bangumi.core_resource.resources.settings_privacy_nsfw_show_desc
+import com.xiaoyv.bangumi.core_resource.resources.settings_privacy_nsfw_unavailable
 import com.xiaoyv.bangumi.core_resource.resources.settings_privacy_pm
 import com.xiaoyv.bangumi.core_resource.resources.settings_privacy_preference
 import com.xiaoyv.bangumi.core_resource.resources.settings_privacy_timeline_collect_reply
@@ -46,6 +45,7 @@ import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
+import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpScrollState as rememberScrollState
 
 @Composable
 fun SettingsPrivacyRoute(
@@ -119,23 +119,13 @@ private fun SettingsPrivacyScreenContent(
         SettingContainer(label = { Text(text = stringResource(Res.string.settings_privacy_preference)) }) {
             SettingSwitchItem(
                 title = stringResource(Res.string.settings_privacy_nsfw_show),
-                description = stringResource(Res.string.settings_privacy_nsfw_show_desc),
-                shape = ListItemDefaults.segmentedShapes(0, 2),
+                description = stringResource(if (preferences.canSetNsfwSubject) Res.string.settings_privacy_nsfw_show_desc else Res.string.settings_privacy_nsfw_unavailable),
+                shape = ListItemDefaults.segmentedShapes(0, 1),
                 value = preferences.showNsfwSubject,
+                enabled = preferences.canSetNsfwSubject && !state.loading,
                 onValueChange = { checked ->
                     val updated = privacy.copy(
                         preferences = preferences.copy(showNsfwSubject = checked)
-                    )
-                    onActionEvent(SettingsPrivacyEvent.Action.OnUpdatePrivacy(updated))
-                }
-            )
-            SettingSwitchItem(
-                title = stringResource(Res.string.settings_privacy_nsfw_allow),
-                shape = ListItemDefaults.segmentedShapes(1, 2),
-                value = preferences.allowNsfw,
-                onValueChange = { checked ->
-                    val updated = privacy.copy(
-                        preferences = preferences.copy(allowNsfw = checked)
                     )
                     onActionEvent(SettingsPrivacyEvent.Action.OnUpdatePrivacy(updated))
                 }
@@ -150,6 +140,7 @@ private fun SettingsPrivacyScreenContent(
                 shape = ListItemDefaults.segmentedShapes(0, 4),
                 value = TabTokens.privacyScope3Tabs.find { it.type == settings.privateMessage.value }?.displayText().orEmpty(),
                 items = TabTokens.privacyScope3Tabs,
+                enabled = !state.loading,
                 onClick = { value ->
                     val enumVal = ComposeUserPrivacy.ComposeUserPrivacySettings.PrivacyPrivateMessage.entries.find { it.value == value }
                         ?: ComposeUserPrivacy.ComposeUserPrivacySettings.PrivacyPrivateMessage.ALL
@@ -166,6 +157,7 @@ private fun SettingsPrivacyScreenContent(
                 shape = ListItemDefaults.segmentedShapes(1, 4),
                 value = TabTokens.privacyScope3Tabs.find { it.type == settings.timelineReply.value }?.displayText().orEmpty(),
                 items = TabTokens.privacyScope3Tabs,
+                enabled = !state.loading,
                 onClick = { value ->
                     val enumVal = ComposeUserPrivacy.ComposeUserPrivacySettings.PrivacyTimelineReply.entries.find { it.value == value }
                         ?: ComposeUserPrivacy.ComposeUserPrivacySettings.PrivacyTimelineReply.ALL
@@ -182,6 +174,7 @@ private fun SettingsPrivacyScreenContent(
                 shape = ListItemDefaults.segmentedShapes(2, 4),
                 value = TabTokens.privacyScope3Tabs.find { it.type == settings.timelineCollectReply.value }?.displayText().orEmpty(),
                 items = TabTokens.privacyScope3Tabs,
+                enabled = !state.loading,
                 onClick = { value ->
                     val enumVal = ComposeUserPrivacy.ComposeUserPrivacySettings.PrivacyTimelineCollectReply.entries.find { it.value == value }
                         ?: ComposeUserPrivacy.ComposeUserPrivacySettings.PrivacyTimelineCollectReply.ALL
@@ -198,6 +191,7 @@ private fun SettingsPrivacyScreenContent(
                 shape = ListItemDefaults.segmentedShapes(3, 4),
                 value = TabTokens.privacyScope2Tabs.find { it.type == settings.follow.value }?.displayText().orEmpty(),
                 items = TabTokens.privacyScope2Tabs,
+                enabled = !state.loading,
                 onClick = { value ->
                     val enumVal = ComposeUserPrivacy.ComposeUserPrivacySettings.PrivacyFollow.entries.find { it.value == value }
                         ?: ComposeUserPrivacy.ComposeUserPrivacySettings.PrivacyFollow.ALL
@@ -217,6 +211,7 @@ private fun SettingsPrivacyScreenContent(
                 shape = ListItemDefaults.segmentedShapes(0, 3),
                 value = TabTokens.privacyScope3Tabs.find { it.type == settings.mentionNotification.value }?.displayText().orEmpty(),
                 items = TabTokens.privacyScope3Tabs,
+                enabled = !state.loading,
                 onClick = { value ->
                     val enumVal = ComposeUserPrivacy.ComposeUserPrivacySettings.PrivacyMentionNotification.entries.find { it.value == value }
                         ?: ComposeUserPrivacy.ComposeUserPrivacySettings.PrivacyMentionNotification.ALL
@@ -233,6 +228,7 @@ private fun SettingsPrivacyScreenContent(
                 shape = ListItemDefaults.segmentedShapes(1, 3),
                 value = TabTokens.privacyScope3Tabs.find { it.type == settings.commentNotification.value }?.displayText().orEmpty(),
                 items = TabTokens.privacyScope3Tabs,
+                enabled = !state.loading,
                 onClick = { value ->
                     val enumVal = ComposeUserPrivacy.ComposeUserPrivacySettings.PrivacyCommentNotification.entries.find { it.value == value }
                         ?: ComposeUserPrivacy.ComposeUserPrivacySettings.PrivacyCommentNotification.ALL
@@ -249,6 +245,7 @@ private fun SettingsPrivacyScreenContent(
                 shape = ListItemDefaults.segmentedShapes(2, 3),
                 value = TabTokens.privacyScope2Tabs.find { it.type == settings.friendNotification.value }?.displayText().orEmpty(),
                 items = TabTokens.privacyScope2Tabs,
+                enabled = !state.loading,
                 onClick = { value ->
                     val enumVal = ComposeUserPrivacy.ComposeUserPrivacySettings.PrivacyFriendNotification.entries.find { it.value == value }
                         ?: ComposeUserPrivacy.ComposeUserPrivacySettings.PrivacyFriendNotification.ALL

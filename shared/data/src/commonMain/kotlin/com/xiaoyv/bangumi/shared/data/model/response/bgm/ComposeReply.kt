@@ -1,7 +1,6 @@
 package com.xiaoyv.bangumi.shared.data.model.response.bgm
 
 import androidx.compose.runtime.Immutable
-
 import com.xiaoyv.bangumi.shared.core.types.CollectionType
 import com.xiaoyv.bangumi.shared.core.utils.Node
 import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeDateLong
@@ -12,7 +11,6 @@ import com.xiaoyv.bangumi.shared.data.model.response.bgm.topic.ComposeTopicDetai
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.user.ComposeUser
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonNames
@@ -20,7 +18,7 @@ import kotlinx.serialization.json.JsonNames
 private const val REPLY_STATE_NORMAL = 0
 private const val REPLY_STATE_DELETED = 6
 
-@OptIn(ExperimentalSerializationApi::class)
+
 @Immutable
 @Serializable
 data class ComposeReply(

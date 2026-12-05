@@ -152,6 +152,7 @@ fun <T : Any> SettingOptionItem(
     description: String? = null,
     value: String,
     items: SerializeList<ComposeTextTab<T>>,
+    enabled: Boolean = true,
     onClick: (T) -> Unit,
 ) {
     val dialogState = rememberAlertDialogState()
@@ -170,6 +171,7 @@ fun <T : Any> SettingOptionItem(
         title = title,
         shape = shape,
         trailingContent = { SettingItemTrailing(text = value) },
+        enabled = enabled,
         onClick = { dialogState.show() }
     )
 }
@@ -180,14 +182,17 @@ fun SettingSwitchItem(
     shape: ListItemShapes,
     description: String? = null,
     value: Boolean,
+    enabled: Boolean = true,
     onValueChange: (Boolean) -> Unit,
 ) {
     SettingItem(
         title = title,
         shape = shape,
+        enabled = enabled,
         trailingContent = {
             Switch(
                 checked = value,
+                enabled = enabled,
                 onCheckedChange = onValueChange
             )
         },

@@ -353,7 +353,7 @@
     <string name="settings_privacy_preference">内容偏好</string>
     <string name="settings_privacy_nsfw_show">显示敏感内容 (NSFW)</string>
     <string name="settings_privacy_nsfw_show_desc">在搜索和列表中显示包含敏感/成人内容的条目</string>
-    <string name="settings_privacy_nsfw_allow">允许查看敏感内容</string>
+    <string name="settings_privacy_nsfw_unavailable">当前账号无法修改敏感内容显示设置</string>
     <string name="settings_privacy_interactive">互动与隐私</string>
     <string name="settings_privacy_pm">接收站内私信</string>
     <string name="settings_privacy_timeline_reply">吐槽动向回复</string>

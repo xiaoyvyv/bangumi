@@ -2,7 +2,6 @@ package com.xiaoyv.bangumi.shared.core.utils.serialization
 
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.toImmutableMap
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.MapSerializer
@@ -17,7 +16,7 @@ class ImmutableMapSerializer<K, V>(
     private val valueSerializer: KSerializer<V>,
 ) : KSerializer<ImmutableMap<K, V>> {
 
-    @OptIn(ExperimentalSerializationApi::class)
+
     override val descriptor: SerialDescriptor =
         MapSerializer(keySerializer, valueSerializer).descriptor
 

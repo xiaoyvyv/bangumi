@@ -9,6 +9,7 @@ import com.xiaoyv.bangumi.shared.core.mvi.postToast
 import com.xiaoyv.bangumi.shared.core.mvi.reduceData
 import com.xiaoyv.bangumi.shared.core.mvi.reduceError
 import com.xiaoyv.bangumi.shared.core.utils.errMsg
+import com.xiaoyv.bangumi.shared.data.model.request.bgm.toPrivacyUpdate
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.user.ComposeUserPrivacy
 import com.xiaoyv.bangumi.shared.data.repository.UserRepository
 import org.jetbrains.compose.resources.getString
@@ -46,9 +47,11 @@ class SettingsPrivacyViewModel(
 
     private fun onUpdatePrivacy(privacy: ComposeUserPrivacy) = intent {
         val previousPrivacy = state.data.privacy
+        if (state.data.loading) return@intent
+        val update = privacy.toPrivacyUpdate(previousPrivacy) ?: return@intent
         reduceData { state.copy(privacy = privacy, loading = true) }
 
-        userRepository.submitUserPrivacy(privacy)
+        userRepository.submitUserPrivacy(update)
             .onFailure {
                 reduceData { state.copy(privacy = previousPrivacy, loading = false) }
                 postToast { it.errMsg }

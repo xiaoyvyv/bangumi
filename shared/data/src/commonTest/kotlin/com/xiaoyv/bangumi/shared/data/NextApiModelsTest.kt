@@ -11,50 +11,49 @@ import com.xiaoyv.bangumi.shared.data.model.request.bgm.SearchCharacterFilter
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.SearchCharacterParam
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.SearchPersonFilter
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.SearchPersonParam
-import com.xiaoyv.bangumi.shared.data.model.request.list.subject.SubjectSearchBody
-import kotlinx.collections.immutable.persistentListOf
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.UpdatePrivacyParam
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.UpdatePrivacyPreferences
+import com.xiaoyv.bangumi.shared.data.model.request.bgm.toPrivacyUpdate
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.wiki.PatchPersonWikiParam
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.wiki.WikiMonoEdit
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.wiki.WikiPersonEdit
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.wiki.WikiPersonProfession
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.wiki.WikiSubjectExpectedRevision
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeFriendlist
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeInfobox
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposePlatform
+import com.xiaoyv.bangumi.shared.data.model.request.list.subject.SubjectSearchBody
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeApiError
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeEpisode
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeCollectionInfo
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.grouped
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeMonoCast
+import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeFriendlist
+import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeInfobox
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeMono
+import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeMonoCast
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeMonoPhoto
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposePage
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.transform
+import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposePlatform
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeReply
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.reaction.ComposeReaction
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.home.ComposeHomeProgress
+import com.xiaoyv.bangumi.shared.data.model.response.bgm.grouped
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.home.ComposeHome
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.subject.ComposeSubjectHome
+import com.xiaoyv.bangumi.shared.data.model.response.bgm.home.ComposeHomeProgress
+import com.xiaoyv.bangumi.shared.data.model.response.bgm.reaction.ComposeReaction
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.subject.ComposeSubject
+import com.xiaoyv.bangumi.shared.data.model.response.bgm.subject.ComposeSubjectHome
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.timeline.ComposeTimelineSubject
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.user.ComposeUserDisplay
+import com.xiaoyv.bangumi.shared.data.model.response.bgm.transform
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.user.ComposeUser
+import com.xiaoyv.bangumi.shared.data.model.response.bgm.user.ComposeUserDisplay
+import com.xiaoyv.bangumi.shared.data.model.response.bgm.user.ComposeUserPrivacy
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.user.ComposeUserStats
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.protobuf.ProtoBuf
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-@OptIn(ExperimentalSerializationApi::class)
+
 class NextApiModelsTest {
     @Test
     fun encodeTopicWithTurnstileToken() {
@@ -72,6 +71,47 @@ class NextApiModelsTest {
         val preferences = json.getValue("preferences").jsonObject
         assertEquals(setOf("showNsfwSubject"), preferences.keys)
         assertEquals("false", preferences.getValue("showNsfwSubject").toString())
+    }
+
+    @Test
+    fun privacyUpdateContainsOnlyChangedWritableFields() {
+        val previous = ComposeUserPrivacy.Empty
+        val updated = previous.copy(
+            settings = previous.settings.copy(
+                follow = ComposeUserPrivacy.ComposeUserPrivacySettings.PrivacyFollow.NONE,
+            )
+        )
+        val json = defaultJson.parseToJsonElement(
+            defaultJson.encodeToString(
+                updated.toPrivacyUpdate(previous)!!
+            )
+        ).jsonObject
+        assertEquals(setOf("settings"), json.keys)
+        assertEquals(setOf("follow"), json.getValue("settings").jsonObject.keys)
+        assertEquals("\"none\"", json.getValue("settings").jsonObject.getValue("follow").toString())
+
+        val restricted =
+            previous.copy(preferences = previous.preferences.copy(canSetNsfwSubject = false))
+        val changed = restricted.copy(
+            preferences = restricted.preferences.copy(
+                showNsfwSubject = true,
+                allowNsfw = true
+            )
+        )
+        assertEquals(null, changed.toPrivacyUpdate(restricted))
+        assertEquals(null, previous.toPrivacyUpdate(previous))
+
+        val allowed = previous.copy(preferences = previous.preferences.copy(showNsfwSubject = true))
+        val preferenceJson = defaultJson.parseToJsonElement(
+            defaultJson.encodeToString(
+                allowed.toPrivacyUpdate(previous)!!
+            )
+        ).jsonObject
+        assertEquals(setOf("preferences"), preferenceJson.keys)
+        assertEquals(
+            "true",
+            preferenceJson.getValue("preferences").jsonObject.getValue("showNsfwSubject").toString()
+        )
     }
 
     @Test

@@ -8,11 +8,12 @@ import com.xiaoyv.bangumi.shared.core.utils.ResultZip2
 import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeList
 import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeMap
 import com.xiaoyv.bangumi.shared.data.model.request.bgm.NextWebLoginParam
+import com.xiaoyv.bangumi.shared.data.model.request.bgm.UpdatePrivacyParam
 import com.xiaoyv.bangumi.shared.data.model.request.list.user.ListUserParam
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeAuthToken
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeReportResult
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeFriend
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposePage
+import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeReportResult
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeUnRead
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.home.ComposeHome
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.pm.ComposePmConversation
@@ -72,7 +73,7 @@ interface UserRepository {
 
     suspend fun submitLogin(param: NextWebLoginParam): Result<ComposeUser>
 
-    suspend fun submitUserPrivacy(privacy: ComposeUserPrivacy): Result<ComposeUserPrivacy>
+    suspend fun submitUserPrivacy(privacy: UpdatePrivacyParam): Result<ComposeUserPrivacy>
 
     suspend fun submitRequestToken(formHash: String): Result<ComposeAuthToken>
 

@@ -3,6 +3,7 @@ package com.xiaoyv.bangumi.shared.data.model.request.bgm
 import androidx.compose.runtime.Immutable
 import com.xiaoyv.bangumi.shared.core.types.PrivacyAudience
 import com.xiaoyv.bangumi.shared.core.types.PrivacyBinaryAudience
+import com.xiaoyv.bangumi.shared.data.model.response.bgm.user.ComposeUserPrivacy
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -63,4 +64,27 @@ data class UpdatePrivacyPreferences(
     companion object {
         val Empty = UpdatePrivacyPreferences()
     }
+}
+
+/**
+ * 根据服务端状态生成只包含变更字段的请求。
+ *
+ * @param previous 修改前的隐私设置
+ * @return 有可提交的变更时返回请求，否则返回 null
+ */
+fun ComposeUserPrivacy.toPrivacyUpdate(previous: ComposeUserPrivacy): UpdatePrivacyParam? {
+    val changedSettings = UpdatePrivacySettings(
+        privateMessage = settings.privateMessage.value.takeIf { settings.privateMessage != previous.settings.privateMessage },
+        timelineReply = settings.timelineReply.value.takeIf { settings.timelineReply != previous.settings.timelineReply },
+        timelineCollectReply = settings.timelineCollectReply.value.takeIf { settings.timelineCollectReply != previous.settings.timelineCollectReply },
+        follow = settings.follow.value.takeIf { settings.follow != previous.settings.follow },
+        mentionNotification = settings.mentionNotification.value.takeIf { settings.mentionNotification != previous.settings.mentionNotification },
+        commentNotification = settings.commentNotification.value.takeIf { settings.commentNotification != previous.settings.commentNotification },
+        friendNotification = settings.friendNotification.value.takeIf { settings.friendNotification != previous.settings.friendNotification },
+    ).takeUnless { it == UpdatePrivacySettings.Empty }
+    val changedPreferences = preferences.showNsfwSubject
+        .takeIf { previous.preferences.canSetNsfwSubject && it != previous.preferences.showNsfwSubject }
+        ?.let { UpdatePrivacyPreferences(showNsfwSubject = it) }
+    return if (changedSettings == null && changedPreferences == null) null
+    else UpdatePrivacyParam(settings = changedSettings, preferences = changedPreferences)
 }
