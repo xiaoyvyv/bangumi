@@ -117,25 +117,25 @@ internal object BilibiliUtils {
             return
         }
 
-        putIfAbsent("order", "totalrank")
-        putIfAbsent("search_type", "video")
-        putIfAbsent("__refresh__", "true")
-        putIfAbsent("_extra", "")
-        putIfAbsent("ad_resource", "5654")
-        putIfAbsent("category_id", "")
-        putIfAbsent("context", "")
-        putIfAbsent("from_source", "")
-        putIfAbsent("from_spmid", "333.337")
-        putIfAbsent("gaia_vtoken", "")
-        putIfAbsent("highlight", "1")
-        putIfAbsent("platform", "pc")
-        putIfAbsent("single_column", "0")
-        putIfAbsent("source_tag", "3")
-        putIfAbsent("web_location", "1430654")
-        putIfAbsent("qv_id", randomQueryViewId())
+        getOrPut("order") { "totalrank" }
+        getOrPut("search_type") { "video" }
+        getOrPut("__refresh__") { "true" }
+        getOrPut("_extra") { "" }
+        getOrPut("ad_resource") { "5654" }
+        getOrPut("category_id") { "" }
+        getOrPut("context") { "" }
+        getOrPut("from_source") { "" }
+        getOrPut("from_spmid") { "333.337" }
+        getOrPut("gaia_vtoken") { "" }
+        getOrPut("highlight") { "1" }
+        getOrPut("platform") { "pc" }
+        getOrPut("single_column") { "0" }
+        getOrPut("source_tag") { "3" }
+        getOrPut("web_location") { "1430654" }
+        getOrPut("qv_id") { randomQueryViewId() }
         val page = get("page")?.toIntOrNull() ?: 1
         if (page > 1) {
-            putIfAbsent("dynamic_offset", ((page - 1) * 24).toString())
+            getOrPut("dynamic_offset") { ((page - 1) * 24).toString() }
         }
     }
 

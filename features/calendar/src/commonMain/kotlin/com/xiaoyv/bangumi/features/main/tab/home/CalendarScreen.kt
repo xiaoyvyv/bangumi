@@ -12,10 +12,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.LineStyle
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -40,6 +36,10 @@ import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.component.pager.BgmTabHorizontalPager
 import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpLazyGridState
 import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpLazyListState
+import com.xiaoyv.bangumi.shared.ui.components.Icon
+import com.xiaoyv.bangumi.shared.ui.components.IconButton
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
+import com.xiaoyv.bangumi.shared.ui.components.Scaffold
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.calendarWeekDays
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
 import com.xiaoyv.bangumi.shared.ui.kts.isExtraSmallScreen

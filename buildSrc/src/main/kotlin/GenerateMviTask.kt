@@ -103,7 +103,7 @@ abstract class GenerateMviTask : DefaultTask() {
                     "\n" +
                     "import ${ns}.business.${mName}ViewModel\n" +
                     "import org.koin.core.module.dsl.viewModelOf\n" +
-                    "import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy\n" +
+                    "import com.xiaoyv.bangumi.shared.ui.components.ListDetailSceneStrategy\n" +
                     "import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen\n" +
                     "import com.xiaoyv.bangumi.shared.ui.component.navigation.navScope\n" +
                     "import com.xiaoyv.bangumi.shared.ui.component.navigation.navigator\n" +
@@ -159,8 +159,8 @@ abstract class GenerateMviTask : DefaultTask() {
                     "import androidx.compose.foundation.layout.padding\n" +
                     "import androidx.compose.foundation.rememberScrollState\n" +
                     "import androidx.compose.foundation.verticalScroll\n" +
-                    "import androidx.compose.material3.Scaffold\n" +
-                    "import androidx.compose.material3.TopAppBarDefaults\n" +
+                    "import com.xiaoyv.bangumi.shared.ui.components.Scaffold\n" +
+                    "import com.xiaoyv.bangumi.shared.ui.components.TopAppBarDefaults\n" +
                     "import androidx.compose.runtime.Composable\n" +
                     "import androidx.compose.runtime.getValue\n" +
                     "import androidx.compose.ui.Modifier\n" +

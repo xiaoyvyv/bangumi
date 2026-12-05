@@ -10,11 +10,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.LocalMinimumInteractiveComponentSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -23,13 +18,25 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.xiaoyv.bangumi.core_resource.resources.Res
+import com.xiaoyv.bangumi.core_resource.resources.global_invalid_input
 import com.xiaoyv.bangumi.shared.core.types.settings.SettingIndication
 import com.xiaoyv.bangumi.shared.core.types.settings.SettingTheme
+import com.xiaoyv.bangumi.shared.core.types.settings.SettingUiStyle
 import com.xiaoyv.bangumi.shared.data.manager.shared.currentSettings
 import com.xiaoyv.bangumi.shared.libnative.component.SideEffectForStatusBar
+import com.xiaoyv.bangumi.shared.ui.components.LocalContentColor
+import com.xiaoyv.bangumi.shared.ui.components.LocalMinimumInteractiveComponentSize
+import com.xiaoyv.bangumi.shared.ui.components.LocalTextFieldErrorMessage
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
+import com.xiaoyv.bangumi.shared.ui.components.ProvideUiStyle
+import com.xiaoyv.bangumi.shared.ui.components.UiStyle
+import com.xiaoyv.bangumi.shared.ui.components.darkColorScheme
+import com.xiaoyv.bangumi.shared.ui.components.lightColorScheme
 import org.koin.compose.KoinApplicationPreview
 import org.koin.dsl.ModuleDeclaration
 import org.koin.dsl.module
+import org.jetbrains.compose.resources.stringResource
 
 val BgmIcons = Icons.Rounded
 val BgmDefaultIcons = Icons.Default
@@ -122,12 +129,65 @@ fun currentInDarkTheme(): Boolean {
 }
 
 
+/**
+ * 为应用内容提供主题、界面风格和根容器。
+ *
+ * @param minWidthDp 页面使用的最小逻辑宽度。
+ * @param darkTheme 是否使用深色主题。
+ * @param modifier 应用于根容器的修饰符。
+ * @param content 应用内容。
+ */
 @Composable
 fun BgmAppTheme(
     minWidthDp: Dp = 375.dp,
     darkTheme: Boolean = currentInDarkTheme(),
     modifier: Modifier = Modifier,
-    containerColor: Color? = MaterialTheme.colorScheme.background,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    BgmAppThemeContent(
+        minWidthDp = minWidthDp,
+        darkTheme = darkTheme,
+        modifier = modifier,
+        containerColor = MaterialTheme.colorScheme.background,
+        useStyleBackground = true,
+        content = content,
+    )
+}
+
+/**
+ * 为应用内容提供主题、界面风格和指定背景的根容器。
+ *
+ * @param minWidthDp 页面使用的最小逻辑宽度。
+ * @param darkTheme 是否使用深色主题。
+ * @param modifier 应用于根容器的修饰符。
+ * @param containerColor 根容器颜色；为空时不绘制背景。
+ * @param content 应用内容。
+ */
+@Composable
+fun BgmAppTheme(
+    minWidthDp: Dp = 375.dp,
+    darkTheme: Boolean = currentInDarkTheme(),
+    modifier: Modifier = Modifier,
+    containerColor: Color?,
+    content: @Composable BoxScope.() -> Unit,
+) {
+    BgmAppThemeContent(
+        minWidthDp = minWidthDp,
+        darkTheme = darkTheme,
+        modifier = modifier,
+        containerColor = containerColor,
+        useStyleBackground = false,
+        content = content,
+    )
+}
+
+@Composable
+private fun BgmAppThemeContent(
+    minWidthDp: Dp,
+    darkTheme: Boolean,
+    modifier: Modifier,
+    containerColor: Color?,
+    useStyleBackground: Boolean,
     content: @Composable BoxScope.() -> Unit,
 ) = MinWidthDensityProvider(minWidthDp) {
     SideEffectForStatusBar(darkTheme)
@@ -142,6 +202,7 @@ fun BgmAppTheme(
 
             CompositionLocalProvider(
                 LocalContentMargins provides contentMargins,
+                LocalTextFieldErrorMessage provides stringResource(Res.string.global_invalid_input),
                 LocalMinimumInteractiveComponentSize provides 20.dp,
                 LocalContentColor provides if (darkTheme) darkScheme.onSurface else lightScheme.onSurface,
                 LocalIndication provides when (settings.ui.indication) {
@@ -150,10 +211,30 @@ fun BgmAppTheme(
                     else -> NoIndication
                 }
             ) {
-                Box(
-                    modifier = if (containerColor == null) modifier else modifier.background(containerColor),
-                    content = content
-                )
+                ProvideUiStyle(
+                    style = if (settings.ui.uiStyle == SettingUiStyle.MIUIX) {
+                        UiStyle.MIUIX
+                    } else {
+                        UiStyle.MATERIAL
+                    },
+                    darkTheme = darkTheme,
+                ) {
+                    val resolvedContainerColor = if (
+                        useStyleBackground && settings.ui.uiStyle == SettingUiStyle.MIUIX
+                    ) {
+                        MaterialTheme.colorScheme.background
+                    } else {
+                        containerColor
+                    }
+                    Box(
+                        modifier = if (resolvedContainerColor == null) {
+                            modifier
+                        } else {
+                            modifier.background(resolvedContainerColor)
+                        },
+                        content = content
+                    )
+                }
             }
         }
     )

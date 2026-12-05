@@ -4,11 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -17,6 +12,11 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.xiaoyv.bangumi.shared.ui.components.Icon
+import com.xiaoyv.bangumi.shared.ui.components.IconButton
+import com.xiaoyv.bangumi.shared.ui.components.Text
+import com.xiaoyv.bangumi.shared.ui.components.TopAppBar
+import com.xiaoyv.bangumi.shared.ui.components.TopAppBarDefaults
 
 /**
  * 视频播放器顶部导航栏。

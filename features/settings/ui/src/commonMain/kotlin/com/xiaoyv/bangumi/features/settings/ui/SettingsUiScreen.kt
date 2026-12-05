@@ -4,10 +4,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -30,13 +26,16 @@ import com.xiaoyv.bangumi.core_resource.resources.settings_top_app_bar_scroll_up
 import com.xiaoyv.bangumi.core_resource.resources.settings_tracking_desc
 import com.xiaoyv.bangumi.core_resource.resources.settings_tracking_desc_desc
 import com.xiaoyv.bangumi.core_resource.resources.settings_ui
+import com.xiaoyv.bangumi.core_resource.resources.settings_ui_style
 import com.xiaoyv.bangumi.features.settings.ui.business.SettingsUiEvent
 import com.xiaoyv.bangumi.features.settings.ui.business.SettingsUiState
 import com.xiaoyv.bangumi.features.settings.ui.business.SettingsUiViewModel
+import com.xiaoyv.bangumi.features.settings.ui.business.UiSettingChange
 import com.xiaoyv.bangumi.shared.core.mvi.UiState
 import com.xiaoyv.bangumi.shared.core.types.settings.SettingIndication
 import com.xiaoyv.bangumi.shared.core.types.settings.SettingNavigationAnimation
 import com.xiaoyv.bangumi.shared.core.types.settings.SettingTheme
+import com.xiaoyv.bangumi.shared.core.types.settings.SettingUiStyle
 import com.xiaoyv.bangumi.shared.data.manager.shared.currentSettings
 import com.xiaoyv.bangumi.shared.libnative.System
 import com.xiaoyv.bangumi.shared.ui.component.bar.BgmLargeTopAppBar
@@ -46,6 +45,10 @@ import com.xiaoyv.bangumi.shared.ui.component.settings.SettingContainer
 import com.xiaoyv.bangumi.shared.ui.component.settings.SettingItem
 import com.xiaoyv.bangumi.shared.ui.component.settings.SettingOptionItem
 import com.xiaoyv.bangumi.shared.ui.component.settings.SettingSwitchItem
+import com.xiaoyv.bangumi.shared.ui.components.ListItemDefaults
+import com.xiaoyv.bangumi.shared.ui.components.Scaffold
+import com.xiaoyv.bangumi.shared.ui.components.Text
+import com.xiaoyv.bangumi.shared.ui.components.TopAppBarDefaults
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.settingIndicationItems
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.settingNavigationAnimationItems
@@ -124,31 +127,41 @@ private fun SettingsUiScreenContent(
         SettingContainer(label = { Text(text = stringResource(Res.string.settings_appearance)) }) {
             SettingOptionItem(
                 title = stringResource(Res.string.settings_theme),
-                shape = ListItemDefaults.segmentedShapes(0, 3),
+                shape = ListItemDefaults.segmentedShapes(0, 4),
                 value = stringResource(SettingTheme.string(settings.ui.theme)),
                 items = TabTokens.settingThemeItems,
                 onClick = {
-                    onActionEvent(SettingsUiEvent.Action.OnUpdate(settings.ui.copy(theme = it)))
+                    onActionEvent(SettingsUiEvent.Action.OnUpdate(UiSettingChange.Theme(it)))
                 }
             )
 
             SettingOptionItem(
+                title = stringResource(Res.string.settings_ui_style),
+                shape = ListItemDefaults.segmentedShapes(1, 4),
+                value = stringResource(SettingUiStyle.string(settings.ui.uiStyle)),
+                items = TabTokens.settingUiStyleItems,
+                onClick = {
+                    onActionEvent(SettingsUiEvent.Action.OnUpdate(UiSettingChange.Style(it)))
+                },
+            )
+
+            SettingOptionItem(
                 title = stringResource(Res.string.settings_indication),
-                shape = ListItemDefaults.segmentedShapes(1, 3),
+                shape = ListItemDefaults.segmentedShapes(2, 4),
                 items = settingIndicationItems,
                 value = stringResource(SettingIndication.string(settings.ui.indication)),
                 onClick = {
-                    onActionEvent(SettingsUiEvent.Action.OnUpdate(settings.ui.copy(indication = it)))
+                    onActionEvent(SettingsUiEvent.Action.OnUpdate(UiSettingChange.Indication(it)))
                 }
             )
 
             SettingSwitchItem(
                 title = stringResource(Res.string.settings_top_app_bar_scroll_up),
-                shape = ListItemDefaults.segmentedShapes(3, 3),
+                shape = ListItemDefaults.segmentedShapes(3, 4),
                 description = stringResource(Res.string.settings_top_app_bar_scroll_up_desc),
                 value = settings.ui.topAppBarScrollUp,
                 onValueChange = {
-                    onActionEvent(SettingsUiEvent.Action.OnUpdate(settings.ui.copy(topAppBarScrollUp = it)))
+                    onActionEvent(SettingsUiEvent.Action.OnUpdate(UiSettingChange.TopAppBarScrollUp(it)))
                 },
             )
         }
@@ -160,7 +173,7 @@ private fun SettingsUiScreenContent(
                 value = settings.ui.timeMachineGridLimit.toString(),
                 items = TabTokens.settingTimeMachineGridLimitItems,
                 onClick = {
-                    onActionEvent(SettingsUiEvent.Action.OnUpdate(settings.ui.copy(timeMachineGridLimit = it)))
+                    onActionEvent(SettingsUiEvent.Action.OnUpdate(UiSettingChange.TimeMachineGridLimit(it)))
                 }
             )
 
@@ -170,7 +183,7 @@ private fun SettingsUiScreenContent(
                 value = stringResource(SettingNavigationAnimation.string(settings.ui.navigationAnimation)),
                 items = settingNavigationAnimationItems,
                 onClick = {
-                    onActionEvent(SettingsUiEvent.Action.OnUpdate(settings.ui.copy(navigationAnimation = it)))
+                    onActionEvent(SettingsUiEvent.Action.OnUpdate(UiSettingChange.NavigationAnimation(it)))
                 }
             )
 
@@ -180,7 +193,7 @@ private fun SettingsUiScreenContent(
                 description = stringResource(Res.string.settings_cache_state_desc),
                 value = settings.ui.cacheState,
                 onValueChange = {
-                    onActionEvent(SettingsUiEvent.Action.OnUpdate(settings.ui.copy(cacheState = it)))
+                    onActionEvent(SettingsUiEvent.Action.OnUpdate(UiSettingChange.CacheState(it)))
                 },
             )
         }
@@ -193,7 +206,7 @@ private fun SettingsUiScreenContent(
                 shape = ListItemDefaults.segmentedShapes(0, 2),
                 value = settings.ui.trackingDesc,
                 onValueChange = {
-                    onActionEvent(SettingsUiEvent.Action.OnUpdate(settings.ui.copy(trackingDesc = it)))
+                    onActionEvent(SettingsUiEvent.Action.OnUpdate(UiSettingChange.TrackingDesc(it)))
                 },
             )
 

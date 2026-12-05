@@ -1,6 +1,5 @@
 package com.xiaoyv.bangumi.shared.ui.component.layout.adaptive
 
-import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -13,7 +12,6 @@ import androidx.compose.ui.unit.dp
  * [fixedColumnCount] can be used when a window size class requires an exact column count.
  */
 @Composable
-@OptIn(ExperimentalGridApi::class)
 fun AdaptiveGrid(
     minColumnWidth: Dp,
     modifier: Modifier = Modifier,

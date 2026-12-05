@@ -7,10 +7,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.staggeredgrid.LazyHorizontalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SuggestionChip
-import androidx.compose.material3.SuggestionChipDefaults
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +19,10 @@ import androidx.compose.ui.unit.dp
 import com.xiaoyv.bangumi.shared.core.utils.formatShort
 import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeList
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeTag
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
+import com.xiaoyv.bangumi.shared.ui.components.SuggestionChip
+import com.xiaoyv.bangumi.shared.ui.components.SuggestionChipDefaults
+import com.xiaoyv.bangumi.shared.ui.components.Text
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 
 @Composable

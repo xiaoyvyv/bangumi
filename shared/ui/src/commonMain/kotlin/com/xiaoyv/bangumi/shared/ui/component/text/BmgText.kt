@@ -7,10 +7,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
-import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.TextFieldColors
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -29,6 +25,10 @@ import androidx.compose.ui.unit.dp
 import com.xiaoyv.bangumi.shared.ui.component.action.AppActionHandler
 import com.xiaoyv.bangumi.shared.ui.component.action.LocalActionHandler
 import com.xiaoyv.bangumi.shared.ui.component.image.html.BgmHtmlImageContent
+import com.xiaoyv.bangumi.shared.ui.components.LocalTextStyle
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
+import com.xiaoyv.bangumi.shared.ui.components.TextFieldColors
+import com.xiaoyv.bangumi.shared.ui.components.TextFieldDefaults
 import com.xiaoyv.library.Html
 import com.xiaoyv.library.HtmlDefaults
 

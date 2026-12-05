@@ -1,6 +1,6 @@
 package com.xiaoyv.bangumi.shared.ui.component.layout.adaptive
 
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
+import com.xiaoyv.bangumi.shared.ui.components.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.window.core.layout.WindowSizeClass
 

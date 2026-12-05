@@ -12,13 +12,11 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
+import com.xiaoyv.bangumi.shared.ui.components.PlainTooltip
+import com.xiaoyv.bangumi.shared.ui.components.TooltipAnchorPosition
+import com.xiaoyv.bangumi.shared.ui.components.TooltipBox
+import com.xiaoyv.bangumi.shared.ui.components.TooltipDefaults
+import com.xiaoyv.bangumi.shared.ui.components.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,6 +31,8 @@ import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.subject_score_empty
 import com.xiaoyv.bangumi.core_resource.resources.subject_score_format
 import com.xiaoyv.bangumi.shared.core.utils.toFixed
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
+import com.xiaoyv.bangumi.shared.ui.components.Text
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.kts.isMediumScreen

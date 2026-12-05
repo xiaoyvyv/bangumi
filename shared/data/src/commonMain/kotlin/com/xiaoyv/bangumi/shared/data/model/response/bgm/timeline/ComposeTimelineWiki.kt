@@ -1,6 +1,5 @@
 package com.xiaoyv.bangumi.shared.data.model.response.bgm.timeline
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
@@ -12,6 +11,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import com.xiaoyv.bangumi.shared.core.types.TimelineWikiAction
 import com.xiaoyv.bangumi.shared.core.utils.addUrl
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.subject.ComposeSubject
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

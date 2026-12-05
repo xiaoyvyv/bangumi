@@ -3,9 +3,6 @@ package com.xiaoyv.bangumi.shared.ui.component.dialog.alert
 import androidx.compose.foundation.layout.heightIn
 import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpScrollState as rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -13,6 +10,9 @@ import androidx.compose.ui.unit.dp
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_cancel
 import com.xiaoyv.bangumi.core_resource.resources.global_confirm
+import com.xiaoyv.bangumi.shared.ui.components.AlertDialog
+import com.xiaoyv.bangumi.shared.ui.components.Text
+import com.xiaoyv.bangumi.shared.ui.components.TextButton
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource

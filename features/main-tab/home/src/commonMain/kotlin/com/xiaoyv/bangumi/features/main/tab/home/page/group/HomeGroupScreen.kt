@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -22,6 +21,7 @@ import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpLazyListSta
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.component.pager.BgmChipHorizontalPager
 import com.xiaoyv.bangumi.shared.ui.component.text.SectionTitle
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.TAB_GROUP_HOMEPAGE
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.mainHomeGroupFilters
 import com.xiaoyv.bangumi.shared.ui.kts.HideInPreview

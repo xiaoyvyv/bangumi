@@ -89,11 +89,11 @@ fun ActionWorkflowNodeList(
 
     CompositionLocalProvider(
         LocalKuiverColors provides KuiverColors(
-            edge = androidx.compose.material3.MaterialTheme.colorScheme.primary,
-            backEdge = androidx.compose.material3.MaterialTheme.colorScheme.error,
-            labelText = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
-            labelBackground = androidx.compose.material3.MaterialTheme.colorScheme.surface,
-            labelBorder = androidx.compose.material3.MaterialTheme.colorScheme.outlineVariant,
+            edge = com.xiaoyv.bangumi.shared.ui.components.MaterialTheme.colorScheme.primary,
+            backEdge = com.xiaoyv.bangumi.shared.ui.components.MaterialTheme.colorScheme.error,
+            labelText = com.xiaoyv.bangumi.shared.ui.components.MaterialTheme.colorScheme.onSurfaceVariant,
+            labelBackground = com.xiaoyv.bangumi.shared.ui.components.MaterialTheme.colorScheme.surface,
+            labelBorder = com.xiaoyv.bangumi.shared.ui.components.MaterialTheme.colorScheme.outlineVariant,
         ),
     ) {
         KuiverViewer(

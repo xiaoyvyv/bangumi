@@ -2,7 +2,6 @@
 
 package com.xiaoyv.bangumi.shared.core.types
 
-import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.action_report
@@ -20,6 +19,7 @@ import com.xiaoyv.bangumi.core_resource.resources.global_sort_asc
 import com.xiaoyv.bangumi.core_resource.resources.global_sort_desc
 import com.xiaoyv.bangumi.core_resource.resources.global_translate
 import com.xiaoyv.bangumi.core_resource.resources.global_translate_off
+import com.xiaoyv.bangumi.shared.ui.components.ColorScheme
 import org.jetbrains.compose.resources.StringResource
 
 enum class ButtonType(val label: StringResource) {

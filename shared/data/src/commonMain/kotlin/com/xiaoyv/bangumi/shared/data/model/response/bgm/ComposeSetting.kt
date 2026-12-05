@@ -8,6 +8,7 @@ import com.xiaoyv.bangumi.shared.core.types.settings.SettingBottomBarAppearance
 import com.xiaoyv.bangumi.shared.core.types.settings.SettingIndication
 import com.xiaoyv.bangumi.shared.core.types.settings.SettingNavigationAnimation
 import com.xiaoyv.bangumi.shared.core.types.settings.SettingTheme
+import com.xiaoyv.bangumi.shared.core.types.settings.SettingUiStyle
 import com.xiaoyv.bangumi.shared.core.types.settings.SettingUpdateChannel
 import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeMap
 import kotlinx.collections.immutable.persistentMapOf
@@ -74,6 +75,9 @@ data class ComposeSetting(
 
         @SerialName("timeMachineGridLimit") val timeMachineGridLimit: Int = 10,
         @SerialName("trackingGridLineLimit") val trackingGridLineLimit: Int = 4,
+
+        @field:SettingUiStyle
+        @SerialName("uiStyle") val uiStyle: Int = SettingUiStyle.MATERIAL,
     ) {
         companion object {
             val Default = UIConfig()

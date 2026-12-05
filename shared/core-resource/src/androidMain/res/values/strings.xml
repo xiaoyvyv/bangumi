@@ -3,6 +3,7 @@
     <string name="app_name">Bangumi</string>
     <string name="global_home">首页</string>
     <string name="global_empty" />
+    <string name="global_invalid_input">输入内容无效</string>
     <string name="global_close">关闭</string>
     <string name="global_unselected">未选择</string>
     <string name="global_timeline">时间线</string>
@@ -408,6 +409,9 @@
     <string name="settings_theme_system">跟随系统</string>
     <string name="settings_theme_light">明亮</string>
     <string name="settings_theme_dark">黑暗</string>
+    <string name="settings_ui_style">组件风格</string>
+    <string name="settings_ui_style_material">Material</string>
+    <string name="settings_ui_style_miuix">Miuix</string>
     <string name="settings_time_machine_grid_limit">时光机格子限制</string>
     <string name="settings_tracking_desc">进度追踪倒序</string>
     <string name="settings_tracking_desc_desc">开启后，首次加载进度追踪列表，会按修改时间倒序排列，不会影响今日放送中的条目置顶</string>

@@ -3,18 +3,14 @@ package com.xiaoyv.bangumi.features.main
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveComponentOverrideApi
-import androidx.compose.material3.adaptive.navigationsuite.LocalNavigationSuiteScaffoldOverride
-import androidx.compose.material3.adaptive.navigationsuite.NavigationItemIcon
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldOverride
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldOverrideScope
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScope
-import androidx.compose.material3.adaptive.navigationsuite.rememberStateOfItems
+import com.xiaoyv.bangumi.shared.ui.components.LocalNavigationSuiteScaffoldOverride
+import com.xiaoyv.bangumi.shared.ui.components.NavigationItemIcon
+import com.xiaoyv.bangumi.shared.ui.components.NavigationSuiteScaffold
+import com.xiaoyv.bangumi.shared.ui.components.NavigationSuiteScaffoldOverride
+import com.xiaoyv.bangumi.shared.ui.components.NavigationSuiteScaffoldOverrideScope
+import com.xiaoyv.bangumi.shared.ui.components.NavigationSuiteScope
+import com.xiaoyv.bangumi.shared.ui.components.rememberStateOfItems
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -28,6 +24,13 @@ import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.backdrop.catalog.components.LiquidBottomTab
 import com.kyant.backdrop.catalog.components.LiquidBottomTabs
 import com.xiaoyv.bangumi.shared.core.types.settings.SettingBottomBarAppearance
+import com.xiaoyv.bangumi.shared.ui.components.LocalContentColor
+import com.xiaoyv.bangumi.shared.ui.components.LocalTextStyle
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
+import com.xiaoyv.bangumi.shared.ui.components.LocalUiStyle
+import com.xiaoyv.bangumi.shared.ui.components.MiuixNavigationSuiteScaffoldOverride
+import com.xiaoyv.bangumi.shared.ui.components.UiStyle
+import com.xiaoyv.bangumi.shared.ui.components.Surface
 
 private val NoWindowInsets = WindowInsets(0, 0, 0, 0)
 
@@ -94,7 +97,11 @@ fun BgmNavigationSuiteScaffold(
 ) {
     val scaffoldOverride = when (appearance) {
         SettingBottomBarAppearance.LIQUID_GLASS -> DefaultNavigationSuiteScaffoldOverride
-        else -> androidx.compose.material3.adaptive.navigationsuite.DefaultNavigationSuiteScaffoldOverride
+        else -> if (LocalUiStyle.current == UiStyle.MIUIX) {
+            MiuixNavigationSuiteScaffoldOverride
+        } else {
+            com.xiaoyv.bangumi.shared.ui.components.DefaultNavigationSuiteScaffoldOverride
+        }
     }
 
     CompositionLocalProvider(

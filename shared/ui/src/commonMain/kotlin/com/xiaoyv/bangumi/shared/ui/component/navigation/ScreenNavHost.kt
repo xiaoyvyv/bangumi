@@ -1,7 +1,6 @@
 package com.xiaoyv.bangumi.shared.ui.component.navigation
 
-import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
-import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
+import com.xiaoyv.bangumi.shared.ui.components.rememberListDetailSceneStrategy
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -56,7 +55,6 @@ fun ScreenNavHost(
     )
 }
 
-@OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
 fun PagerNavHost(
     backStack: NavBackStack<NavKey>,

@@ -1,12 +1,12 @@
 package com.xiaoyv.bangumi.features.subject.browser
 
 import com.xiaoyv.bangumi.features.subject.browser.business.SubjectBrowserViewModel
+import com.xiaoyv.bangumi.shared.ui.components.Text
 import org.koin.core.module.dsl.viewModelOf
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
+import com.xiaoyv.bangumi.shared.ui.components.ListDetailSceneStrategy
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.sp
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen

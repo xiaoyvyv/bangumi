@@ -1,13 +1,13 @@
 package com.xiaoyv.bangumi.shared.ui.component.layout.state
 
 
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.Dp
+import com.xiaoyv.bangumi.shared.ui.components.CircularProgressIndicator
+import com.xiaoyv.bangumi.shared.ui.components.ProgressIndicatorDefaults
 
 @Composable
 fun BgmProgressIndicator(

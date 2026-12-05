@@ -15,10 +15,6 @@ import androidx.compose.material.icons.rounded.Preview
 import androidx.compose.material.icons.rounded.ToggleOff
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Undo
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -38,6 +34,10 @@ import com.xiaoyv.bangumi.shared.ui.component.chip.DropMenuActionButton
 import com.xiaoyv.bangumi.shared.ui.component.layout.state.StateLayout
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.component.tab.rememberButtonTypeMenu
+import com.xiaoyv.bangumi.shared.ui.components.CircularProgressIndicator
+import com.xiaoyv.bangumi.shared.ui.components.Icon
+import com.xiaoyv.bangumi.shared.ui.components.IconButton
+import com.xiaoyv.bangumi.shared.ui.components.Scaffold
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.component.text.BgmLinkedText
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect

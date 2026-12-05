@@ -66,6 +66,7 @@
   - 图片/视频媒体预览与内置播放组件。
 - **个性化定制与隐私安全**：
   - 支持 Material Design 3 动态主题配色、暗黑模式及多种视觉外观定制。
+  - 可在「设置 → UI 配置 → 外观 → 组件风格」中切换 Material 和 Miuix，选择会保存到应用设置。
   - 代码完全开源，无广告、不收集隐私，数据多端无缝同步。
 
 ---
@@ -86,8 +87,9 @@ bangumi-multiplatform/
 │   ├── data/               # 网络请求(Ktorfit/Ktor)、数据模型(DTO)、数据库与存储
 │   ├── data-workflow/      # Workflow 工作流 DAG 执行引擎
 │   ├── ui/                 # 共享 UI 组件、导航路由定义
-│   ├── ui-platform/       # 平台差异化 UI 兼容组件
-│   ├── ui-material3/       # Material Design 3 主题与样式库
+│   ├── ui-platform/        # 平台差异化 UI 兼容组件
+│   ├── ui-components/      # Material 与 Miuix 公共组件和风格适配
+│   ├── ui-material3/       # 旧模块的依赖兼容入口
 │   └── ui-video/           # 视频播放器与全屏控制器组件
 └── features/               # 独立业务功能模块（如 home, subject, workflow, settings 等）
 ```
@@ -95,6 +97,8 @@ bangumi-multiplatform/
 - **MVI 架构**：依托 [Orbit MVI](https://github.com/orbit-mvi/orbit-mvi) 框架，遵循 `State` -> `Event/Intent` -> `SideEffect` 响应式数据流。
 - **网络层**：基于 [Ktor 3](https://ktor.io/) 与 [Ktorfit](https://filippobest.github.io/ktorfit/) 构建类型安全的 API 请求体系。
 - **依赖注入**：基于 [Koin](https://insert-koin.io/) 实现跨平台依赖注入。
+
+业务页面应从 `com.xiaoyv.bangumi.shared.ui.components` 引用公共组件，并沿用 Material 的插槽和 `Defaults` 配置方式。应用主题根据保存的设置选择 Material 或 Miuix 实现。对于需要在切换风格时保留的对话框输入或选择状态，应将状态放在对话框插槽外；文本输入需要同时保留光标或选择范围时，可以使用 `TextFieldValue`。
 
 ---
 

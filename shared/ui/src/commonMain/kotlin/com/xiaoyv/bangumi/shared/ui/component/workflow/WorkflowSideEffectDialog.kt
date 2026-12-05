@@ -19,19 +19,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.ModalBottomSheetProperties
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.SheetValue.Expanded
-import androidx.compose.material3.SheetValue.Hidden
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberBottomSheetState
+import com.xiaoyv.bangumi.shared.ui.components.ModalBottomSheet
+import com.xiaoyv.bangumi.shared.ui.components.SheetValue
+import com.xiaoyv.bangumi.shared.ui.components.ModalBottomSheetProperties
+import com.xiaoyv.bangumi.shared.ui.components.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -68,6 +59,15 @@ import com.xiaoyv.bangumi.shared.data.workflow.node.effect.ActionInputDialogEffe
 import com.xiaoyv.bangumi.shared.data.workflow.node.effect.ActionProgressDialogEffect
 import com.xiaoyv.bangumi.shared.data.workflow.node.effect.ActionSelectDialogEffect
 import com.xiaoyv.bangumi.shared.data.workflow.node.effect.ActionSyncCookieEffect
+import com.xiaoyv.bangumi.shared.ui.components.AlertDialog
+import com.xiaoyv.bangumi.shared.ui.components.Checkbox
+import com.xiaoyv.bangumi.shared.ui.components.HorizontalDivider
+import com.xiaoyv.bangumi.shared.ui.components.LinearProgressIndicator
+import com.xiaoyv.bangumi.shared.ui.components.RadioButton
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
+import com.xiaoyv.bangumi.shared.ui.components.OutlinedTextField
+import com.xiaoyv.bangumi.shared.ui.components.Text
+import com.xiaoyv.bangumi.shared.ui.components.TextButton
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginGrid
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
@@ -98,7 +98,7 @@ fun WorkflowProgressAlertDialog(
                 tasks.forEachIndexed { index, task ->
                     val effect = task.effect
                     if (index > 0) {
-                        androidx.compose.material3.HorizontalDivider(
+                        HorizontalDivider(
                             modifier = Modifier.padding(vertical = ContentMarginHalf),
                         )
                     }
@@ -371,7 +371,7 @@ fun WorkflowSyncCookieBottomSheetDialog(
     effect: ActionSyncCookieEffect,
     onDismiss: () -> Unit,
 ) {
-    val sheetState = rememberBottomSheetState(initialValue = Hidden, setOf(Hidden, Expanded))
+    val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))
     var isTouchInsideWebView by remember { mutableStateOf(false) }
 
     ModalBottomSheet(

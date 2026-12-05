@@ -1,7 +1,5 @@
 package com.xiaoyv.bangumi.features.topic.detail
 
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.topic_ep_info
@@ -9,6 +7,8 @@ import com.xiaoyv.bangumi.core_resource.resources.topic_index_info
 import com.xiaoyv.bangumi.features.topic.detail.business.TopicDetailState
 import com.xiaoyv.bangumi.shared.core.types.TopicType
 import com.xiaoyv.bangumi.shared.core.utils.formatAgo
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
+import com.xiaoyv.bangumi.shared.ui.components.Text
 import org.jetbrains.compose.resources.stringResource
 
 @Composable

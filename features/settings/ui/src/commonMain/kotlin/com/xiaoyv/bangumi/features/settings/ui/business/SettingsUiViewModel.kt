@@ -2,7 +2,6 @@ package com.xiaoyv.bangumi.features.settings.ui.business
 
 import com.xiaoyv.bangumi.shared.core.mvi.BaseViewModel
 import com.xiaoyv.bangumi.shared.data.manager.app.UserManager
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeSetting
 
 /**
  * [SettingsUiViewModel]
@@ -19,13 +18,13 @@ class SettingsUiViewModel(
     override fun onEvent(event: SettingsUiEvent.Action) {
         when (event) {
             is SettingsUiEvent.Action.OnRefresh -> refresh(event.loading)
-            is SettingsUiEvent.Action.OnUpdate -> onUpdateConfig(event.settings)
+            is SettingsUiEvent.Action.OnUpdate -> onUpdateConfig(event.change)
         }
     }
 
-    private fun onUpdateConfig(settings: ComposeSetting.UIConfig) = intent {
+    private fun onUpdateConfig(change: UiSettingChange) = intent {
         userManager.updateSettings {
-            it.copy(ui = settings)
+            it.copy(ui = change.applyTo(it.ui))
         }
     }
 }

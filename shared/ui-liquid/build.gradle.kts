@@ -9,6 +9,7 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            implementation(projects.shared.uiComponents)
             implementation(libs.compose.ui.graphics)
         }
 

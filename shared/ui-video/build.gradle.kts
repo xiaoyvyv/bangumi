@@ -14,6 +14,7 @@ kotlin {
             implementation(projects.shared.coreResource)
             implementation(projects.shared.data)
             implementation(projects.shared.uiPlatform)
+            implementation(projects.shared.uiComponents)
             implementation(projects.shared.uiMaterial3)
         }
     }

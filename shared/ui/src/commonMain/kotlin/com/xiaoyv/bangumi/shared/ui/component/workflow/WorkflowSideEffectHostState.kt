@@ -32,7 +32,7 @@ data class WorkflowSideEffectData<out T : ActionSideEffect>(
 /**
  * 支持并发与队列分发的工作流 SideEffect 宿主控制器。
  *
- * 遵循 Compose [androidx.compose.material3.SnackbarHostState] 原生挂起 API 设计规范。
+ * 遵循 [com.xiaoyv.bangumi.shared.ui.components.SnackbarHostState] 的挂起 API 设计规范。
  * [dispatch] 为挂起函数，直接挂起调用协程并在 SideEffect 处理完成或弹窗响应后恢复协程并返回 [ActionSideEffectResult]。
  */
 class WorkflowSideEffectHostState {

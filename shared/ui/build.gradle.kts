@@ -14,6 +14,7 @@ kotlin {
             implementation(projects.shared.dataWorkflow)
 
             api(projects.shared.uiPlatform)
+            api(projects.shared.uiComponents)
             api(projects.shared.uiLiquid)
             api(projects.shared.uiMaterial3)
             api(projects.shared.uiVideo)

@@ -1,16 +1,18 @@
 [versions]
 desugar_jdk_libs = "2.1.5"
-kotlin = "2.4.10"
-kotlin-compose-compiler = "2.4.10"
+kotlin = "2.5.0"
+kotlin-compose-compiler = "2.5.0"
 kotlin-serialization = "1.11.0"
 kotlin-datetime = "0.8.0"
 kotlin-atomicfu = "0.33.0"
 kotlin-immutable = "0.5.2"
 agp = "9.4.0"
-compose-multiplatform = "1.12.0"
-compose-material3 = "1.12.0-alpha03"
+compose-multiplatform = "1.13.0"
+miuix = "0.9.5-rc04"
+compose-material3 = "1.13.0"
 compose-material-icon = "1.7.3"
 android-compileSdk = "37"
+android-compileSdkMinor = "2"
 android-minSdk = "24"
 android-targetSdk = "37"
 androidx-activityCompose = "1.13.0"
@@ -30,7 +32,7 @@ koin = "4.2.2"
 tinypinyin = "2.0.3"
 ksoup = "0.2.6"
 ksoup-html = "1.0.5"
-ksp = "2.3.11"
+ksp = "2.3.14"
 compose-paging-common = "3.5.1"
 dataStore = "1.2.1"
 sqldelight = "2.3.2"
@@ -55,6 +57,8 @@ mediamp = "0.3.2"
 avifCoder = "3.0.0-alpha07"
 
 [libraries]
+miuix-ui = { module = "top.yukonga.miuix.kmp:miuix-ui", version.ref = "miuix" }
+miuix-squircle = { module = "top.yukonga.miuix.kmp:miuix-squircle", version.ref = "miuix" }
 gradle-plugin-compose-compiler = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin-compose-compiler" }
 gradle-plugin-compose = { module = "org.jetbrains.compose:compose-gradle-plugin", version.ref = "compose-multiplatform" }
 gradle-plugin-agp = { module = "com.android.tools.build:gradle", version.ref = "agp" }
@@ -87,6 +91,7 @@ android-immersionbar = { module = "com.geyifeng.immersionbar:immersionbar", vers
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
+compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose-multiplatform" }
 compose-ui-graphics = { group = "org.jetbrains.compose.ui", name = "ui-graphics", version.ref = "compose-multiplatform" }
 compose-ui-tooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.ref = "compose-multiplatform" }
 compose-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "compose-multiplatform" }

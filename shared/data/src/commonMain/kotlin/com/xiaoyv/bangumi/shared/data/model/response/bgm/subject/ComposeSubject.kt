@@ -2,7 +2,6 @@
 
 package com.xiaoyv.bangumi.shared.data.model.response.bgm.subject
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
@@ -45,6 +44,7 @@ import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeInfobox
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposePlatform
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeRating
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeTag
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName

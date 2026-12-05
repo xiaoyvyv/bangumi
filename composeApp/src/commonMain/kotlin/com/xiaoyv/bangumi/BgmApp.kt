@@ -5,7 +5,6 @@ package com.xiaoyv.bangumi
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -61,6 +60,7 @@ import com.xiaoyv.bangumi.shared.ui.component.popup.rememberPopupTipState
 import com.xiaoyv.bangumi.shared.ui.component.scroll.LocalScrollUpState
 import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpState
 import com.xiaoyv.bangumi.shared.ui.component.tab.ComposeTextTab
+import com.xiaoyv.bangumi.shared.ui.components.SnackbarHost
 import com.xiaoyv.bangumi.shared.ui.theme.BgmAppTheme
 import kotlinx.collections.immutable.persistentListOf
 import okio.FileSystem

@@ -1,9 +1,6 @@
 package com.xiaoyv.bangumi.shared.ui.component.text
 
 import androidx.compose.foundation.text.InlineTextContent
-import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -20,6 +17,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeList
 import com.xiaoyv.bangumi.shared.core.utils.withSpanStyle
+import com.xiaoyv.bangumi.shared.ui.components.LocalTextStyle
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
+import com.xiaoyv.bangumi.shared.ui.components.Text
 
 val StarColor = Color(0xFFFFAA00)
 

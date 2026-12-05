@@ -1,8 +1,7 @@
 package com.xiaoyv.bangumi.shared.ui.theme
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
+import com.xiaoyv.bangumi.shared.ui.components.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
@@ -11,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
 
 @Immutable
 internal data class ContentMargins(

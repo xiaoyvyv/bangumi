@@ -1,6 +1,5 @@
 package com.xiaoyv.bangumi.shared.core.utils
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
@@ -25,6 +24,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.TextUnit
 import io.ktor.http.URLBuilder
 import io.ktor.http.Url
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
 
 val infoEpsRegex by lazy { "(\\d+\\s*话)".toRegex() }
 

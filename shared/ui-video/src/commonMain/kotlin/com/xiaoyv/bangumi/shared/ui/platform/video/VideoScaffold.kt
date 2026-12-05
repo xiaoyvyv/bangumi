@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -28,6 +27,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import com.xiaoyv.bangumi.shared.libnative.component.rememberBrightnessManager
 import com.xiaoyv.bangumi.shared.libnative.component.rememberMediaVolumeManager
 import com.xiaoyv.bangumi.shared.libnative.component.rememberVideoScreenController
+import com.xiaoyv.bangumi.shared.ui.components.TopAppBarDefaults
 import com.xiaoyv.bangumi.shared.ui.platform.component.back.PlatformBackHandler
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch

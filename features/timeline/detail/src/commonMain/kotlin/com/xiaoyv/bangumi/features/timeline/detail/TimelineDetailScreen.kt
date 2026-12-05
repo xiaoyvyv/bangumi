@@ -6,10 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.rounded.PostAdd
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -40,6 +36,10 @@ import com.xiaoyv.bangumi.shared.ui.component.layout.state.CommentNoDataTip
 import com.xiaoyv.bangumi.shared.ui.component.layout.state.StateLayout
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpLazyListState
+import com.xiaoyv.bangumi.shared.ui.components.FloatingActionButton
+import com.xiaoyv.bangumi.shared.ui.components.Icon
+import com.xiaoyv.bangumi.shared.ui.components.Scaffold
+import com.xiaoyv.bangumi.shared.ui.components.Text
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
 import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
@@ -176,10 +176,10 @@ private fun TimelineDetailScreenContent(
                 Text(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(androidx.compose.material3.MaterialTheme.colorScheme.surface)
+                        .background(com.xiaoyv.bangumi.shared.ui.components.MaterialTheme.colorScheme.surface)
                         .padding(horizontal = ContentMargin, vertical = ContentMarginHalf),
                     text = stringResource(Res.string.global_comments),
-                    style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
+                    style = com.xiaoyv.bangumi.shared.ui.components.MaterialTheme.typography.titleLarge,
                 )
             }
 

@@ -3,12 +3,10 @@ package com.xiaoyv.bangumi.shared.ui.component.dialog.sheet
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.ModalBottomSheetProperties
-import androidx.compose.material3.SheetState
-import androidx.compose.material3.contentColorFor
-import androidx.compose.material3.rememberModalBottomSheetState
+import com.xiaoyv.bangumi.shared.ui.components.BottomSheetDefaults
+import com.xiaoyv.bangumi.shared.ui.components.ModalBottomSheet
+import com.xiaoyv.bangumi.shared.ui.components.ModalBottomSheetProperties
+import com.xiaoyv.bangumi.shared.ui.components.SheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Modifier.Companion
@@ -16,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.xiaoyv.bangumi.shared.ui.components.contentColorFor
 
 
 @Composable

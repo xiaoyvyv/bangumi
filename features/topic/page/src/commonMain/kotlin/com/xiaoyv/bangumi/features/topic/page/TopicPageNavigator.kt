@@ -3,7 +3,6 @@ package com.xiaoyv.bangumi.features.topic.page
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import com.xiaoyv.bangumi.features.topic.page.business.TopicPageViewModel
 import com.xiaoyv.bangumi.shared.data.model.request.list.topic.ListTopicParam
@@ -11,6 +10,7 @@ import com.xiaoyv.bangumi.shared.ui.component.bar.BgmTopAppBar
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.component.navigation.navScope
 import com.xiaoyv.bangumi.shared.ui.component.navigation.navigator
+import com.xiaoyv.bangumi.shared.ui.components.Scaffold
 import org.jetbrains.compose.resources.stringResource
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module

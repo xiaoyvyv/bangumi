@@ -1,11 +1,10 @@
 package com.xiaoyv.bangumi.shared.ui.component.layout
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator
-import androidx.compose.material3.pulltorefresh.PullToRefreshState
-import androidx.compose.material3.pulltorefresh.pullToRefresh
-import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
+import com.xiaoyv.bangumi.shared.ui.components.PullToRefreshDefaults.Indicator
+import com.xiaoyv.bangumi.shared.ui.components.PullToRefreshState
+import com.xiaoyv.bangumi.shared.ui.components.PullToRefreshBox as CommonPullToRefreshBox
+import com.xiaoyv.bangumi.shared.ui.components.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
@@ -33,16 +32,14 @@ fun BgmRefreshBox(
     },
     content: @Composable BoxScope.() -> Unit,
 ) {
-    Box(
-        modifier.pullToRefresh(
-            state = state,
-            isRefreshing = isRefreshing,
-            onRefresh = onRefresh,
-            enabled = isRefreshEnabled
-        ),
-        contentAlignment = contentAlignment
-    ) {
-        content()
-        indicator()
-    }
+    CommonPullToRefreshBox(
+        isRefreshing = isRefreshing,
+        onRefresh = onRefresh,
+        modifier = modifier,
+        state = state,
+        enabled = isRefreshEnabled,
+        contentAlignment = contentAlignment,
+        indicator = indicator,
+        content = content,
+    )
 }

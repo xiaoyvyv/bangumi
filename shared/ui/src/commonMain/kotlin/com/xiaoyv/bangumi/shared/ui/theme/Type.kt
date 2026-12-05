@@ -1,8 +1,8 @@
 package com.xiaoyv.bangumi.shared.ui.theme
 
-import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalInspectionMode
+import com.xiaoyv.bangumi.shared.ui.components.Typography
 
 val typography = Typography()
 

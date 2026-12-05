@@ -1,6 +1,5 @@
 package com.xiaoyv.bangumi.features.settings.ui.business
 
-import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeSetting
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 
 /**
@@ -17,7 +16,7 @@ sealed class SettingsUiEvent {
 
     sealed class Action : SettingsUiEvent() {
         data class OnRefresh(val loading: Boolean) : Action()
-        data class OnUpdate(val settings: ComposeSetting.UIConfig) : Action()
+        data class OnUpdate(val change: UiSettingChange) : Action()
 
     }
 }

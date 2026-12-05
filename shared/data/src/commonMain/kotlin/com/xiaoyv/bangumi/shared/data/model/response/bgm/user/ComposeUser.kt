@@ -10,6 +10,7 @@ import com.xiaoyv.bangumi.shared.data.constant.WebConstant
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeImages
 import com.xiaoyv.bangumi.shared.libnative.System
 import com.xiaoyv.bangumi.shared.native.SqlUser
+import kotlin.jvm.JvmStatic
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName

@@ -12,6 +12,10 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     target.build_configurations.each do |config|
+      # Kotlin CocoaPods 生成的构建脚本通过环境变量启用 iOS 目标。
+      if target.name == 'core_native'
+        config.build_settings['ORG_GRADLE_PROJECT_enableIos'] = 'true'
+      end
 
       # Disable signing for all synthetic pods KT-54314
       config.build_settings['EXPANDED_CODE_SIGN_IDENTITY'] = ""

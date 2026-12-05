@@ -15,11 +15,11 @@ import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.TouchApp
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.xiaoyv.bangumi.shared.data.workflow.node.core.ActionNodeCategory
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
 
 /**
  * 节点分类 UI 样式定义。

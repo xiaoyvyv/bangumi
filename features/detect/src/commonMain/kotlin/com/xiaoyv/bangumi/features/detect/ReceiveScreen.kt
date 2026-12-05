@@ -27,24 +27,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SheetValue
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberBottomSheetState
+import com.xiaoyv.bangumi.shared.ui.components.ModalBottomSheet
+import com.xiaoyv.bangumi.shared.ui.components.SheetValue
+import com.xiaoyv.bangumi.shared.ui.components.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -103,6 +88,20 @@ import com.xiaoyv.bangumi.shared.ui.component.layout.TransparentBackground
 import com.xiaoyv.bangumi.shared.ui.component.layout.state.StateLayout
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.component.tab.ComposeTextTab
+import com.xiaoyv.bangumi.shared.ui.components.Button
+import com.xiaoyv.bangumi.shared.ui.components.ButtonDefaults
+import com.xiaoyv.bangumi.shared.ui.components.CircularProgressIndicator
+import com.xiaoyv.bangumi.shared.ui.components.DropdownMenu
+import com.xiaoyv.bangumi.shared.ui.components.DropdownMenuItem
+import com.xiaoyv.bangumi.shared.ui.components.FloatingActionButton
+import com.xiaoyv.bangumi.shared.ui.components.HorizontalDivider
+import com.xiaoyv.bangumi.shared.ui.components.Icon
+import com.xiaoyv.bangumi.shared.ui.components.LocalTextStyle
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
+import com.xiaoyv.bangumi.shared.ui.components.OutlinedCard
+import com.xiaoyv.bangumi.shared.ui.components.Scaffold
+import com.xiaoyv.bangumi.shared.ui.components.Text
+import com.xiaoyv.bangumi.shared.ui.components.TextButton
 import com.xiaoyv.bangumi.shared.ui.composition.LocalCropperState
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
 import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
@@ -504,7 +503,6 @@ private fun ReceiveScreenCharacterDialog(
                 .padding(top = 100.dp),
             sheetState = bottomSheetState,
             onDismissRequest = { onActionEvent(ReceiveEvent.Action.OnDismissResultDialog) },
-            dragHandle = { BottomSheetDefaults.DragHandle() }
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
                 LazyColumn(

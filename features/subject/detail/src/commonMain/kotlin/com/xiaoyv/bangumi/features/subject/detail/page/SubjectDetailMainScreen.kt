@@ -6,7 +6,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.aspectRatio
@@ -20,14 +19,11 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.rememberTooltipState
+import com.xiaoyv.bangumi.shared.ui.components.PlainTooltip
+import com.xiaoyv.bangumi.shared.ui.components.TooltipAnchorPosition
+import com.xiaoyv.bangumi.shared.ui.components.TooltipBox
+import com.xiaoyv.bangumi.shared.ui.components.TooltipDefaults
+import com.xiaoyv.bangumi.shared.ui.components.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -92,6 +88,9 @@ import com.xiaoyv.bangumi.shared.ui.component.space.BrushVerticalTransparentToHa
 import com.xiaoyv.bangumi.shared.ui.component.space.LayoutGridWidth
 import com.xiaoyv.bangumi.shared.ui.component.tab.DetailSectionTitle
 import com.xiaoyv.bangumi.shared.ui.component.text.BgmLinkedText
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
+import com.xiaoyv.bangumi.shared.ui.components.Text
+import com.xiaoyv.bangumi.shared.ui.components.TextButton
 import com.xiaoyv.bangumi.shared.ui.kts.isMediumScreen
 import com.xiaoyv.bangumi.shared.ui.kts.isSmallScreen
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
@@ -639,7 +638,6 @@ private fun SubjectDetailScore(
     }
 }
 @Composable
-@OptIn(ExperimentalGridApi::class)
 private fun SubjectDetailCharacter(
     state: SubjectDetailState,
     onUiEvent: (SubjectDetailEvent.UI) -> Unit,

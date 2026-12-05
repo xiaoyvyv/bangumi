@@ -4,6 +4,7 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
     repositories {
+        maven("https://maven.aliyun.com/repository/gradle-plugin")
         google {
             mavenContent {
                 includeGroupAndSubgroups("androidx")
@@ -18,6 +19,7 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
+        maven("https://maven.aliyun.com/repository/public")
         google {
             mavenContent {
                 includeGroupAndSubgroups("androidx")
@@ -28,7 +30,6 @@ dependencyResolutionManagement {
         mavenCentral()
         mavenLocal()
         maven("https://jogamp.org/deployment/maven")
-        maven("https://maven.aliyun.com/repository/public")
         maven("https://jitpack.io")
     }
 }
@@ -48,6 +49,7 @@ include(":shared:core-resource")
 include(":shared:data")
 include(":shared:data-workflow")
 include(":shared:ui")
+include(":shared:ui-components")
 include(":shared:ui-platform")
 include(":shared:ui-video")
 include(":shared:ui-liquid")

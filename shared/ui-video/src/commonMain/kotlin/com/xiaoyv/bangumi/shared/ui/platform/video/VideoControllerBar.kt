@@ -18,14 +18,6 @@ import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.FullscreenExit
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderState
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -41,6 +33,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import com.xiaoyv.bangumi.shared.ui.components.DropdownMenu
+import com.xiaoyv.bangumi.shared.ui.components.Icon
+import com.xiaoyv.bangumi.shared.ui.components.IconButton
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
+import com.xiaoyv.bangumi.shared.ui.components.Slider
+import com.xiaoyv.bangumi.shared.ui.components.SliderState
+import com.xiaoyv.bangumi.shared.ui.components.Text
+import com.xiaoyv.bangumi.shared.ui.components.TextButton
 import org.openani.mediamp.MediampPlayer
 import org.openani.mediamp.togglePlayWhenReady
 import kotlin.math.roundToInt
@@ -209,7 +209,7 @@ internal fun VideoProgressSliderTrack(
     progressColor: Color,
     trackColor: Color,
 ) {
-    val valueRange = sliderState.valueRange
+    val valueRange = sliderState.trackRange
     val progress = if (valueRange.endInclusive > valueRange.start) {
         (sliderState.value - valueRange.start) / (valueRange.endInclusive - valueRange.start)
     } else {

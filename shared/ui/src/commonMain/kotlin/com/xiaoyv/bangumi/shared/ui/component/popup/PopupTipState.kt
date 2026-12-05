@@ -1,12 +1,12 @@
 package com.xiaoyv.bangumi.shared.ui.component.popup
 
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.staticCompositionLocalOf
+import com.xiaoyv.bangumi.shared.ui.components.SnackbarDuration
+import com.xiaoyv.bangumi.shared.ui.components.SnackbarHostState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

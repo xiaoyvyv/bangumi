@@ -1,12 +1,12 @@
 package com.xiaoyv.bangumi.shared.data.model.response.bgm
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import com.xiaoyv.bangumi.shared.core.utils.parseHtmlHexColor
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient

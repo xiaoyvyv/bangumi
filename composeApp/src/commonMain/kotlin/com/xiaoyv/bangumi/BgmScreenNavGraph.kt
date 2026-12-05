@@ -2,7 +2,6 @@ package com.xiaoyv.bangumi
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.xiaoyv.bangumi.features.almanac.almanacModule
@@ -76,6 +75,7 @@ import com.xiaoyv.bangumi.shared.ui.component.navigation.Navigator
 import com.xiaoyv.bangumi.shared.ui.component.navigation.ScreenNavHost
 import org.koin.core.annotation.KoinExperimentalAPI
 import org.koin.dsl.module
+import com.xiaoyv.bangumi.shared.ui.components.MaterialTheme
 
 @OptIn(KoinExperimentalAPI::class)
 internal val navigationModule = module {
