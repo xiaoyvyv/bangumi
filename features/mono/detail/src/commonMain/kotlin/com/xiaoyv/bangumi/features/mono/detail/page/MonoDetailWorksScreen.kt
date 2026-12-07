@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -24,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_kind
 import com.xiaoyv.bangumi.core_resource.resources.global_staff
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_arrow_drop_down
 import com.xiaoyv.bangumi.features.mono.detail.business.MonoDetailEvent
 import com.xiaoyv.bangumi.features.mono.detail.business.MonoDetailState
 import com.xiaoyv.bangumi.features.subject.page.SubjectPageRoute
@@ -31,10 +31,10 @@ import com.xiaoyv.bangumi.shared.core.types.SubjectType
 import com.xiaoyv.bangumi.shared.ui.component.chip.DropMenuChip
 import com.xiaoyv.bangumi.shared.ui.component.tab.ComposeTextTab
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import kotlinx.collections.immutable.toPersistentList
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 
 /**
@@ -63,7 +63,7 @@ fun MonoDetailWorksScreen(
                 options = TabTokens.subjectTypeAllTabs,
                 labelPrefix = stringResource(Res.string.global_kind),
                 current = selectedSubjectType,
-                trailingIcon = { Icon(BgmIcons.ArrowDropDown, contentDescription = null) },
+                trailingIcon = { Icon(vectorResource(Res.drawable.ic_action_arrow_drop_down), contentDescription = null) },
                 onOptionClick = {
                     selectedSubjectType = it.type
                 }
@@ -77,7 +77,7 @@ fun MonoDetailWorksScreen(
                 },
                 labelPrefix = stringResource(Res.string.global_staff),
                 current = selectedPosition,
-                trailingIcon = { Icon(BgmIcons.ArrowDropDown, contentDescription = null) },
+                trailingIcon = { Icon(vectorResource(Res.drawable.ic_action_arrow_drop_down), contentDescription = null) },
                 onOptionClick = {
                     selectedPosition = it.type
                 }

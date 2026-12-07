@@ -17,13 +17,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.TextAutoSize
-import androidx.compose.material.icons.automirrored.rounded.Undo
-import androidx.compose.material.icons.filled.DeleteSweep
-import androidx.compose.material.icons.filled.Done
-import androidx.compose.material.icons.filled.DoneAll
-import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Tag
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -57,6 +50,13 @@ import com.xiaoyv.bangumi.core_resource.resources.episode_action_remove
 import com.xiaoyv.bangumi.core_resource.resources.episode_action_skip_to
 import com.xiaoyv.bangumi.core_resource.resources.episode_action_wish
 import com.xiaoyv.bangumi.core_resource.resources.global_topic
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_close
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_delete_sweep
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_done
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_done_all
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_favorite_border
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_tag
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_undo
 import com.xiaoyv.bangumi.shared.core.types.CollectionEpisodeType
 import com.xiaoyv.bangumi.shared.core.types.EpisodeActionMenu
 import com.xiaoyv.bangumi.shared.core.types.EpisodeType
@@ -68,9 +68,6 @@ import com.xiaoyv.bangumi.shared.data.model.response.bgm.grouped
 import com.xiaoyv.bangumi.shared.ui.component.button.episodeCollectionButtonColors
 import com.xiaoyv.bangumi.shared.ui.component.pager.BgmGridPager
 import com.xiaoyv.bangumi.shared.ui.component.tab.ComposeTextTab
-import com.xiaoyv.bangumi.shared.ui.theme.BgmDefaultIcons
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIconsMirrored
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
@@ -82,6 +79,7 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.math.floor
 import kotlin.math.roundToInt
 
@@ -327,12 +325,12 @@ fun EpisodeDropMenu(
                 leadingIcon = {
                     Icon(
                         imageVector = when (it.type) {
-                            EpisodeActionMenu.REMOVE -> BgmIconsMirrored.Undo
-                            EpisodeActionMenu.WISH -> BgmDefaultIcons.FavoriteBorder
-                            EpisodeActionMenu.DONE -> BgmDefaultIcons.Done
-                            EpisodeActionMenu.SKIP_TO -> BgmDefaultIcons.DoneAll
-                            EpisodeActionMenu.DROP -> BgmDefaultIcons.DeleteSweep
-                            else -> BgmIcons.Close
+                            EpisodeActionMenu.REMOVE -> vectorResource(Res.drawable.ic_action_undo)
+                            EpisodeActionMenu.WISH -> vectorResource(Res.drawable.ic_action_favorite_border)
+                            EpisodeActionMenu.DONE -> vectorResource(Res.drawable.ic_action_done)
+                            EpisodeActionMenu.SKIP_TO -> vectorResource(Res.drawable.ic_action_done_all)
+                            EpisodeActionMenu.DROP -> vectorResource(Res.drawable.ic_action_delete_sweep)
+                            else -> vectorResource(Res.drawable.ic_action_close)
                         },
                         contentDescription = null
                     )
@@ -363,7 +361,7 @@ fun EpisodeDropMenu(
             },
             leadingIcon = {
                 Icon(
-                    imageVector = BgmIcons.Tag,
+                    imageVector = vectorResource(Res.drawable.ic_action_tag),
                     contentDescription = stringResource(Res.string.global_topic),
                     tint = Color.Unspecified
                 )

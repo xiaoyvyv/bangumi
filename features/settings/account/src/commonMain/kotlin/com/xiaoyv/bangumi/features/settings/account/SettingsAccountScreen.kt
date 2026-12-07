@@ -4,10 +4,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpScrollState as rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.Scaffold
@@ -28,6 +26,7 @@ import com.xiaoyv.bangumi.core_resource.resources.global_avatar
 import com.xiaoyv.bangumi.core_resource.resources.global_network_service
 import com.xiaoyv.bangumi.core_resource.resources.global_network_service_pixiv_id_error
 import com.xiaoyv.bangumi.core_resource.resources.global_save
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_save
 import com.xiaoyv.bangumi.core_resource.resources.settings_account_info
 import com.xiaoyv.bangumi.core_resource.resources.settings_avatar
 import com.xiaoyv.bangumi.core_resource.resources.settings_change_avatar
@@ -50,14 +49,15 @@ import com.xiaoyv.bangumi.shared.ui.component.settings.SettingItem
 import com.xiaoyv.bangumi.shared.ui.component.settings.SettingItemTrailing
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
 import com.xiaoyv.bangumi.shared.ui.kts.orNotSet
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import io.github.vinceglb.filekit.dialogs.FileKitType
 import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
+import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpScrollState as rememberScrollState
 
 @Composable
 fun SettingsAccountRoute(
@@ -113,7 +113,7 @@ private fun SettingsAccountScreen(
                             onClick = { onActionEvent(SettingsAccountEvent.Action.OnSave) }
                         ) {
                             Icon(
-                                imageVector = BgmIcons.Save,
+                                painter = painterResource(Res.drawable.ic_section_save),
                                 contentDescription = stringResource(Res.string.global_save)
                             )
                         }

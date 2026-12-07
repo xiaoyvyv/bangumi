@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.rounded.RssFeed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -24,6 +23,7 @@ import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.unit.dp
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_copy_success
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_rss_feed
 import com.xiaoyv.bangumi.core_resource.resources.mikan_title
 import com.xiaoyv.bangumi.features.mikan.studio.business.MikanStudioEvent
 import com.xiaoyv.bangumi.features.mikan.studio.business.MikanStudioState
@@ -38,11 +38,11 @@ import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.component.popup.LocalPopupTipState
 import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpLazyListState
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 
 @Composable
@@ -157,7 +157,7 @@ private fun MikanStudioScreenContent(
                     ) {
                         Icon(
                             tint = MaterialTheme.colorScheme.primary,
-                            imageVector = BgmIcons.RssFeed,
+                            imageVector = vectorResource(Res.drawable.ic_action_rss_feed),
                             contentDescription = stringResource(Res.string.mikan_title)
                         )
                     }

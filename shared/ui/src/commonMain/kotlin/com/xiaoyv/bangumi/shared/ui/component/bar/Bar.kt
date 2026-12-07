@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
@@ -23,14 +22,15 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_back
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_arrow_back
 import com.xiaoyv.bangumi.shared.core.utils.clickWithoutRipped
 import com.xiaoyv.bangumi.shared.data.manager.shared.LocalHideNavIcon
 import com.xiaoyv.bangumi.shared.data.manager.shared.currentSettings
 import com.xiaoyv.bangumi.shared.ui.component.scroll.LocalScrollUpState
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIconsMirrored
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 
 @Composable
@@ -49,7 +49,7 @@ fun BgmTopAppBar(
         {
             IconButton(onClick = onNavigationClick) {
                 Icon(
-                    imageVector = BgmIconsMirrored.ArrowBack,
+                    imageVector = vectorResource(Res.drawable.ic_action_arrow_back),
                     contentDescription = null
                 )
             }
@@ -106,7 +106,7 @@ fun BgmLargeTopAppBar(
     navigationIcon: (@Composable () -> Unit)? = {
         IconButton(onClick = onNavigationClick) {
             Icon(
-                imageVector = BgmIconsMirrored.ArrowBack,
+                imageVector = vectorResource(Res.drawable.ic_action_arrow_back),
                 contentDescription = stringResource(Res.string.global_back)
             )
         }

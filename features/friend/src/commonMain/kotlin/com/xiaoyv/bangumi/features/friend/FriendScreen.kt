@@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -277,7 +276,6 @@ private fun FriendScreenItem(
                 )
             }
         },
-        overlineContent = COMPILED_CODE,
         supportingContent = if (item.user.sign.isBlank()) null else {
             {
                 Text(
@@ -289,8 +287,6 @@ private fun FriendScreenItem(
                 )
             }
         },
-        colors = COMPILED_CODE,
-        elevation = ListItemDefaults.elevation(COMPILED_CODE),
         content = {
                 Text(
                     text = item.user.nickname,

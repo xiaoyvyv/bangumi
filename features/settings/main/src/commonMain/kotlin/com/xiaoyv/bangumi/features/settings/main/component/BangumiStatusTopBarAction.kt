@@ -18,8 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.NetworkCheck
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -46,6 +44,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_unknown
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_keyboard_arrow_right
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_network
 import com.xiaoyv.bangumi.core_resource.resources.settings_bgm_status_current
 import com.xiaoyv.bangumi.core_resource.resources.settings_bgm_status_hint_degraded
 import com.xiaoyv.bangumi.core_resource.resources.settings_bgm_status_hint_down
@@ -60,10 +60,10 @@ import com.xiaoyv.bangumi.shared.core.utils.formatDate
 import com.xiaoyv.bangumi.shared.data.constant.WebConstant
 import com.xiaoyv.bangumi.shared.data.model.response.chore.ComposeBangumiStatus
 import com.xiaoyv.bangumi.shared.ui.component.action.LocalActionHandler
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIconsMirrored
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 private data class StatusDotInfo(
     val color: Color,
@@ -104,7 +104,7 @@ fun BangumiStatusTopBarAction(
                 if (showIconOnly) {
                     Icon(
                         modifier = Modifier.matchParentSize(),
-                        imageVector = BgmIcons.NetworkCheck,
+                        painter = painterResource(Res.drawable.ic_section_network),
                         contentDescription = titleText,
                     )
                 } else {
@@ -164,7 +164,7 @@ fun BangumiStatusTopBarAction(
                                 Text(text = viewDetailText)
                                 Icon(
                                     modifier = Modifier.size(18.dp),
-                                    imageVector = BgmIconsMirrored.KeyboardArrowRight,
+                                    imageVector = vectorResource(Res.drawable.ic_action_keyboard_arrow_right),
                                     contentDescription = null,
                                 )
                             }

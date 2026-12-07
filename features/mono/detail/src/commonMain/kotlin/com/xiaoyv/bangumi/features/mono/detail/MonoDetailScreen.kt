@@ -15,9 +15,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.rounded.BookmarkAdd
-import androidx.compose.material.icons.rounded.BookmarkAdded
-import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
@@ -40,6 +37,9 @@ import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.collectAsLazyPagingItems
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_image
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_bookmark_add
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_bookmark_added
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_create
 import com.xiaoyv.bangumi.core_resource.resources.subject_action_more
 import com.xiaoyv.bangumi.features.index.page.dialog.IndexDialog
 import com.xiaoyv.bangumi.features.mono.detail.business.MonoDetailEvent
@@ -87,12 +87,12 @@ import com.xiaoyv.bangumi.shared.ui.component.tab.rememberButtonTypeMenu
 import com.xiaoyv.bangumi.shared.ui.component.text.StarColor
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
 import com.xiaoyv.bangumi.shared.ui.platform.component.image.BlurImage
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 
 @Composable
@@ -196,7 +196,7 @@ private fun MonoDetailScreen(
                             }
                         ) {
                             Icon(
-                                imageVector = BgmIcons.Edit,
+                                imageVector = vectorResource(Res.drawable.ic_action_create),
                                 contentDescription = stringResource(Res.string.subject_action_more)
                             )
                         }
@@ -204,7 +204,7 @@ private fun MonoDetailScreen(
 
                         IconButton(onClick = { onActionEvent(MonoDetailEvent.Action.OnToggleBookmarkMono) }) {
                             Icon(
-                                imageVector = if (mono.collectedAt > 0) BgmIcons.BookmarkAdded else BgmIcons.BookmarkAdd,
+                                imageVector = if (mono.collectedAt > 0) vectorResource(Res.drawable.ic_action_bookmark_added) else vectorResource(Res.drawable.ic_action_bookmark_add),
                                 contentDescription = stringResource(Res.string.global_image),
                                 tint = if (mono.collectedAt > 0) StarColor else LocalContentColor.current
                             )

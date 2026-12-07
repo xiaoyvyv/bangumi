@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -23,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_edit
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_create
 import com.xiaoyv.bangumi.core_resource.resources.pixiv_user_bio
 import com.xiaoyv.bangumi.core_resource.resources.pixiv_user_location
 import com.xiaoyv.bangumi.core_resource.resources.pixiv_user_no_bio
@@ -39,13 +39,13 @@ import com.xiaoyv.bangumi.shared.ui.component.layout.rememberCollapsingScaffoldS
 import com.xiaoyv.bangumi.shared.ui.component.layout.state.StateLayout
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import com.xiaoyv.bangumi.shared.ui.view.pixiv.PixivUserProfileHeader
 import kotlinx.collections.immutable.toPersistentList
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 
 @Composable
@@ -108,7 +108,7 @@ private fun PixivUserScreen(
                                 onClick = { onUiEvent(PixivUserEvent.UI.OnNavScreen(Screen.PixivUserEdit)) }
                             ) {
                                 Icon(
-                                    imageVector = BgmIcons.Edit,
+                                    imageVector = vectorResource(Res.drawable.ic_action_create),
                                     contentDescription = stringResource(Res.string.global_edit),
                                 )
                             }

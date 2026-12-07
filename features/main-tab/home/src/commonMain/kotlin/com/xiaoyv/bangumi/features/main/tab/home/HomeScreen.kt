@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
@@ -22,6 +21,7 @@ import androidx.compose.ui.unit.sp
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.app_name
 import com.xiaoyv.bangumi.core_resource.resources.global_search
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_search
 import com.xiaoyv.bangumi.core_resource.resources.ic_logo_riff
 import com.xiaoyv.bangumi.core_resource.resources.update_badge_new
 import com.xiaoyv.bangumi.features.main.tab.home.business.HomeEvent
@@ -45,10 +45,10 @@ import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.component.pager.BgmTabHorizontalPager
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.mainHomeTabs
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 
 @Composable
@@ -121,7 +121,7 @@ private fun HomeScreen(
                 actions = {
                     IconButton(onClick = { onUiEvent(HomeEvent.UI.OnNavScreen(Screen.SearchInput())) }) {
                         Icon(
-                            imageVector = BgmIcons.Search,
+                            imageVector = vectorResource(Res.drawable.ic_action_search),
                             contentDescription = stringResource(Res.string.global_search)
                         )
                     }

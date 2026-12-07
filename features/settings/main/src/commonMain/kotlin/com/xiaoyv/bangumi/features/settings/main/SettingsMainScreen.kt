@@ -7,23 +7,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpScrollState as rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.rounded.Apps
-import androidx.compose.material.icons.rounded.Block
-import androidx.compose.material.icons.rounded.Cached
-import androidx.compose.material.icons.rounded.DisplaySettings
-import androidx.compose.material.icons.rounded.Feedback
-import androidx.compose.material.icons.rounded.Groups
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.ManageAccounts
-import androidx.compose.material.icons.rounded.Money
-import androidx.compose.material.icons.rounded.NetworkCheck
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.PrivacyTip
-import androidx.compose.material.icons.rounded.Security
-import androidx.compose.material.icons.rounded.Source
-import androidx.compose.material.icons.rounded.TableBar
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -37,6 +22,21 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.xiaoyv.bangumi.core_resource.resources.Res
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_account
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_agreement
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_app
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_appearance
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_author
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_block
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_cache
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_character
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_community
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_donate
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_feedback
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_nav_bar
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_network
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_privacy
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_source
 import com.xiaoyv.bangumi.core_resource.resources.settings_about
 import com.xiaoyv.bangumi.core_resource.resources.settings_about_app
 import com.xiaoyv.bangumi.core_resource.resources.settings_about_author
@@ -75,10 +75,12 @@ import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.component.settings.SettingContainer
 import com.xiaoyv.bangumi.shared.ui.component.settings.SettingItem
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
 import kotlin.random.Random
+import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpScrollState as rememberScrollState
 
 @Composable
 fun SettingsMainRoute(
@@ -158,19 +160,19 @@ private fun SettingsMainScreenContent(
             SettingItem(
                 title = stringResource(Res.string.settings_account_info),
                 shape = ListItemDefaults.segmentedShapes(0, 3),
-                icon = BgmIcons.ManageAccounts,
+                leadingContent = { SettingsMenuIcon(Res.drawable.ic_section_account) },
                 onClick = { onUiEvent(SettingsMainEvent.UI.OnNavScreen(Screen.SettingsAccount)) }
             )
             SettingItem(
                 title = stringResource(Res.string.settings_privacy),
                 shape = ListItemDefaults.segmentedShapes(1, 3),
-                icon = BgmIcons.PrivacyTip,
+                leadingContent = { SettingsMenuIcon(Res.drawable.ic_section_privacy) },
                 onClick = { onUiEvent(SettingsMainEvent.UI.OnNavScreen(Screen.SettingsPrivacy)) }
             )
             SettingItem(
                 title = stringResource(Res.string.settings_block_user),
                 shape = ListItemDefaults.segmentedShapes(2, 3),
-                icon = BgmIcons.Block,
+                leadingContent = { SettingsMenuIcon(Res.drawable.ic_section_block) },
                 onClick = { onUiEvent(SettingsMainEvent.UI.OnNavScreen(Screen.SettingsBlock)) }
             )
         }
@@ -179,31 +181,31 @@ private fun SettingsMainScreenContent(
             SettingItem(
                 title = stringResource(Res.string.settings_live2d),
                 shape = ListItemDefaults.segmentedShapes(0, 5),
-                icon = BgmIcons.Person,
+                leadingContent = { SettingsMenuIcon(Res.drawable.ic_section_character) },
                 onClick = { onUiEvent(SettingsMainEvent.UI.OnNavScreen(Screen.SettingsLive2d)) }
             )
             SettingItem(
                 title = stringResource(Res.string.settings_ui),
                 shape = ListItemDefaults.segmentedShapes(1, 5),
-                icon = BgmIcons.DisplaySettings,
+                leadingContent = { SettingsMenuIcon(Res.drawable.ic_section_appearance) },
                 onClick = { onUiEvent(SettingsMainEvent.UI.OnNavScreen(Screen.SettingsUi)) }
             )
             SettingItem(
                 title = stringResource(Res.string.settings_bar),
                 shape = ListItemDefaults.segmentedShapes(2, 5),
-                icon = BgmIcons.TableBar,
+                leadingContent = { SettingsMenuIcon(Res.drawable.ic_section_nav_bar) },
                 onClick = { onUiEvent(SettingsMainEvent.UI.OnNavScreen(Screen.SettingsBar)) }
             )
             SettingItem(
                 title = stringResource(Res.string.settings_network),
                 shape = ListItemDefaults.segmentedShapes(3, 5),
-                icon = BgmIcons.NetworkCheck,
+                leadingContent = { SettingsMenuIcon(Res.drawable.ic_section_network) },
                 onClick = { onUiEvent(SettingsMainEvent.UI.OnNavScreen(Screen.SettingsNetwork)) }
             )
             SettingItem(
                 title = stringResource(Res.string.settings_clean_cache),
                 shape = ListItemDefaults.segmentedShapes(4, 5),
-                icon = BgmIcons.Cached,
+                leadingContent = { SettingsMenuIcon(Res.drawable.ic_section_cache) },
                 trailingContent = null,
                 onClick = {
                     onActionEvent(SettingsMainEvent.Action.OnCleanCache)
@@ -215,28 +217,28 @@ private fun SettingsMainScreenContent(
             SettingItem(
                 title = stringResource(Res.string.settings_feedback),
                 shape = ListItemDefaults.segmentedShapes(0, 4),
-                icon = BgmIcons.Feedback,
+                leadingContent = { SettingsMenuIcon(Res.drawable.ic_section_feedback) },
                 trailingContent = null,
                 onClick = { actionHandler.openInBrowser("https://github.com/xiaoyvyv/bangumi/issues") }
             )
             SettingItem(
                 title = stringResource(Res.string.settings_donate),
                 shape = ListItemDefaults.segmentedShapes(1, 4),
-                icon = BgmIcons.Money,
+                leadingContent = { SettingsMenuIcon(Res.drawable.ic_section_donate) },
                 trailingContent = null,
                 onClick = { actionHandler.openInBrowser("https://lain.bgm.tv/pic/photo/l/47/7e/837364_do644.jpg") }
             )
             SettingItem(
                 title = stringResource(Res.string.settings_qq_group),
                 shape = ListItemDefaults.segmentedShapes(2, 4),
-                icon = BgmIcons.Groups,
+                leadingContent = { SettingsMenuIcon(Res.drawable.ic_section_community) },
                 trailingContent = null,
                 onClick = { actionHandler.openInBrowser("https://qm.qq.com/q/YomiSMeyUs") }
             )
             SettingItem(
                 title = stringResource(Res.string.settings_source),
                 shape = ListItemDefaults.segmentedShapes(3, 4),
-                icon = BgmIcons.Source,
+                leadingContent = { SettingsMenuIcon(Res.drawable.ic_section_source) },
                 trailingContent = null,
                 onClick = { actionHandler.openInBrowser("https://github.com/xiaoyvyv/bangumi") }
             )
@@ -246,28 +248,28 @@ private fun SettingsMainScreenContent(
             SettingItem(
                 title = stringResource(Res.string.settings_user_argument),
                 shape = ListItemDefaults.segmentedShapes(0, 4),
-                icon = BgmIcons.Security,
+                leadingContent = { SettingsMenuIcon(Res.drawable.ic_section_agreement) },
                 trailingContent = null,
                 onClick = { actionHandler.openInBrowser("https://xiaoyvyv.github.io/bangumi/lib-doc/build/argument.html?_=${Random.nextLong()}") }
             )
             SettingItem(
                 title = stringResource(Res.string.settings_user_privacy),
                 shape = ListItemDefaults.segmentedShapes(1, 4),
-                icon = BgmIcons.PrivacyTip,
+                leadingContent = { SettingsMenuIcon(Res.drawable.ic_section_privacy) },
                 trailingContent = null,
                 onClick = { actionHandler.openInBrowser("https://xiaoyvyv.github.io/bangumi/lib-doc/build/starter.html?_=${Random.nextLong()}") }
             )
             SettingItem(
                 title = stringResource(Res.string.settings_about_author),
                 shape = ListItemDefaults.segmentedShapes(2, 4),
-                icon = BgmIcons.Info,
+                leadingContent = { SettingsMenuIcon(Res.drawable.ic_section_author) },
                 trailingContent = null,
                 onClick = { actionHandler.openInBrowser("https://github.com/xiaoyvyv") }
             )
             SettingItem(
                 title = stringResource(Res.string.settings_about_app),
                 shape = ListItemDefaults.segmentedShapes(3, 4),
-                icon = BgmIcons.Apps,
+                leadingContent = { SettingsMenuIcon(Res.drawable.ic_section_app) },
                 trailingContent = null,
                 onClick = { actionHandler.openInBrowser("https://github.com/xiaoyvyv/bangumi") }
             )
@@ -303,4 +305,13 @@ private fun SettingsMainScreenContent(
             Spacer(Modifier.height(16.dp))
         }
     }
+}
+
+@Composable
+private fun SettingsMenuIcon(icon: DrawableResource) {
+    Icon(
+        painter = painterResource(icon),
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }

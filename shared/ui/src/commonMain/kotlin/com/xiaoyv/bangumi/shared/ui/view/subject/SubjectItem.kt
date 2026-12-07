@@ -14,8 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.rounded.CalendarMonth
-import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -38,6 +36,8 @@ import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_ep_cnt
 import com.xiaoyv.bangumi.core_resource.resources.global_rank_no
 import com.xiaoyv.bangumi.core_resource.resources.global_timeline
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_calendar_month
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_lock
 import com.xiaoyv.bangumi.core_resource.resources.subject_content_unavailable
 import com.xiaoyv.bangumi.core_resource.resources.subject_content_unavailable_desc
 import com.xiaoyv.bangumi.core_resource.resources.subject_rate_count
@@ -59,13 +59,13 @@ import com.xiaoyv.bangumi.shared.ui.component.bar.RatingBar
 import com.xiaoyv.bangumi.shared.ui.component.button.collectionButtonColors
 import com.xiaoyv.bangumi.shared.ui.component.image.InfoImage
 import com.xiaoyv.bangumi.shared.ui.component.text.StarColor
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentCoverWidth
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import com.xiaoyv.bangumi.shared.ui.view.tag.TagItems
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun SubjectCardItem(
@@ -192,7 +192,7 @@ fun SubjectLineItem(
             ) {
                 Icon(
                     modifier = Modifier.size(ContentMargin + ContentMarginHalf),
-                    imageVector = BgmIcons.Lock,
+                    imageVector = vectorResource(Res.drawable.ic_action_lock),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -318,7 +318,7 @@ private fun SubjectLineCollectionItem(
                 Spacer(Modifier.weight(1f))
                 Icon(
                     modifier = Modifier.size(16.dp),
-                    imageVector = BgmIcons.CalendarMonth,
+                    imageVector = vectorResource(Res.drawable.ic_action_calendar_month),
                     contentDescription = stringResource(Res.string.global_timeline),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )

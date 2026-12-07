@@ -15,10 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.rounded.ArrowDropDown
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.PostAdd
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -47,6 +43,9 @@ import com.xiaoyv.bangumi.core_resource.resources.global_comments
 import com.xiaoyv.bangumi.core_resource.resources.global_delete
 import com.xiaoyv.bangumi.core_resource.resources.global_no_content
 import com.xiaoyv.bangumi.core_resource.resources.global_reaction
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_arrow_drop_down
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_favorite
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_post_add
 import com.xiaoyv.bangumi.core_resource.resources.topic_title
 import com.xiaoyv.bangumi.features.topic.detail.business.TopicDetailEvent
 import com.xiaoyv.bangumi.features.topic.detail.business.TopicDetailState
@@ -80,7 +79,6 @@ import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpLazyListSta
 import com.xiaoyv.bangumi.shared.ui.component.tab.rememberButtonTypeMenu
 import com.xiaoyv.bangumi.shared.ui.component.text.BgmLinkedText
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
@@ -89,6 +87,7 @@ import com.xiaoyv.bangumi.shared.ui.view.comment.LocalCommentTargetAuthorUsernam
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 
 private var stickHeaderHeight = 0
@@ -214,7 +213,7 @@ private fun TopicDetailScreen(
 
             if (uiState.data.isLoadSuccess) {
                 FloatingActionButton(onClick = { commentDialogState.show() }) {
-                    Icon(imageVector = BgmIcons.PostAdd, contentDescription = null)
+                    Icon(imageVector = vectorResource(Res.drawable.ic_action_post_add), contentDescription = null)
                 }
             }
         },
@@ -417,7 +416,7 @@ private fun TopicDetailScreenContent(
     CompositionLocalProvider(LocalCommentTargetAuthorUsername provides state.topic.creator.username) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            state = com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpLazyListState(listState),
+            state = rememberScrollUpLazyListState(listState),
         ) {
             item(key = CONTENT_TYPE_ARTICLE, contentType = CONTENT_TYPE_ARTICLE) {
                 TopicDetailScreenHeader(
@@ -543,7 +542,7 @@ private fun TopicDetailScreenCommentHeader(
         DropMenuChip(
             options = state.commentTypeFilters,
             current = state.selectedCommentTypeFilter,
-            trailingIcon = { Icon(BgmIcons.ArrowDropDown, contentDescription = null) },
+            trailingIcon = { Icon(vectorResource(Res.drawable.ic_action_arrow_drop_down), contentDescription = null) },
             onOptionClick = {
                 onActionEvent(TopicDetailEvent.Action.OnCommentTypeChange(it.type))
             }
@@ -552,7 +551,7 @@ private fun TopicDetailScreenCommentHeader(
         DropMenuChip(
             options = state.commentSortFilters,
             current = state.selectedCommentSortFilter,
-            trailingIcon = { Icon(BgmIcons.ArrowDropDown, contentDescription = null) },
+            trailingIcon = { Icon(vectorResource(Res.drawable.ic_action_arrow_drop_down), contentDescription = null) },
             onOptionClick = {
                 onActionEvent(TopicDetailEvent.Action.OnCommentSortChange(it.type))
             }
@@ -591,7 +590,7 @@ private fun TopicDetailScreenRecationButton(
         ) {
             Icon(
                 modifier = Modifier.size(20.dp),
-                imageVector = BgmIcons.Favorite,
+                imageVector = vectorResource(Res.drawable.ic_action_favorite),
                 contentDescription = stringResource(Res.string.global_reaction),
             )
             Spacer(Modifier.width(4.dp))

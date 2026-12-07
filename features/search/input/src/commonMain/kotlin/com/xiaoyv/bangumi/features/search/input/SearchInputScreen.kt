@@ -17,11 +17,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -42,6 +37,10 @@ import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_back
 import com.xiaoyv.bangumi.core_resource.resources.global_clear
 import com.xiaoyv.bangumi.core_resource.resources.global_search
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_arrow_back
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_close
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_delete
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_search
 import com.xiaoyv.bangumi.core_resource.resources.search_clear_history_confirm
 import com.xiaoyv.bangumi.core_resource.resources.search_history
 import com.xiaoyv.bangumi.features.search.input.business.SearchInputEvent
@@ -57,9 +56,9 @@ import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpLazyListState
 import com.xiaoyv.bangumi.shared.ui.component.text.BmgTextField
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 
 @Composable
@@ -124,7 +123,7 @@ private fun SearchInputScreen(
                     onClick = { onUiEvent(SearchInputEvent.UI.OnNavUp) },
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                        imageVector = vectorResource(Res.drawable.ic_action_arrow_back),
                         contentDescription = stringResource(Res.string.global_back),
                     )
                 }
@@ -136,7 +135,7 @@ private fun SearchInputScreen(
                     onClick = { onActionEvent(SearchInputEvent.Action.OnSearch) },
                 ) {
                     Icon(
-                        imageVector = BgmIcons.Search,
+                        imageVector = vectorResource(Res.drawable.ic_action_search),
                         contentDescription = stringResource(Res.string.global_search),
                     )
                 }
@@ -243,7 +242,7 @@ private fun SearchInputHistory(
             Spacer(modifier = Modifier.weight(1f))
             IconButton(onClick = { clearHistoryDialogState.show() }) {
                 Icon(
-                    imageVector = BgmIcons.Delete,
+                    imageVector = vectorResource(Res.drawable.ic_action_delete),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     contentDescription = stringResource(Res.string.global_clear)
                 )
@@ -281,7 +280,7 @@ private fun SearchInputHistory(
                         },
                     ) {
                         Icon(
-                            imageVector = BgmIcons.Close,
+                            imageVector = vectorResource(Res.drawable.ic_action_close),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             contentDescription = stringResource(Res.string.global_clear),
                         )

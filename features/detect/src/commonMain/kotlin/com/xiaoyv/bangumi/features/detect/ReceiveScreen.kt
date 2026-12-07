@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -73,6 +72,7 @@ import com.attafitamim.krop.core.crop.LocalCropperStyle
 import com.attafitamim.krop.core.crop.cropperStyle
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_close
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_close
 import com.xiaoyv.bangumi.core_resource.resources.image_detect_anime_prefix
 import com.xiaoyv.bangumi.core_resource.resources.image_detect_character_change_model
 import com.xiaoyv.bangumi.core_resource.resources.image_detect_character_choose_model
@@ -105,7 +105,6 @@ import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.component.tab.ComposeTextTab
 import com.xiaoyv.bangumi.shared.ui.composition.LocalCropperState
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import io.github.vinceglb.filekit.dialogs.FileKitType
@@ -113,6 +112,7 @@ import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 import kotlin.math.roundToLong
 
@@ -477,7 +477,7 @@ private fun ReceiveScreenSubjectDialog(
                         }
                     }
                 ) {
-                    Icon(BgmIcons.Close, stringResource(Res.string.global_close))
+                    Icon(vectorResource(Res.drawable.ic_action_close), stringResource(Res.string.global_close))
                 }
             }
         }
@@ -530,7 +530,7 @@ private fun ReceiveScreenCharacterDialog(
                         }
                     }
                 ) {
-                    Icon(BgmIcons.Close, stringResource(Res.string.global_close))
+                    Icon(vectorResource(Res.drawable.ic_action_close), stringResource(Res.string.global_close))
                 }
             }
         }

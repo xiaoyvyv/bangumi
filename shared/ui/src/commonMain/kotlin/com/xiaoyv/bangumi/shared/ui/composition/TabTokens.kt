@@ -2,17 +2,6 @@
 
 package com.xiaoyv.bangumi.shared.ui.composition
 
-import androidx.compose.material.icons.rounded.AccountCircle
-import androidx.compose.material.icons.rounded.BarChart
-import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.Forum
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.LiveTv
-import androidx.compose.material.icons.rounded.Slideshow
-import androidx.compose.material.icons.rounded.Sms
-import androidx.compose.material.icons.rounded.Tag
-import androidx.compose.material.icons.rounded.ViewTimeline
-import androidx.compose.material.icons.rounded.VisibilityOff
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.action_report_menu_ad
 import com.xiaoyv.bangumi.core_resource.resources.action_report_menu_argument
@@ -72,6 +61,17 @@ import com.xiaoyv.bangumi.core_resource.resources.ic_dollars
 import com.xiaoyv.bangumi.core_resource.resources.ic_globe
 import com.xiaoyv.bangumi.core_resource.resources.ic_image_search
 import com.xiaoyv.bangumi.core_resource.resources.ic_manage_search
+import com.xiaoyv.bangumi.core_resource.resources.ic_nav_browse
+import com.xiaoyv.bangumi.core_resource.resources.ic_nav_hidden
+import com.xiaoyv.bangumi.core_resource.resources.ic_nav_home
+import com.xiaoyv.bangumi.core_resource.resources.ic_nav_message
+import com.xiaoyv.bangumi.core_resource.resources.ic_nav_profile
+import com.xiaoyv.bangumi.core_resource.resources.ic_nav_rakuen
+import com.xiaoyv.bangumi.core_resource.resources.ic_nav_rank
+import com.xiaoyv.bangumi.core_resource.resources.ic_nav_schedule
+import com.xiaoyv.bangumi.core_resource.resources.ic_nav_tag
+import com.xiaoyv.bangumi.core_resource.resources.ic_nav_timeline
+import com.xiaoyv.bangumi.core_resource.resources.ic_nav_tracking
 import com.xiaoyv.bangumi.core_resource.resources.ic_new
 import com.xiaoyv.bangumi.core_resource.resources.ic_person_search
 import com.xiaoyv.bangumi.core_resource.resources.ic_pixiv
@@ -150,9 +150,8 @@ import com.xiaoyv.bangumi.shared.data.model.emnu.GroupSortType
 import com.xiaoyv.bangumi.shared.data.model.request.list.subject.SubjectBrowserBody
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.component.tab.ComposeDrawableTab
+import com.xiaoyv.bangumi.shared.ui.component.tab.ComposeNavigationTab
 import com.xiaoyv.bangumi.shared.ui.component.tab.ComposeTextTab
-import com.xiaoyv.bangumi.shared.ui.component.tab.ComposeVectorTab
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentMapOf
@@ -269,60 +268,60 @@ object TabTokens {
 
 
     val mainTabFeatureItems = persistentMapOf(
-        Screen.Empty to ComposeVectorTab(
+        Screen.Empty to ComposeNavigationTab(
             type = FeatureType.TYPE_UNSET,
             label = Res.string.type_feature_hidden,
-            icon = BgmIcons.VisibilityOff
+            icon = Res.drawable.ic_nav_hidden
         ),
-        Screen.Home to ComposeVectorTab(
+        Screen.Home to ComposeNavigationTab(
             type = FeatureType.TYPE_HOME,
             label = Res.string.type_feature_discover,
-            icon = BgmIcons.Home
+            icon = Res.drawable.ic_nav_home
         ),
-        Screen.Timeline to ComposeVectorTab(
+        Screen.Timeline to ComposeNavigationTab(
             type = FeatureType.TYPE_TIMELINE,
             label = Res.string.type_feature_timeline,
-            icon = BgmIcons.ViewTimeline
+            icon = Res.drawable.ic_nav_timeline
         ),
-        Screen.Tracking to ComposeVectorTab(
+        Screen.Tracking to ComposeNavigationTab(
             type = FeatureType.TYPE_TRACKING,
             label = Res.string.type_feature_process,
-            icon = BgmIcons.LiveTv
+            icon = Res.drawable.ic_nav_tracking
         ),
-        Screen.TagDetail() to ComposeVectorTab(
+        Screen.TagDetail() to ComposeNavigationTab(
             type = FeatureType.TYPE_TAG,
             label = Res.string.type_feature_tag,
-            icon = BgmIcons.Tag
+            icon = Res.drawable.ic_nav_tag
         ),
-        ScreenRank to ComposeVectorTab(
+        ScreenRank to ComposeNavigationTab(
             type = FeatureType.TYPE_RANK,
             label = Res.string.type_feature_rank,
-            icon = BgmIcons.BarChart
+            icon = Res.drawable.ic_nav_rank
         ),
-        ScreenBrowser to ComposeVectorTab(
+        ScreenBrowser to ComposeNavigationTab(
             type = FeatureType.TYPE_SUBJECT_BROWSER,
             label = Res.string.type_feature_subject_browser,
-            icon = BgmIcons.Explore
+            icon = Res.drawable.ic_nav_browse
         ),
-        Screen.RaKuen to ComposeVectorTab(
+        Screen.RaKuen to ComposeNavigationTab(
             type = FeatureType.TYPE_RAKUEN,
             label = Res.string.type_feature_rakuen,
-            icon = BgmIcons.Forum
+            icon = Res.drawable.ic_nav_rakuen
         ),
-        Screen.Profile to ComposeVectorTab(
+        Screen.Profile to ComposeNavigationTab(
             type = FeatureType.TYPE_PROFILE,
             label = Res.string.type_feature_profile,
-            icon = BgmIcons.AccountCircle
+            icon = Res.drawable.ic_nav_profile
         ),
-        Screen.Calendar(true) to ComposeVectorTab(
+        Screen.Calendar(true) to ComposeNavigationTab(
             type = FeatureType.TYPE_SCHEDULE,
             label = Res.string.type_feature_schedule,
-            icon = BgmIcons.Slideshow
+            icon = Res.drawable.ic_nav_schedule
         ),
-        Screen.MessageMain to ComposeVectorTab(
+        Screen.MessageMain to ComposeNavigationTab(
             type = FeatureType.TYPE_SMS,
             label = Res.string.type_feature_pm,
-            icon = BgmIcons.Sms
+            icon = Res.drawable.ic_nav_message
         ),
     )
 

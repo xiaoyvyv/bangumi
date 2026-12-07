@@ -2,7 +2,6 @@ package com.xiaoyv.bangumi.features.main.tab.rakuen
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
@@ -12,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_community
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_search
 import com.xiaoyv.bangumi.features.main.tab.rakuen.business.RaKuenEvent
 import com.xiaoyv.bangumi.features.main.tab.rakuen.business.RaKuenState
 import com.xiaoyv.bangumi.features.main.tab.rakuen.business.RaKuenViewModel
@@ -26,9 +26,9 @@ import com.xiaoyv.bangumi.shared.ui.component.layout.state.StateLayout
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.component.pager.BgmTabHorizontalPager
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 
 @Composable
@@ -74,7 +74,7 @@ private fun RaKuenScreen(
                     actions = {
                         IconButton(onClick = { onUiEvent(RaKuenEvent.UI.OnNavScreen(Screen.SearchInput())) }) {
                             Icon(
-                                BgmIcons.Search,
+                                vectorResource(Res.drawable.ic_action_search),
                                 contentDescription = null
                             )
                         }

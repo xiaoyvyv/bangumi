@@ -10,8 +10,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.rounded.GridView
-import androidx.compose.material.icons.rounded.LineStyle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -25,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.calendar_today_title
 import com.xiaoyv.bangumi.core_resource.resources.calendar_tomorrow_title
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_grid_view
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_line_style
 import com.xiaoyv.bangumi.features.main.tab.home.business.CalendarEvent
 import com.xiaoyv.bangumi.features.main.tab.home.business.CalendarState
 import com.xiaoyv.bangumi.features.main.tab.home.business.CalendarViewModel
@@ -43,13 +43,13 @@ import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpLazyListSta
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.calendarWeekDays
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
 import com.xiaoyv.bangumi.shared.ui.kts.isExtraSmallScreen
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginGrid
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.view.subject.SubjectCardItem
 import com.xiaoyv.bangumi.shared.ui.view.subject.SubjectLineItem
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.koin.compose.koinInject
 import org.orbitmvi.orbit.compose.collectAsState
 
@@ -92,7 +92,7 @@ private fun CalendarScreen(
                     IconButton(onClick = { onActionEvent(CalendarEvent.Action.OnChangeLayoutMode) }) {
                         uiState.data.run {
                             Icon(
-                                imageVector = if (isGrid) BgmIcons.LineStyle else BgmIcons.GridView,
+                                imageVector = if (isGrid) vectorResource(Res.drawable.ic_action_line_style) else vectorResource(Res.drawable.ic_action_grid_view),
                                 contentDescription = null
                             )
                         }

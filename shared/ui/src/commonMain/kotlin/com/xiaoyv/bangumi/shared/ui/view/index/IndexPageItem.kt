@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.rounded.Topic
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -27,6 +26,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_index
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_topic
 import com.xiaoyv.bangumi.core_resource.resources.index_page_item_collects
 import com.xiaoyv.bangumi.core_resource.resources.index_page_item_replies
 import com.xiaoyv.bangumi.core_resource.resources.index_page_item_total
@@ -34,10 +34,10 @@ import com.xiaoyv.bangumi.core_resource.resources.index_page_item_updated
 import com.xiaoyv.bangumi.shared.core.utils.formatAgo
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.index.ComposeIndex
 import com.xiaoyv.bangumi.shared.ui.component.image.StateImage
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * Displays a compact directory card for surfaces where several directories are shown together.
@@ -229,7 +229,7 @@ fun IndexDialogItem(
         colors = ListItemDefaults.colors(containerColor = Color.Unspecified),
         leadingContent = {
             Icon(
-                imageVector = BgmIcons.Topic,
+                imageVector = vectorResource(Res.drawable.ic_action_topic),
                 contentDescription = stringResource(Res.string.global_index)
             )
         },

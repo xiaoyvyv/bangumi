@@ -22,20 +22,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.filled.AddLink
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.FormatBold
-import androidx.compose.material.icons.filled.FormatColorText
-import androidx.compose.material.icons.filled.FormatItalic
-import androidx.compose.material.icons.filled.FormatQuote
-import androidx.compose.material.icons.filled.FormatSize
-import androidx.compose.material.icons.filled.FormatStrikethrough
-import androidx.compose.material.icons.filled.FormatUnderlined
-import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.rounded.EmojiEmotions
-import androidx.compose.material.icons.rounded.Keyboard
-import androidx.compose.material.icons.rounded.Preview
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -80,6 +66,20 @@ import com.xiaoyv.bangumi.core_resource.resources.emoji_tv
 import com.xiaoyv.bangumi.core_resource.resources.emoji_tv_1
 import com.xiaoyv.bangumi.core_resource.resources.emoji_tv_2
 import com.xiaoyv.bangumi.core_resource.resources.global_preview
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_add_link
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_code
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_emoji_emotions
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_format_bold
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_format_color_text
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_format_italic
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_format_quote
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_format_size
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_format_strikethrough
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_format_underlined
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_image
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_keyboard
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_preview
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_visibility_off
 import com.xiaoyv.bangumi.core_resource.resources.reply_comment
 import com.xiaoyv.bangumi.core_resource.resources.reply_comment_hint
 import com.xiaoyv.bangumi.core_resource.resources.reply_comment_send
@@ -122,8 +122,6 @@ import com.xiaoyv.bangumi.shared.ui.component.text.BmgTextField
 import com.xiaoyv.bangumi.shared.ui.component.turnstile.BgmTurnstile
 import com.xiaoyv.bangumi.shared.ui.platform.component.dialog.comment.TransparentDialog
 import com.xiaoyv.bangumi.shared.ui.platform.component.dialog.comment.commentDialogProperties
-import com.xiaoyv.bangumi.shared.ui.theme.BgmDefaultIcons
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
@@ -132,6 +130,7 @@ import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
 import kotlinx.collections.immutable.persistentListOf
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 import org.orbitmvi.orbit.compose.collectAsState
@@ -367,43 +366,43 @@ fun InputActionBar(
             verticalArrangement = Arrangement.spacedBy(ContentMarginHalf / 2),
             itemVerticalAlignment = Alignment.CenterVertically
         ) {
-            InputActionBarButton(BgmDefaultIcons.FormatBold, size = 24.dp, bbCode = bbcodeBold) {
+            InputActionBarButton(vectorResource(Res.drawable.ic_action_format_bold), size = 24.dp, bbCode = bbcodeBold) {
                 onValueChange(value.insertBBCode(it))
             }
-            InputActionBarButton(BgmDefaultIcons.FormatItalic, size = 22.dp, bbCode = bbcodeItalic) {
+            InputActionBarButton(vectorResource(Res.drawable.ic_action_format_italic), size = 22.dp, bbCode = bbcodeItalic) {
                 onValueChange(value.insertBBCode(it))
             }
-            InputActionBarButton(BgmDefaultIcons.FormatUnderlined, bbCode = bbcodeUnderline) {
+            InputActionBarButton(vectorResource(Res.drawable.ic_action_format_underlined), bbCode = bbcodeUnderline) {
                 onValueChange(value.insertBBCode(it))
             }
-            InputActionBarButton(BgmDefaultIcons.FormatStrikethrough, bbCode = bbcodeStrikethrough) {
+            InputActionBarButton(vectorResource(Res.drawable.ic_action_format_strikethrough), bbCode = bbcodeStrikethrough) {
                 onValueChange(value.insertBBCode(it))
             }
-            InputActionBarButton(BgmDefaultIcons.FormatSize, bbCode = bbcodeFontSize) {
+            InputActionBarButton(vectorResource(Res.drawable.ic_action_format_size), bbCode = bbcodeFontSize) {
                 onValueChange(value.insertBBCode(it))
             }
-            InputActionBarButton(BgmDefaultIcons.VisibilityOff, bbCode = bbcodeMask) {
+            InputActionBarButton(vectorResource(Res.drawable.ic_action_visibility_off), bbCode = bbcodeMask) {
                 onValueChange(value.insertBBCode(it))
             }
-            InputActionBarButton(BgmDefaultIcons.FormatColorText, bbCode = bbcodeFontColor) {
+            InputActionBarButton(vectorResource(Res.drawable.ic_action_format_color_text), bbCode = bbcodeFontColor) {
                 onValueChange(value.insertBBCode(it))
             }
-            InputActionBarButton(BgmDefaultIcons.AddLink, bbCode = bbcodeLink) {
+            InputActionBarButton(vectorResource(Res.drawable.ic_action_add_link), bbCode = bbcodeLink) {
                 onValueChange(value.insertBBCode(it))
             }
-            InputActionBarButton(BgmDefaultIcons.Code, bbCode = bbcodeCode) {
+            InputActionBarButton(vectorResource(Res.drawable.ic_action_code), bbCode = bbcodeCode) {
                 onValueChange(value.insertBBCode(it))
             }
-            InputActionBarButton(BgmDefaultIcons.FormatQuote, bbCode = bbcodeQuote) {
+            InputActionBarButton(vectorResource(Res.drawable.ic_action_format_quote), bbCode = bbcodeQuote) {
                 onValueChange(value.insertBBCode(it))
             }
-            InputActionBarButton(BgmDefaultIcons.Image) {
+            InputActionBarButton(vectorResource(Res.drawable.ic_action_image)) {
                 onPickImage()
             }
-            InputActionBarButton(if (showEmojiPanel) BgmIcons.Keyboard else BgmIcons.EmojiEmotions) {
+            InputActionBarButton(if (showEmojiPanel) vectorResource(Res.drawable.ic_action_keyboard) else vectorResource(Res.drawable.ic_action_emoji_emotions)) {
                 onToggleEmojiPanel(!showEmojiPanel)
             }
-            InputActionBarButton(if (showPreviewPanel) BgmIcons.Keyboard else BgmIcons.Preview) {
+            InputActionBarButton(if (showPreviewPanel) vectorResource(Res.drawable.ic_action_keyboard) else vectorResource(Res.drawable.ic_action_preview)) {
                 onTogglePreviewPanel(!showPreviewPanel)
             }
         }

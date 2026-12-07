@@ -3,9 +3,7 @@ package com.xiaoyv.bangumi.features.pixiv.user.setting
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpScrollState as rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.rounded.ManageAccounts
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -15,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_settings
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_manage_accounts
 import com.xiaoyv.bangumi.core_resource.resources.pixiv_user_settings_account
 import com.xiaoyv.bangumi.core_resource.resources.pixiv_user_settings_account_desc
 import com.xiaoyv.bangumi.core_resource.resources.pixiv_user_settings_autoplay
@@ -36,10 +35,11 @@ import com.xiaoyv.bangumi.shared.ui.component.settings.SettingContainer
 import com.xiaoyv.bangumi.shared.ui.component.settings.SettingItem
 import com.xiaoyv.bangumi.shared.ui.component.settings.SettingSwitchItem
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
+import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpScrollState as rememberScrollState
 
 @Composable
 fun PixivUserSettingRoute(
@@ -142,7 +142,7 @@ private fun PixivUserSettingScreenContent(
             SettingItem(
                 title = stringResource(Res.string.pixiv_user_settings_account),
                 supportingContent = { Text(stringResource(Res.string.pixiv_user_settings_account_desc)) },
-                icon = BgmIcons.ManageAccounts,
+                icon = vectorResource(Res.drawable.ic_action_manage_accounts),
                 shape = ListItemDefaults.segmentedShapes(0, 1),
             )
         }

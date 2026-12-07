@@ -3,7 +3,6 @@ package com.xiaoyv.bangumi.features.search.result
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
@@ -14,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_search
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_search
 import com.xiaoyv.bangumi.features.search.result.business.SearchResultEvent
 import com.xiaoyv.bangumi.features.search.result.business.SearchResultState
 import com.xiaoyv.bangumi.features.search.result.business.SearchResultViewModel
@@ -31,8 +31,8 @@ import com.xiaoyv.bangumi.shared.ui.component.layout.state.StateLayout
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.component.pager.BgmTabHorizontalPager
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 
 @Composable
@@ -136,7 +136,7 @@ private fun SearchResultTopBar(
                 },
                 content = {
                     Icon(
-                        imageVector = BgmIcons.Search,
+                        imageVector = vectorResource(Res.drawable.ic_action_search),
                         contentDescription = stringResource(Res.string.global_search)
                     )
                 }

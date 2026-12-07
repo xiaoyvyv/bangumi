@@ -10,12 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material.icons.rounded.Checklist
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.Deselect
-import androidx.compose.material.icons.rounded.SelectAll
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -33,6 +27,12 @@ import androidx.compose.ui.platform.LocalUriHandler
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_copy
 import com.xiaoyv.bangumi.core_resource.resources.global_share
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_checklist
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_close
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_content_copy
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_deselect
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_select_all
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_share
 import com.xiaoyv.bangumi.features.mikan.detail.business.MikanDetailEvent
 import com.xiaoyv.bangumi.features.mikan.detail.business.MikanDetailSideEffect
 import com.xiaoyv.bangumi.features.mikan.detail.business.MikanDetailState
@@ -43,11 +43,11 @@ import com.xiaoyv.bangumi.shared.ui.component.bar.BgmLargeTopAppBar
 import com.xiaoyv.bangumi.shared.ui.component.layout.state.StateLayout
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginGrid
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.view.magnet.MikanMagnetItem
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 
 @Composable
@@ -104,14 +104,14 @@ private fun MikanDetailScreen(
                         if (checkMode) {
                             IconButton(onClick = { onActionEvent(MikanDetailEvent.Action.OnToggleSelectAll) }) {
                                 Icon(
-                                    imageVector = if (checkItems.size == resources.size) BgmIcons.Deselect else BgmIcons.SelectAll,
+                                    imageVector = if (checkItems.size == resources.size) vectorResource(Res.drawable.ic_action_deselect) else vectorResource(Res.drawable.ic_action_select_all),
                                     contentDescription = null
                                 )
                             }
                         }
                         IconButton(onClick = { onActionEvent(MikanDetailEvent.Action.OnToggleCheckMode) }) {
                             Icon(
-                                imageVector = if (checkMode) BgmIcons.Close else BgmIcons.Checklist,
+                                imageVector = if (checkMode) vectorResource(Res.drawable.ic_action_close) else vectorResource(Res.drawable.ic_action_checklist),
                                 contentDescription = null
                             )
                         }
@@ -127,7 +127,7 @@ private fun MikanDetailScreen(
                         modifier = Modifier.fillMaxWidth(),
                         actions = {
                             TextButton(onClick = { onActionEvent(MikanDetailEvent.Action.OnCopy) }) {
-                                Icon(BgmIcons.ContentCopy, stringResource(Res.string.global_copy))
+                                Icon(vectorResource(Res.drawable.ic_action_content_copy), stringResource(Res.string.global_copy))
                                 Spacer(modifier = Modifier.width(ContentMarginHalf / 2))
                                 Text(text = stringResource(Res.string.global_copy))
                             }
@@ -135,7 +135,7 @@ private fun MikanDetailScreen(
                         floatingActionButton = {
                             FloatingActionButton(onClick = { onActionEvent(MikanDetailEvent.Action.OnShare) }) {
                                 Icon(
-                                    imageVector = BgmIcons.Share,
+                                    imageVector = vectorResource(Res.drawable.ic_action_share),
                                     contentDescription = stringResource(Res.string.global_share)
                                 )
                             }

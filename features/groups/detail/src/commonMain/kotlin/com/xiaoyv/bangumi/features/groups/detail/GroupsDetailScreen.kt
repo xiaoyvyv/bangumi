@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -43,6 +42,7 @@ import com.xiaoyv.bangumi.core_resource.resources.group_join
 import com.xiaoyv.bangumi.core_resource.resources.group_joined
 import com.xiaoyv.bangumi.core_resource.resources.group_members_suffix
 import com.xiaoyv.bangumi.core_resource.resources.group_topics_suffix
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_create
 import com.xiaoyv.bangumi.core_resource.resources.subject_action_more
 import com.xiaoyv.bangumi.features.friend.FriendRoute
 import com.xiaoyv.bangumi.features.groups.detail.business.GroupsDetailEvent
@@ -81,11 +81,11 @@ import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.groupMemberFilters
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.groupTabs
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
 import com.xiaoyv.bangumi.shared.ui.platform.component.image.BlurImage
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import kotlinx.coroutines.flow.drop
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpScrollState as rememberScrollState
 
@@ -161,7 +161,7 @@ private fun GroupsDetailScreen(
                             }
                         ) {
                             Icon(
-                                imageVector = BgmIcons.Edit,
+                                imageVector = vectorResource(Res.drawable.ic_action_create),
                                 contentDescription = stringResource(Res.string.subject_action_more)
                             )
                         }

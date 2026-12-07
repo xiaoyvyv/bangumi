@@ -7,7 +7,7 @@ import androidx.compose.runtime.remember
 import com.xiaoyv.bangumi.shared.core.types.FeatureType
 import com.xiaoyv.bangumi.shared.data.manager.shared.currentSettings
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
-import com.xiaoyv.bangumi.shared.ui.component.tab.ComposeVectorTab
+import com.xiaoyv.bangumi.shared.ui.component.tab.ComposeNavigationTab
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.mainTabFeatureItems
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
@@ -24,11 +24,11 @@ data class MainState(
     val defaultSelected: Int = 0,
 ) {
     @Composable
-    fun rememberBottomTabs(): PersistentList<Pair<Screen, ComposeVectorTab<String>>> {
+    fun rememberBottomTabs(): PersistentList<Pair<Screen, ComposeNavigationTab>> {
         val settings = currentSettings()
         return remember(settings.homeTab) {
             val tabs = mainTabFeatureItems.entries.map { it.key to it.value }.toPersistentList()
-            val items = mutableStateListOf<Pair<Screen, ComposeVectorTab<String>>>()
+            val items = mutableStateListOf<Pair<Screen, ComposeNavigationTab>>()
             val navTab1 = settings.homeTab.tab1.let { tabs.find { entry -> entry.second.type == it && it != FeatureType.TYPE_UNSET } }
             val navTab2 = settings.homeTab.tab2.let { tabs.find { entry -> entry.second.type == it && it != FeatureType.TYPE_UNSET } }
             val navTab3 = settings.homeTab.tab3.let { tabs.find { entry -> entry.second.type == it && it != FeatureType.TYPE_UNSET } }

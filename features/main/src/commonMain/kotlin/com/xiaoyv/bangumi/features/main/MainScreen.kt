@@ -33,6 +33,7 @@ import com.xiaoyv.bangumi.shared.ui.component.navigation.moveTop
 import com.xiaoyv.bangumi.shared.ui.component.navigation.stateConfiguration
 import com.xiaoyv.bangumi.shared.ui.kts.isWideScreen
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
 
@@ -102,8 +103,8 @@ fun MainScreen(
                     },
                     icon = {
                         Icon(
-                            item.second.icon,
-                            stringResource(item.second.label),
+                            painter = painterResource(item.second.icon),
+                            contentDescription = stringResource(item.second.label),
                             tint = if (selected) {
                                 MaterialTheme.colorScheme.primary
                             } else {

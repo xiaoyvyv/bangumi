@@ -2,8 +2,6 @@ package com.xiaoyv.bangumi.features.main.tab.timeline
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.rounded.Create
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
@@ -16,6 +14,8 @@ import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_all
 import com.xiaoyv.bangumi.core_resource.resources.global_friend
 import com.xiaoyv.bangumi.core_resource.resources.global_self
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_create
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_search
 import com.xiaoyv.bangumi.core_resource.resources.timeline_title
 import com.xiaoyv.bangumi.features.main.tab.timeline.business.TimelineEvent
 import com.xiaoyv.bangumi.features.main.tab.timeline.business.TimelineState
@@ -36,9 +36,9 @@ import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.component.pager.BgmTabHorizontalPager
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.timelineTabs
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 
 @Composable
@@ -88,10 +88,10 @@ private fun TimelineScreen(
                     onNavigationClick = { onUiEvent(TimelineEvent.UI.OnNavUp) },
                     actions = {
                         IconButton(onClick = { onUiEvent(TimelineEvent.UI.OnNavScreen(Screen.SearchInput())) }) {
-                            Icon(BgmIcons.Search, contentDescription = null)
+                            Icon(vectorResource(Res.drawable.ic_action_search), contentDescription = null)
                         }
                         IconButton(onClick = { onUiEvent(TimelineEvent.UI.OnNavScreen(Screen.PublishMain(PublishPostType.TIMELINE_STATUS))) }) {
-                            Icon(BgmIcons.Create, contentDescription = null)
+                            Icon(vectorResource(Res.drawable.ic_action_create), contentDescription = null)
                         }
                         DropMenuActionButton(
                             options = uiState.data.actions,

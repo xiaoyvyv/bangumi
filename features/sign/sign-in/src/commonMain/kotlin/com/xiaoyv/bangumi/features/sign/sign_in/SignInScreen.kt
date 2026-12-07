@@ -1,6 +1,5 @@
 package com.xiaoyv.bangumi.features.sign.sign_in
 
-import OutputTransformation
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -25,8 +24,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -54,10 +51,13 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -72,6 +72,8 @@ import com.xiaoyv.bangumi.core_resource.resources.global_load_error
 import com.xiaoyv.bangumi.core_resource.resources.global_login
 import com.xiaoyv.bangumi.core_resource.resources.global_password
 import com.xiaoyv.bangumi.core_resource.resources.global_timeout
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_visibility
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_visibility_off
 import com.xiaoyv.bangumi.core_resource.resources.login_email
 import com.xiaoyv.bangumi.core_resource.resources.login_no_account
 import com.xiaoyv.bangumi.core_resource.resources.login_password
@@ -98,11 +100,11 @@ import com.xiaoyv.bangumi.shared.ui.component.layout.adaptive.AdaptiveLayout
 import com.xiaoyv.bangumi.shared.ui.component.layout.state.StateLayout
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 
 @Composable
@@ -276,7 +278,9 @@ private fun SignInScreenContent(
                         verticalArrangement = Arrangement.spacedBy(18.dp),
                     ) {
                         OutlinedTextField(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .semantics { contentDescription = "username" }
+                                .fillMaxWidth(),
                             value = state.email,
                             onValueChange = { onActionEvent(SignInEvent.Action.OnEmailChange(it)) },
                             singleLine = true,
@@ -287,7 +291,9 @@ private fun SignInScreenContent(
                         )
 
                         OutlinedTextField(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .semantics { contentDescription = "password" }
+                                .fillMaxWidth(),
                             value = state.password,
                             onValueChange = { onActionEvent(SignInEvent.Action.OnPasswordChange(it)) },
                             singleLine = true,
@@ -296,13 +302,13 @@ private fun SignInScreenContent(
                                 imeAction = ImeAction.Next,
                                 keyboardType = KeyboardType.Password
                             ),
-                            visualTransformation = if (passwordVisible) OutputTransformation.None else PasswordVisualTransformation(),
+                            visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                             placeholder = { Text(text = stringResource(Res.string.global_password)) },
                             label = { Text(text = stringResource(Res.string.login_password)) },
                             trailingIcon = {
                                 IconButton(onClick = { passwordVisible = !passwordVisible }) {
                                     Icon(
-                                        imageVector = if (passwordVisible) BgmIcons.Visibility else BgmIcons.VisibilityOff,
+                                        imageVector = if (passwordVisible) vectorResource(Res.drawable.ic_action_visibility) else vectorResource(Res.drawable.ic_action_visibility_off),
                                         contentDescription = stringResource(Res.string.login_password)
                                     )
                                 }

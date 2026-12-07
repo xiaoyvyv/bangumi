@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -24,6 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_master
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_more_horiz
 import com.xiaoyv.bangumi.shared.core.types.ButtonType
 import com.xiaoyv.bangumi.shared.core.types.CollectionType
 import com.xiaoyv.bangumi.shared.core.types.SubjectType
@@ -43,11 +43,11 @@ import com.xiaoyv.bangumi.shared.ui.component.image.StateImage
 import com.xiaoyv.bangumi.shared.ui.component.tab.rememberButtonTypeMenu
 import com.xiaoyv.bangumi.shared.ui.component.text.BgmLinkedText
 import com.xiaoyv.bangumi.shared.ui.component.text.StarColor
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import com.xiaoyv.bangumi.shared.ui.theme.ThinBorderStrokeVariant
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 val LocalCommentSubjectType = compositionLocalOf { SubjectType.UNKNOWN }
 val LocalCommentTargetAuthorUsername = compositionLocalOf { "" }
@@ -108,7 +108,7 @@ fun CommentReplyItem(
 
                 DropMenuActionButton(
                     modifier = Modifier.size(20.dp),
-                    imageVector = BgmIcons.MoreHoriz,
+                    imageVector = vectorResource(Res.drawable.ic_action_more_horiz),
                     imageTint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                     options = rememberButtonTypeMenu {
                         if (isLikeable) {

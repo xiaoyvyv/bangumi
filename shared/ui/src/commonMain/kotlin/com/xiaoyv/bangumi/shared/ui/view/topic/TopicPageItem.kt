@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
@@ -25,6 +24,8 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.xiaoyv.bangumi.core_resource.resources.Res
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_more_horiz
 import com.xiaoyv.bangumi.shared.core.types.ButtonType
 import com.xiaoyv.bangumi.shared.core.types.RakuenFlagType
 import com.xiaoyv.bangumi.shared.core.types.TopicType
@@ -42,10 +43,10 @@ import com.xiaoyv.bangumi.shared.ui.component.image.StateImage
 import com.xiaoyv.bangumi.shared.ui.component.tab.rememberButtonTypeMenu
 import com.xiaoyv.bangumi.shared.ui.component.text.HighlightedText
 import com.xiaoyv.bangumi.shared.ui.component.text.StarColor
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import kotlinx.collections.immutable.persistentListOf
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun TopicPageItem(
@@ -171,7 +172,7 @@ private fun TopicPageItemTrailing(
         TopicType.TYPE_BLOG -> {
             DropMenuActionButton(
                 modifier = Modifier.size(20.dp),
-                imageVector = BgmIcons.MoreHoriz,
+                imageVector = vectorResource(Res.drawable.ic_action_more_horiz),
                 imageTint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                 options = rememberButtonTypeMenu { add(ButtonType.Report) },
                 onOptionClick = {
@@ -190,7 +191,7 @@ private fun TopicPageItemTrailing(
 
             DropMenuActionButton(
                 modifier = Modifier.size(20.dp),
-                imageVector = BgmIcons.MoreHoriz,
+                imageVector = vectorResource(Res.drawable.ic_action_more_horiz),
                 imageTint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                 options = rememberButtonTypeMenu { add(ButtonType.Share) },
                 onOptionClick = {

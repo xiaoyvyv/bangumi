@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.icons.rounded.PostAdd
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
@@ -21,6 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_comments
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_post_add
 import com.xiaoyv.bangumi.core_resource.resources.timeline_title
 import com.xiaoyv.bangumi.features.timeline.detail.business.TimelineDetailEvent
 import com.xiaoyv.bangumi.features.timeline.detail.business.TimelineDetailSideEffect
@@ -41,7 +41,6 @@ import com.xiaoyv.bangumi.shared.ui.component.layout.state.StateLayout
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
 import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpLazyListState
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
@@ -49,6 +48,7 @@ import com.xiaoyv.bangumi.shared.ui.view.comment.CommentReplyItem
 import com.xiaoyv.bangumi.shared.ui.view.comment.LocalCommentTargetAuthorUsername
 import com.xiaoyv.bangumi.shared.ui.view.timeline.TimelinePageItem
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 
 private const val CONTENT_TYPE_TIMELINE = "timeline"
@@ -120,7 +120,7 @@ private fun TimelineDetailScreen(
                     commentDialogState.show()
                 },
             ) {
-                Icon(imageVector = BgmIcons.PostAdd, contentDescription = null)
+                Icon(imageVector = vectorResource(Res.drawable.ic_action_post_add), contentDescription = null)
             }
         },
     ) {

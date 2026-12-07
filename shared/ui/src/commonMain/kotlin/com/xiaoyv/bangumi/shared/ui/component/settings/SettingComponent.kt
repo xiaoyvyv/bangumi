@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -30,6 +29,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.xiaoyv.bangumi.core_resource.resources.Res
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_keyboard_arrow_right
 import com.xiaoyv.bangumi.shared.core.utils.serialization.SerializeList
 import com.xiaoyv.bangumi.shared.ui.component.dialog.alert.AlertOptionDialog
 import com.xiaoyv.bangumi.shared.ui.component.dialog.alert.BgmAlertInputDialog
@@ -37,9 +38,9 @@ import com.xiaoyv.bangumi.shared.ui.component.dialog.alert.rememberAlertDialogSt
 import com.xiaoyv.bangumi.shared.ui.component.dialog.alert.rememberAlertInputDialogState
 import com.xiaoyv.bangumi.shared.ui.component.divider.BgmHorizontalDivider
 import com.xiaoyv.bangumi.shared.ui.component.tab.ComposeTextTab
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIconsMirrored
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * [SettingContainer]
@@ -231,7 +232,7 @@ fun SettingInputItem(
 fun SettingItemTrailing(
     modifier: Modifier = Modifier,
     text: String? = null,
-    imageVector: ImageVector? = BgmIconsMirrored.KeyboardArrowRight,
+    imageVector: ImageVector? = vectorResource(Res.drawable.ic_action_keyboard_arrow_right),
 ) {
     Row(
         modifier = modifier,

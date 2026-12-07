@@ -12,9 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.automirrored.rounded.Help
-import androidx.compose.material.icons.rounded.ArrowDropDown
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -26,9 +23,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.paging.compose.LazyPagingItems
+import androidx.paging.compose.collectAsLazyPagingItems
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_image
 import com.xiaoyv.bangumi.core_resource.resources.global_search
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_arrow_drop_down
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_help
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_search
 import com.xiaoyv.bangumi.core_resource.resources.magnet_search_hint
 import com.xiaoyv.bangumi.core_resource.resources.magnet_title
 import com.xiaoyv.bangumi.core_resource.resources.mikan_search_rule
@@ -46,18 +48,15 @@ import com.xiaoyv.bangumi.shared.ui.component.dialog.alert.rememberAlertDialogSt
 import com.xiaoyv.bangumi.shared.ui.component.layout.state.StateLayout
 import com.xiaoyv.bangumi.shared.ui.component.layout.state.StateLazyColumn
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
-import androidx.paging.compose.LazyPagingItems
-import androidx.paging.compose.collectAsLazyPagingItems
 import com.xiaoyv.bangumi.shared.ui.component.text.BmgTextField
 import com.xiaoyv.bangumi.shared.ui.component.text.textFieldTransparentColors
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIconsMirrored
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.view.magnet.MikanMagnetItem
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 
 @Composable
@@ -111,7 +110,7 @@ private fun GardenScreen(
                     )
                     IconButton(onClick = { dialogState.show() }) {
                         Icon(
-                            imageVector = BgmIconsMirrored.Help,
+                            imageVector = vectorResource(Res.drawable.ic_action_help),
                             contentDescription = stringResource(Res.string.global_image)
                         )
                     }
@@ -176,7 +175,7 @@ private fun GardenScreenContent(
                     }
                 ) {
                     Icon(
-                        imageVector = BgmIcons.Search,
+                        imageVector = vectorResource(Res.drawable.ic_action_search),
                         contentDescription = stringResource(Res.string.global_search)
                     )
                 }
@@ -195,7 +194,7 @@ private fun GardenScreenContent(
             DropMenuChip(
                 options = TabTokens.magnetGardenTypes,
                 current = state.param.typeId,
-                trailingIcon = { Icon(BgmIcons.ArrowDropDown, contentDescription = null) },
+                trailingIcon = { Icon(vectorResource(Res.drawable.ic_action_arrow_drop_down), contentDescription = null) },
                 onOptionClick = {
                     onActionEvent(GardenEvent.Action.OnChangeParamBody(state.param.copy(typeId = it.type)))
                 }
@@ -204,7 +203,7 @@ private fun GardenScreenContent(
             DropMenuChip(
                 options = TabTokens.magnetGardenTeams,
                 current = state.param.teamId,
-                trailingIcon = { Icon(BgmIcons.ArrowDropDown, contentDescription = null) },
+                trailingIcon = { Icon(vectorResource(Res.drawable.ic_action_arrow_drop_down), contentDescription = null) },
                 onOptionClick = {
                     onActionEvent(GardenEvent.Action.OnChangeParamBody(state.param.copy(teamId = it.type)))
                 }
@@ -213,7 +212,7 @@ private fun GardenScreenContent(
             if (state.query.text.isNotBlank()) DropMenuChip(
                 options = TabTokens.magnetGardenSorts,
                 current = state.param.order,
-                trailingIcon = { Icon(BgmIcons.ArrowDropDown, contentDescription = null) },
+                trailingIcon = { Icon(vectorResource(Res.drawable.ic_action_arrow_drop_down), contentDescription = null) },
                 onOptionClick = {
                     onActionEvent(GardenEvent.Action.OnChangeParamBody(state.param.copy(order = it.type)))
                 }

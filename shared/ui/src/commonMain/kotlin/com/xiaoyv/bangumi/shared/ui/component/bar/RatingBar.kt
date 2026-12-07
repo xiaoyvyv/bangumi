@@ -9,9 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.automirrored.rounded.StarHalf
-import androidx.compose.material.icons.rounded.Star
-import androidx.compose.material.icons.rounded.StarBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -29,9 +26,12 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.xiaoyv.bangumi.core_resource.resources.Res
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_star
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_star_border
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_star_half
 import com.xiaoyv.bangumi.shared.ui.component.text.StarColor
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIconsMirrored
+import org.jetbrains.compose.resources.vectorResource
 import kotlin.math.roundToInt
 
 private class HalfCutoutShape(private val ratio: Float) : Shape {
@@ -69,7 +69,7 @@ fun RatingBar(
             ) {
                 // 底层灰色星（未激活部分）
                 Icon(
-                    imageVector = BgmIcons.Star,
+                    imageVector = vectorResource(Res.drawable.ic_action_star),
                     contentDescription = null,
                     tint = inactiveColor,
                     modifier = Modifier.size(starSize)
@@ -78,7 +78,7 @@ fun RatingBar(
                 // 上层彩色心（激活部分）
                 if (fillRatio > 0f) {
                     Icon(
-                        imageVector = BgmIcons.Star,
+                        imageVector = vectorResource(Res.drawable.ic_action_star),
                         contentDescription = null,
                         tint = activeColor,
                         modifier = Modifier.size(starSize).run {
@@ -118,9 +118,9 @@ fun RatingSeekBar(
     ) {
         for (i in 1..stars) {
             val icon = when {
-                i * 2 <= rating -> BgmIcons.Star
-                i * 2 - 1 == rating -> BgmIconsMirrored.StarHalf
-                else -> BgmIcons.StarBorder
+                i * 2 <= rating -> vectorResource(Res.drawable.ic_action_star)
+                i * 2 - 1 == rating -> vectorResource(Res.drawable.ic_action_star_half)
+                else -> vectorResource(Res.drawable.ic_action_star_border)
             }
             Icon(
                 imageVector = icon,

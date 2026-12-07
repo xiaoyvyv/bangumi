@@ -9,10 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.GridView
-import androidx.compose.material.icons.rounded.LineStyle
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Icon
@@ -30,6 +26,10 @@ import com.xiaoyv.bangumi.core_resource.resources.global_date
 import com.xiaoyv.bangumi.core_resource.resources.global_kind
 import com.xiaoyv.bangumi.core_resource.resources.global_search
 import com.xiaoyv.bangumi.core_resource.resources.global_sort
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_arrow_back
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_grid_view
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_line_style
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_search
 import com.xiaoyv.bangumi.core_resource.resources.subject_browser_month_unit
 import com.xiaoyv.bangumi.core_resource.resources.subject_browser_year_unit
 import com.xiaoyv.bangumi.core_resource.resources.type_path_browser
@@ -46,14 +46,13 @@ import com.xiaoyv.bangumi.shared.ui.component.dialog.alert.rememberAlertDialogSt
 import com.xiaoyv.bangumi.shared.ui.component.dialog.date.MonthPicker
 import com.xiaoyv.bangumi.shared.ui.component.layout.state.StateLayout
 import com.xiaoyv.bangumi.shared.ui.component.navigation.Screen
-import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.subjectBrowserSortTabs
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIconsMirrored
+import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import kotlinx.collections.immutable.toPersistentList
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 
 @Composable
@@ -109,14 +108,14 @@ private fun SubjectBrowserScreen(
                     IconButton(onClick = { onActionEvent(SubjectBrowserEvent.Action.OnChangeLayoutMode) }) {
                         uiState.data.run {
                             Icon(
-                                imageVector = if (param.ui.gridLayout) BgmIcons.LineStyle else BgmIcons.GridView,
+                                imageVector = if (param.ui.gridLayout) vectorResource(Res.drawable.ic_action_line_style) else vectorResource(Res.drawable.ic_action_grid_view),
                                 contentDescription = null
                             )
                         }
                     }
                     IconButton(onClick = { onUiEvent(SubjectBrowserEvent.UI.OnNavScreen(Screen.SearchInput())) }) {
                         Icon(
-                            imageVector = BgmIcons.Search,
+                            imageVector = vectorResource(Res.drawable.ic_action_search),
                             contentDescription = stringResource(Res.string.global_search)
                         )
                     }
@@ -125,7 +124,7 @@ private fun SubjectBrowserScreen(
                     {
                         IconButton(onClick = { onUiEvent(SubjectBrowserEvent.UI.OnNavUp) }) {
                             Icon(
-                                imageVector = BgmIconsMirrored.ArrowBack,
+                                imageVector = vectorResource(Res.drawable.ic_action_arrow_back),
                                 contentDescription = null
                             )
                         }

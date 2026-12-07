@@ -15,11 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Email
-import androidx.compose.material.icons.rounded.Menu
-import androidx.compose.material.icons.rounded.NotificationsActive
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
@@ -42,8 +37,14 @@ import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_edit
 import com.xiaoyv.bangumi.core_resource.resources.global_image
 import com.xiaoyv.bangumi.core_resource.resources.global_message
+import com.xiaoyv.bangumi.core_resource.resources.global_more
 import com.xiaoyv.bangumi.core_resource.resources.global_notification
 import com.xiaoyv.bangumi.core_resource.resources.global_settings
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_edit
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_mail
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_menu
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_notification
+import com.xiaoyv.bangumi.core_resource.resources.ic_section_settings
 import com.xiaoyv.bangumi.core_resource.resources.login_first_tip
 import com.xiaoyv.bangumi.features.main.tab.profile.business.ProfileEvent
 import com.xiaoyv.bangumi.features.main.tab.profile.business.ProfileState
@@ -73,11 +74,11 @@ import com.xiaoyv.bangumi.shared.ui.component.pager.BgmTabHorizontalPager
 import com.xiaoyv.bangumi.shared.ui.component.pager.rememberPagerState
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
 import com.xiaoyv.bangumi.shared.ui.platform.component.image.BlurImage
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.orbitmvi.orbit.compose.collectAsState
 import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpScrollState as rememberScrollState
@@ -150,7 +151,8 @@ private fun ProfileScreen(
                 ),
                 navigationIcon = {
                     DropMenuActionButton(
-                        imageVector = BgmIcons.Menu,
+                        iconPainter = painterResource(Res.drawable.ic_section_menu),
+                        iconContentDescription = stringResource(Res.string.global_more),
                         options = uiState.data.topBarMenu
                     ) { item ->
                         val target = if (sharedState.isLogin) {
@@ -171,7 +173,7 @@ private fun ProfileScreen(
                         content = {
                             IconButton(onClick = { onUiEvent(ProfileEvent.UI.OnNavScreen(Screen.Notification)) }) {
                                 Icon(
-                                    imageVector = BgmIcons.NotificationsActive,
+                                    painter = painterResource(Res.drawable.ic_section_notification),
                                     contentDescription = stringResource(Res.string.global_notification)
                                 )
                             }
@@ -187,7 +189,7 @@ private fun ProfileScreen(
                         content = {
                             IconButton(onClick = { onUiEvent(ProfileEvent.UI.OnNavScreen(Screen.MessageMain)) }) {
                                 Icon(
-                                    imageVector = BgmIcons.Email,
+                                    painter = painterResource(Res.drawable.ic_section_mail),
                                     contentDescription = stringResource(Res.string.global_message)
                                 )
                             }
@@ -196,7 +198,7 @@ private fun ProfileScreen(
                     Spacer(Modifier.width(ContentMarginHalf))
                     IconButton(onClick = { onUiEvent(ProfileEvent.UI.OnNavScreen(Screen.SettingsMain)) }) {
                         Icon(
-                            imageVector = BgmIcons.Settings,
+                            painter = painterResource(Res.drawable.ic_section_settings),
                             contentDescription = stringResource(Res.string.global_settings)
                         )
                     }
@@ -270,7 +272,8 @@ private fun ProfileScreenHeader(
                             .size(24.dp)
                             .background(MaterialTheme.colorScheme.surface, CircleShape)
                             .padding(4.dp),
-                        imageVector = BgmIcons.Edit,
+                        painter = painterResource(Res.drawable.ic_section_edit),
+                        tint = MaterialTheme.colorScheme.onSurface,
                         contentDescription = stringResource(Res.string.global_edit)
                     )
                 }

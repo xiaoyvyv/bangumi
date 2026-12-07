@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.icons.Icons
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
@@ -32,9 +31,6 @@ import org.koin.compose.KoinApplicationPreview
 import org.koin.dsl.ModuleDeclaration
 import org.koin.dsl.module
 
-val BgmIcons = Icons.Rounded
-val BgmDefaultIcons = Icons.Default
-val BgmIconsMirrored = Icons.AutoMirrored.Rounded
 
 private val lightScheme = lightColorScheme(
     primary = primaryLight,

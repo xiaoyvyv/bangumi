@@ -21,7 +21,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -200,6 +199,11 @@ fun InfoImage(
     textStyle: TextStyle = MaterialTheme.typography.bodyMedium.copy(color = Color.White),
     textPadding: Dp = ContentMarginHalf,
     textMaxLines: Int = 1,
+    textAutoSize: TextAutoSize? = TextAutoSize.StepBased(
+        minFontSize = 6.sp,
+        maxFontSize = textStyle.fontSize,
+        stepSize = 0.5.sp,
+    ),
     contentScale: ContentScale = ContentScale.Crop,
     alignment: Alignment = Alignment.TopCenter,
     shape: Shape = MaterialTheme.shapes.small,
@@ -231,13 +235,7 @@ fun InfoImage(
                 .padding(bottom = textPadding, top = textPadding * 3)
                 .align(Alignment.BottomCenter),
             text = text,
-            autoSize = remember(textStyle) {
-                TextAutoSize.StepBased(
-                    minFontSize = 6.sp,
-                    maxFontSize = textStyle.fontSize,
-                    stepSize = 0.5.sp,
-                )
-            },
+            autoSize = textAutoSize,
             style = textStyle,
             maxLines = textMaxLines,
             overflow = TextOverflow.Ellipsis,

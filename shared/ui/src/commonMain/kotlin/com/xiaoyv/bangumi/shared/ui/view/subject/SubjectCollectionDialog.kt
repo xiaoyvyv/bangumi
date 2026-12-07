@@ -19,11 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.automirrored.rounded.Undo
-import androidx.compose.material.icons.rounded.DeleteSweep
-import androidx.compose.material.icons.rounded.Done
-import androidx.compose.material.icons.rounded.FavoriteBorder
-import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -56,6 +51,11 @@ import com.xiaoyv.bangumi.core_resource.resources.global_clear
 import com.xiaoyv.bangumi.core_resource.resources.global_private
 import com.xiaoyv.bangumi.core_resource.resources.global_public
 import com.xiaoyv.bangumi.core_resource.resources.global_update
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_delete_sweep
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_done
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_favorite_border
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_undo
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_visibility
 import com.xiaoyv.bangumi.core_resource.resources.subject_comment_hint
 import com.xiaoyv.bangumi.core_resource.resources.subject_tag_hint
 import com.xiaoyv.bangumi.core_resource.resources.subject_tag_mine
@@ -78,13 +78,12 @@ import com.xiaoyv.bangumi.shared.ui.component.dialog.sheet.BottomSheetDialog
 import com.xiaoyv.bangumi.shared.ui.component.dialog.sheet.BottomSheetDialogState
 import com.xiaoyv.bangumi.shared.ui.component.text.BmgTextField
 import com.xiaoyv.bangumi.shared.ui.component.text.textFieldTransparentColors
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIconsMirrored
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 /**
  * 更新条目收藏弹窗
@@ -260,11 +259,11 @@ fun SubjectCollectionDialogContent(
         )
 
         val options = listOf(
-            CollectionType.WISH to BgmIcons.FavoriteBorder,
-            CollectionType.DONE to BgmIcons.Done,
-            CollectionType.DOING to BgmIcons.Visibility,
-            CollectionType.ASIDE to BgmIconsMirrored.Undo,
-            CollectionType.DROP to BgmIcons.DeleteSweep,
+            CollectionType.WISH to vectorResource(Res.drawable.ic_action_favorite_border),
+            CollectionType.DONE to vectorResource(Res.drawable.ic_action_done),
+            CollectionType.DOING to vectorResource(Res.drawable.ic_action_visibility),
+            CollectionType.ASIDE to vectorResource(Res.drawable.ic_action_undo),
+            CollectionType.DROP to vectorResource(Res.drawable.ic_action_delete_sweep),
         )
 
         SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {

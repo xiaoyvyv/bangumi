@@ -9,21 +9,22 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.xiaoyv.bangumi.core_resource.resources.Res
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_arrow_drop_down
 import com.xiaoyv.bangumi.features.subject.page.SubjectPageRoute
 import com.xiaoyv.bangumi.features.user.business.UserEvent
 import com.xiaoyv.bangumi.features.user.business.UserState
 import com.xiaoyv.bangumi.shared.core.types.CollectionType
 import com.xiaoyv.bangumi.shared.ui.component.chip.DropMenuChip
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import kotlinx.collections.immutable.toPersistentList
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun UserCollectionScreen(
@@ -50,7 +51,7 @@ fun UserCollectionScreen(
                     DropMenuChip(
                         options = TabTokens.subjectTypeFilters,
                         current = state.selectedSubjectType,
-                        trailingIcon = { Icon(BgmIcons.ArrowDropDown, contentDescription = null) },
+                        trailingIcon = { Icon(vectorResource(Res.drawable.ic_action_arrow_drop_down), contentDescription = null) },
                         onOptionClick = {
                             onActionEvent(UserEvent.Action.OnChangeSubjectTypeFilter(it.type))
                         }
@@ -61,7 +62,7 @@ fun UserCollectionScreen(
                             .map { it.copy(labelText = CollectionType.string(state.selectedSubjectType, it.type)) }
                             .toPersistentList(),
                         current = state.selectedCollectType,
-                        trailingIcon = { Icon(BgmIcons.ArrowDropDown, contentDescription = null) },
+                        trailingIcon = { Icon(vectorResource(Res.drawable.ic_action_arrow_drop_down), contentDescription = null) },
                         onOptionClick = {
                             onActionEvent(UserEvent.Action.OnChangeCollectionTypeFilter(it.type))
                         }

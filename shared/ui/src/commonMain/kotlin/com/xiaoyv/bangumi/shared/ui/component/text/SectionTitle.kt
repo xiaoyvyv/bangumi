@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.offset
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,9 +16,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_more_tag
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_keyboard_arrow_right
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIconsMirrored
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun SectionTitle(
@@ -66,7 +66,7 @@ fun SectionTitle(
                 )
             }
             Icon(
-                imageVector = BgmIconsMirrored.KeyboardArrowRight,
+                imageVector = vectorResource(Res.drawable.ic_action_keyboard_arrow_right),
                 contentDescription = stringResource(Res.string.global_more_tag),
                 tint = MaterialTheme.colorScheme.primary
             )

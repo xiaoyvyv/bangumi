@@ -10,9 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.rounded.BookmarkAdd
-import androidx.compose.material.icons.rounded.BookmarkAdded
-import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -38,6 +35,9 @@ import com.xiaoyv.bangumi.core_resource.resources.Res
 import com.xiaoyv.bangumi.core_resource.resources.global_all
 import com.xiaoyv.bangumi.core_resource.resources.global_bookmark
 import com.xiaoyv.bangumi.core_resource.resources.global_loading
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_bookmark_add
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_bookmark_added
+import com.xiaoyv.bangumi.core_resource.resources.ic_action_create
 import com.xiaoyv.bangumi.core_resource.resources.index_detail_collect_suffix
 import com.xiaoyv.bangumi.core_resource.resources.index_detail_created_label
 import com.xiaoyv.bangumi.core_resource.resources.index_detail_fav_suffix
@@ -71,12 +71,12 @@ import com.xiaoyv.bangumi.shared.ui.component.tab.rememberButtonTypeMenu
 import com.xiaoyv.bangumi.shared.ui.component.text.StarColor
 import com.xiaoyv.bangumi.shared.ui.kts.collectBaseSideEffect
 import com.xiaoyv.bangumi.shared.ui.platform.component.image.BlurImage
-import com.xiaoyv.bangumi.shared.ui.theme.BgmIcons
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.theme.PreviewColumn
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.drop
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.resources.vectorResource
 import org.orbitmvi.orbit.compose.collectAsState
 
 @Composable
@@ -155,14 +155,14 @@ private fun IndexDetailScreen(
                             }
                         ) {
                             Icon(
-                                imageVector = BgmIcons.Edit,
+                                imageVector = vectorResource(Res.drawable.ic_action_create),
                                 contentDescription = stringResource(Res.string.subject_action_more)
                             )
                         }
 
                         IconButton(onClick = { onActionEvent(IndexDetailEvent.Action.OnToggleBookmarkIndex) }) {
                             Icon(
-                                imageVector = if (uiState.data.index.isBookmarked) BgmIcons.BookmarkAdded else BgmIcons.BookmarkAdd,
+                                imageVector = if (uiState.data.index.isBookmarked) vectorResource(Res.drawable.ic_action_bookmark_added) else vectorResource(Res.drawable.ic_action_bookmark_add),
                                 contentDescription = stringResource(Res.string.global_bookmark),
                                 tint = if (uiState.data.index.isBookmarked) StarColor else LocalContentColor.current
                             )
