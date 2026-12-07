@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,8 +29,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -259,7 +258,6 @@ private fun FriendScreenItem(
 ) {
     ListItem(
         modifier = Modifier
-            .semantics { contentDescription = "user_item" }
             .clickable { onUiEvent(FriendEvent.UI.OnNavScreen(Screen.UserDetail(item.user.username))) }
             .fillMaxWidth()
             .padding(vertical = 4.dp),
@@ -270,16 +268,16 @@ private fun FriendScreenItem(
                 shape = MaterialTheme.shapes.small,
             )
         },
-        headlineContent = {
-            Text(
-                text = item.user.nickname,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                fontWeight = FontWeight.Medium,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
+        trailingContent = if (item.user.id == 0L) null else {
+            {
+                Text(
+                    text = "UID: ${item.user.id}",
+                    color = StarColor,
+                    style = MaterialTheme.typography.labelSmall
+                )
+            }
         },
+        overlineContent = COMPILED_CODE,
         supportingContent = if (item.user.sign.isBlank()) null else {
             {
                 Text(
@@ -291,15 +289,18 @@ private fun FriendScreenItem(
                 )
             }
         },
-        trailingContent = if (item.user.id == 0L) null else {
-            {
+        colors = COMPILED_CODE,
+        elevation = ListItemDefaults.elevation(COMPILED_CODE),
+        content = {
                 Text(
-                    text = "UID: ${item.user.id}",
-                    color = StarColor,
-                    style = MaterialTheme.typography.labelSmall
+                    text = item.user.nickname,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    fontWeight = FontWeight.Medium,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
-            }
-        }
+        },
     )
 }
 

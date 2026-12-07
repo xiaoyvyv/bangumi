@@ -61,7 +61,8 @@ fun rememberPagerState(
     onPageChange: (Int) -> Unit = {},
     pageCount: () -> Int,
 ): PagerState {
-    val pagerState = rememberPagerState(initialPage.coerceAtLeast(0), initialPageOffsetFraction, pageCount)
+    val pagerState =
+        rememberPagerState(initialPage.coerceAtLeast(0), initialPageOffsetFraction, pageCount)
     LaunchedEffect(Unit) {
         snapshotFlow { pagerState.currentPage }.collect {
             onPageChange(it)
@@ -97,9 +98,7 @@ fun <Key : Any> BgmTabHorizontalPager(
     Column(modifier = modifier.fillMaxSize()) {
         if (tabs.size > 1) {
             SecondaryScrollableTabRow(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .semantics { contentDescription = "scrollable_tab" },
+                modifier = Modifier.fillMaxWidth(),
                 selectedTabIndex = currentPage,
                 edgePadding = edgePadding,
                 divider = {},
@@ -121,8 +120,18 @@ fun <Key : Any> BgmTabHorizontalPager(
                                 val preTab = tabPositions.getOrNull(currentPage - 1)
 
                                 val targetWidth = when {
-                                    fraction > 0 -> lerp(currentTab.contentWidth, requireNotNull(nextTab).contentWidth, fraction)
-                                    fraction < 0 -> lerp(requireNotNull(preTab).contentWidth, currentTab.contentWidth, 1 + fraction)
+                                    fraction > 0 -> lerp(
+                                        currentTab.contentWidth,
+                                        requireNotNull(nextTab).contentWidth,
+                                        fraction
+                                    )
+
+                                    fraction < 0 -> lerp(
+                                        requireNotNull(preTab).contentWidth,
+                                        currentTab.contentWidth,
+                                        1 + fraction
+                                    )
+
                                     else -> currentTab.contentWidth
                                 }
 
@@ -216,7 +225,11 @@ fun <Key : Any> BgmTabHorizontalPager(
                 beyondViewportPageCount = beyondViewportPageCount,
                 key = key,
                 pageContent = { page ->
-                    CompositionLocalProvider(LocalScrollUpState provides scrollUpPagerState.pageState(page)) {
+                    CompositionLocalProvider(
+                        LocalScrollUpState provides scrollUpPagerState.pageState(
+                            page
+                        )
+                    ) {
                         pageContent(page)
                     }
                 }
@@ -284,7 +297,11 @@ fun <Key : Any> BgmChipHorizontalPager(
             userScrollEnabled = userScrollEnabled,
             beyondViewportPageCount = beyondViewportPageCount,
             pageContent = { page ->
-                CompositionLocalProvider(LocalScrollUpState provides scrollUpPagerState.pageState(page)) {
+                CompositionLocalProvider(
+                    LocalScrollUpState provides scrollUpPagerState.pageState(
+                        page
+                    )
+                ) {
                     pageContent(page)
                 }
             }

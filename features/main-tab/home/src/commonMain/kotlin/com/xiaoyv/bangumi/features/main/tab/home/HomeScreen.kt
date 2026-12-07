@@ -16,8 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -113,7 +111,10 @@ private fun HomeScreen(
                                 .align(Alignment.BottomStart),
                             text = "Online: " + uiState.data.onlineCount.toString(),
                             color = MaterialTheme.colorScheme.primary,
-                            style = MaterialTheme.typography.labelSmall.copy(fontSize = 6.sp, lineHeight = 6.sp),
+                            style = MaterialTheme.typography.labelSmall.copy(
+                                fontSize = 6.sp,
+                                lineHeight = 6.sp
+                            ),
                         )
                     }
                 },
@@ -149,9 +150,7 @@ private fun HomeScreenContent(
     onActionEvent: (HomeEvent.Action) -> Unit,
 ) {
     BgmTabHorizontalPager(
-        modifier = Modifier
-            .fillMaxSize()
-            .semantics { contentDescription = "home_main_pager" },
+        modifier = Modifier.fillMaxSize(),
         tabs = mainHomeTabs,
     ) {
         when (mainHomeTabs[it].type) {

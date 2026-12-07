@@ -17,6 +17,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
@@ -124,9 +125,9 @@ fun currentInDarkTheme(): Boolean {
 
 @Composable
 fun BgmAppTheme(
+    modifier: Modifier = Modifier,
     minWidthDp: Dp = 375.dp,
     darkTheme: Boolean = currentInDarkTheme(),
-    modifier: Modifier = Modifier,
     containerColor: Color? = MaterialTheme.colorScheme.background,
     content: @Composable BoxScope.() -> Unit,
 ) = MinWidthDensityProvider(minWidthDp) {
@@ -151,7 +152,9 @@ fun BgmAppTheme(
                 }
             ) {
                 Box(
-                    modifier = if (containerColor == null) modifier else modifier.background(containerColor),
+                    modifier = if (containerColor == null) modifier else modifier.background(
+                        containerColor
+                    ),
                     content = content
                 )
             }
@@ -167,22 +170,19 @@ fun MinWidthDensityProvider(
     minWidthDp: Dp,
     content: @Composable () -> Unit,
 ) {
+    val currentDensity = LocalDensity.current
+
     BoxWithConstraints {
-        val currentDensity = LocalDensity.current
-        val currentWidthDp = maxWidth
-        if (currentWidthDp < minWidthDp) {
-            val scale = currentWidthDp.value / minWidthDp.value
-            val targetDensity = Density(
+        val scale = if (maxWidth < minWidthDp) maxWidth.value / minWidthDp.value else 1f
+
+        val targetDensity = remember(currentDensity, scale) {
+            Density(
                 density = currentDensity.density * scale,
                 fontScale = currentDensity.fontScale,
             )
-
-            CompositionLocalProvider(LocalDensity provides targetDensity) {
-                content()
-            }
-        } else {
-            content()
         }
+
+        CompositionLocalProvider(LocalDensity provides targetDensity, content = content)
     }
 }
 

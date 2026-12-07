@@ -77,8 +77,8 @@ fun produceThumbHashImage(key: Any?): ImageBitmap? {
 @Composable
 fun StateImage(
     model: Any?,
-    contentDescription: String? = null,
     modifier: Modifier = Modifier,
+    contentDescription: String? = null,
     shape: Shape = RectangleShape,
     blurLoading: Boolean = true,
     transform: (State) -> State = DefaultTransform,
@@ -195,11 +195,11 @@ private fun ErrorImagePlaceholder() {
 @Composable
 fun InfoImage(
     model: Any?,
+    modifier: Modifier = Modifier,
     text: String? = null,
     textStyle: TextStyle = MaterialTheme.typography.bodyMedium.copy(color = Color.White),
     textPadding: Dp = ContentMarginHalf,
     textMaxLines: Int = 1,
-    modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Crop,
     alignment: Alignment = Alignment.TopCenter,
     shape: Shape = MaterialTheme.shapes.small,

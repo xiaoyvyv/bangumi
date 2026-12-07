@@ -1,5 +1,6 @@
 package com.xiaoyv.bangumi.features.sign.sign_in
 
+import OutputTransformation
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -53,14 +54,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -278,9 +276,7 @@ private fun SignInScreenContent(
                         verticalArrangement = Arrangement.spacedBy(18.dp),
                     ) {
                         OutlinedTextField(
-                            modifier = Modifier
-                                .semantics { contentDescription = "username" }
-                                .fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth(),
                             value = state.email,
                             onValueChange = { onActionEvent(SignInEvent.Action.OnEmailChange(it)) },
                             singleLine = true,
@@ -291,9 +287,7 @@ private fun SignInScreenContent(
                         )
 
                         OutlinedTextField(
-                            modifier = Modifier
-                                .semantics { contentDescription = "password" }
-                                .fillMaxWidth(),
+                            modifier = Modifier.fillMaxWidth(),
                             value = state.password,
                             onValueChange = { onActionEvent(SignInEvent.Action.OnPasswordChange(it)) },
                             singleLine = true,
@@ -302,7 +296,7 @@ private fun SignInScreenContent(
                                 imeAction = ImeAction.Next,
                                 keyboardType = KeyboardType.Password
                             ),
-                            visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                            visualTransformation = if (passwordVisible) OutputTransformation.None else PasswordVisualTransformation(),
                             placeholder = { Text(text = stringResource(Res.string.global_password)) },
                             label = { Text(text = stringResource(Res.string.login_password)) },
                             trailingIcon = {

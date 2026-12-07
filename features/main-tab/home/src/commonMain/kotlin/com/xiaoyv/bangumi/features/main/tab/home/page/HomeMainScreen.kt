@@ -9,19 +9,18 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -31,9 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.xiaoyv.bangumi.core_resource.resources.Res
@@ -47,6 +43,7 @@ import com.xiaoyv.bangumi.shared.core.mvi.UiState
 import com.xiaoyv.bangumi.shared.core.types.FeatureType
 import com.xiaoyv.bangumi.shared.core.types.SubjectSortBrowserType
 import com.xiaoyv.bangumi.shared.core.types.SubjectType
+import com.xiaoyv.bangumi.shared.core.utils.clickWithoutRipped
 import com.xiaoyv.bangumi.shared.data.model.request.list.subject.SubjectBrowserBody
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.ComposeHomepageCard
 import com.xiaoyv.bangumi.shared.data.model.response.bgm.subject.ComposeSubjectRelation
@@ -59,11 +56,11 @@ import com.xiaoyv.bangumi.shared.ui.component.scroll.rememberScrollUpLazyListSta
 import com.xiaoyv.bangumi.shared.ui.component.space.LayoutGridWidth
 import com.xiaoyv.bangumi.shared.ui.component.text.SectionTitle
 import com.xiaoyv.bangumi.shared.ui.composition.TabTokens.mainHomeActions
-import com.xiaoyv.bangumi.shared.ui.kts.isExtraSmallScreen
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMargin
 import com.xiaoyv.bangumi.shared.ui.theme.ContentMarginHalf
 import com.xiaoyv.bangumi.shared.ui.view.subject.SubjectCardItem
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -89,9 +86,7 @@ fun HomeMainScreen(
         onRefresh = { onActionEvent(HomeEvent.Action.OnRefresh(it)) },
     ) { state ->
         LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .semantics { contentDescription = "home_main_list" },
+            modifier = Modifier.fillMaxSize(),
             state = rememberScrollUpLazyListState(),
             verticalArrangement = Arrangement.spacedBy(ContentMarginHalf)
         ) {
@@ -150,13 +145,12 @@ fun HomeMainAction(
     onUiEvent: (HomeEvent.UI) -> Unit,
     onActionEvent: (HomeEvent.Action) -> Unit,
 ) {
-    val space = if (isExtraSmallScreen) 16.dp else 24.dp
     val scope = rememberCoroutineScope()
 
     AdaptiveGrid(
-        minColumnWidth = 50.dp,
-        horizontalSpacing = space,
-        fixedColumnCount = if (isExtraSmallScreen) 5 else null,
+        minColumnWidth = 56.dp,
+        horizontalSpacing = ContentMarginHalf,
+        verticalSpacing = ContentMarginHalf,
         modifier = Modifier
             .fillMaxWidth()
             .padding(ContentMargin),
@@ -164,81 +158,102 @@ fun HomeMainAction(
         mainHomeActions.forEach {
             val label = stringResource(it.label)
 
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(ContentMarginHalf)
-            ) {
-                OutlinedCard(
-                    modifier = Modifier
-                        .semantics { contentDescription = label }
-                        .fillMaxWidth()
-                        .aspectRatio(1f),
-                    shape = MaterialTheme.shapes.large,
-                    onClick = {
-                        when (it.type) {
-                            FeatureType.TYPE_DETECT_ANIME -> onUiEvent(
-                                HomeEvent.UI.OnNavScreen(Screen.DetectImage(type = DetectType.SOURCE))
-                            )
+            HomeActionItem(
+                icon = it.icon,
+                label = label,
+                onClick = {
+                    when (it.type) {
+                        FeatureType.TYPE_DETECT_ANIME -> onUiEvent(
+                            HomeEvent.UI.OnNavScreen(Screen.DetectImage(type = DetectType.SOURCE))
+                        )
 
-                            FeatureType.TYPE_DETECT_CHARACTER -> onUiEvent(
-                                HomeEvent.UI.OnNavScreen(Screen.DetectImage(type = DetectType.CHARACTER))
-                            )
+                        FeatureType.TYPE_DETECT_CHARACTER -> onUiEvent(
+                            HomeEvent.UI.OnNavScreen(Screen.DetectImage(type = DetectType.CHARACTER))
+                        )
 
-                            FeatureType.TYPE_ALMANAC -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.Almanac))
-                            FeatureType.TYPE_PIXIV -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.PixivMain))
-                            FeatureType.TYPE_SUBJECT_BROWSER -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.SubjectBrowser()))
-                            FeatureType.TYPE_TAG -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.TagDetail()))
-                            FeatureType.TYPE_SCHEDULE -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.Calendar(true)))
-                            FeatureType.TYPE_RANK -> scope.launch {
-                                onUiEvent(
-                                    HomeEvent.UI.OnNavScreen(
-                                        Screen.SubjectBrowser(
-                                            body = SubjectBrowserBody(
-                                                sort = SubjectSortBrowserType.RANK,
-                                                subjectType = SubjectType.ANIME,
-                                                hideSortFilter = true
-                                            ),
-                                            title = getString(Res.string.global_rank),
-                                        )
+                        FeatureType.TYPE_ALMANAC -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.Almanac))
+                        FeatureType.TYPE_PIXIV -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.PixivMain))
+                        FeatureType.TYPE_SUBJECT_BROWSER -> onUiEvent(
+                            HomeEvent.UI.OnNavScreen(
+                                Screen.SubjectBrowser()
+                            )
+                        )
+
+                        FeatureType.TYPE_TAG -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.TagDetail()))
+                        FeatureType.TYPE_SCHEDULE -> onUiEvent(
+                            HomeEvent.UI.OnNavScreen(
+                                Screen.Calendar(
+                                    true
+                                )
+                            )
+                        )
+
+                        FeatureType.TYPE_RANK -> scope.launch {
+                            onUiEvent(
+                                HomeEvent.UI.OnNavScreen(
+                                    Screen.SubjectBrowser(
+                                        body = SubjectBrowserBody(
+                                            sort = SubjectSortBrowserType.RANK,
+                                            subjectType = SubjectType.ANIME,
+                                            hideSortFilter = true
+                                        ),
+                                        title = getString(Res.string.global_rank),
                                     )
                                 )
-                            }
-
-                            FeatureType.TYPE_TRACKING -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.Tracking))
-                            FeatureType.TYPE_NEWEST -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.Newest))
-                            FeatureType.TYPE_DOLLARS -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.Dollars))
-                            FeatureType.TYPE_TIMELINE -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.Timeline))
-                            FeatureType.TYPE_RAKUEN -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.RaKuen))
-                            FeatureType.TYPE_MAGNET -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.Garden()))
+                            )
                         }
+
+                        FeatureType.TYPE_TRACKING -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.Tracking))
+                        FeatureType.TYPE_NEWEST -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.Newest))
+                        FeatureType.TYPE_DOLLARS -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.Dollars))
+                        FeatureType.TYPE_TIMELINE -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.Timeline))
+                        FeatureType.TYPE_RAKUEN -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.RaKuen))
+                        FeatureType.TYPE_MAGNET -> onUiEvent(HomeEvent.UI.OnNavScreen(Screen.Garden()))
                     }
-                ) {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            modifier = Modifier
-                                .fillMaxSize(1f / 1.5f)
-                                .background(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.shapes.large)
-                                .padding(8.dp),
-                            painter = painterResource(it.icon),
-                            contentDescription = label,
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                }
-                Text(
-                    text = label,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.Normal,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
+                },
+            )
         }
+    }
+}
+
+
+@Composable
+private fun HomeActionItem(
+    icon: DrawableResource,
+    label: String,
+    onClick: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickWithoutRipped(onClick = onClick)
+            .padding(vertical = ContentMarginHalf),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(ContentMarginHalf),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(48.dp)
+                .background(
+                    MaterialTheme.colorScheme.secondaryContainer,
+                    MaterialTheme.shapes.medium
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painter = painterResource(icon),
+                contentDescription = null,
+                modifier = Modifier.size(24.dp),
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        }
+        Text(
+            text = label,
+            color = MaterialTheme.colorScheme.onSurface,
+            style = MaterialTheme.typography.labelMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -269,9 +284,7 @@ fun HomeMainCalendar(
         )
 
         LazyRow(
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics { contentDescription = "calendar_card_row_today" },
+            modifier = Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(ContentMargin, ContentMarginHalf),
             horizontalArrangement = Arrangement.spacedBy(ContentMargin)
         ) {
@@ -281,9 +294,7 @@ fun HomeMainCalendar(
                 contentType = { CONTENT_TYPE_CALENDAR_ITEM }
             ) {
                 SubjectCardItem(
-                    modifier = Modifier
-                        .width(LayoutGridWidth)
-                        .semantics { contentDescription = "calendar_card_item" },
+                    modifier = Modifier.width(LayoutGridWidth),
                     display = remember(it.subject.id) { ComposeSubjectRelation(it.subject) },
                     maxLine = 1,
                     onClick = { onUiEvent(HomeEvent.UI.OnNavScreen(Screen.SubjectDetail(it.subject.id))) },
@@ -302,9 +313,7 @@ fun HomeMainCalendar(
         )
 
         LazyRow(
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics { contentDescription = "calendar_card_row_tomorrow" },
+            modifier = Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(ContentMargin, ContentMarginHalf),
             horizontalArrangement = Arrangement.spacedBy(ContentMargin)
         ) {
@@ -314,9 +323,7 @@ fun HomeMainCalendar(
                 contentType = { CONTENT_TYPE_CALENDAR_ITEM }
             ) {
                 SubjectCardItem(
-                    modifier = Modifier
-                        .width(LayoutGridWidth)
-                        .semantics { contentDescription = "calendar_card_item" },
+                    modifier = Modifier.width(LayoutGridWidth),
                     display = remember(it.subject.id) { ComposeSubjectRelation(it.subject) },
                     maxLine = 1,
                     onClick = { onUiEvent(HomeEvent.UI.OnNavScreen(Screen.SubjectDetail(it.subject.id))) },
@@ -354,9 +361,7 @@ fun HomeMainOverview(
         )
 
         LazyRow(
-            modifier = Modifier
-                .fillMaxWidth()
-                .semantics { contentDescription = "overview_card_row" },
+            modifier = Modifier.fillMaxWidth(),
             contentPadding = PaddingValues(ContentMargin, ContentMarginHalf),
             horizontalArrangement = Arrangement.spacedBy(ContentMargin)
         ) {
@@ -366,9 +371,7 @@ fun HomeMainOverview(
                 contentType = { CONTENT_TYPE_OVERVIEW_ITEM }
             ) {
                 SubjectCardItem(
-                    modifier = Modifier
-                        .width(LayoutGridWidth)
-                        .semantics { contentDescription = "overview_card_item" },
+                    modifier = Modifier.width(LayoutGridWidth),
                     display = remember(it.id) { ComposeSubjectRelation(it) },
                     maxLine = 1,
                     onClick = { onUiEvent(HomeEvent.UI.OnNavScreen(Screen.SubjectDetail(it.id))) },
