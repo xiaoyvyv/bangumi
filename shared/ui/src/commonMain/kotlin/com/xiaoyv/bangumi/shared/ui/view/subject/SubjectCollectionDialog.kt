@@ -103,7 +103,6 @@ fun SubjectCollectionDialog(
         modifier = Modifier.fillMaxWidth(),
         state = state,
         sheetGesturesEnabled = scrollTop == 0,
-        contentWindowInsets = { WindowInsets() },
     ) {
 
         SubjectCollectionDialogContent(
