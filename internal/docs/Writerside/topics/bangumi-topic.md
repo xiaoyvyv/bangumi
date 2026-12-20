@@ -10,7 +10,11 @@ Bangumi for Android 是由 xiaoyvyv 维护的开源第三方客户端，与 Bang
 
 打开小组话题、时间线或回复旁的更多菜单，选择“举报”，核对举报对象并选择原因。选择“其他”时请填写说明。提交需要登录。请勿在说明中填写密码、Cookie 或令牌。
 
+登录后可从其他用户主页的更多菜单进入“屏蔽管理”，确认屏蔽或解除屏蔽。操作会同步到 Bangumi 的绝交列表。
+
 ## 账号与隐私
+
+Android 的“设置”里有两个独立开关，分别控制使用情况分析和崩溃报告。两项默认关闭。关闭崩溃报告后请重新启动应用。
 
 请查看[隐私政策](bangumi-topic-privacy.md)和[用户协议](bangumi-topic-argument.md)。应用设置中也可以打开这两份文档。隐私请求和内容安全反馈请联系 [wanghuaiyv@gmail.com](mailto:wanghuaiyv@gmail.com)。
 
