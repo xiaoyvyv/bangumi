@@ -1,6 +1,11 @@
 name: Build documentation
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'internal/docs/Writerside/**'
+      - '.github/workflows/build-docs.yml'
   schedule:
     # GitHub Actions cron uses UTC: 21:00 UTC is 05:00 in Asia/Shanghai.
     - cron: '0 21 * * *'
@@ -99,6 +104,18 @@ jobs:
 
       - name: Unzip artifact
         run: unzip -O UTF-8 -qq "artifacts/${{ needs.build.outputs.artifact }}" -d dir
+
+      - name: Verify policy pages and preserve legacy links
+        run: |
+          set -eu
+          mkdir -p dir/lib-doc/build
+          for page in bangumi-topic-privacy bangumi-topic-argument; do
+            grep -q 'wanghuaiyv@gmail.com' "dir/$page.html"
+          done
+          for pair in starter:privacy argument:argument; do
+            target="../../bangumi-topic-${pair#*:}.html"
+            printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=%s"><a href="%s">查看最新版</a>\n' "$target" "$target" > "dir/lib-doc/build/${pair%:*}.html"
+          done
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
