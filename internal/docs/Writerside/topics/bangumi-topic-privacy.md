@@ -31,7 +31,7 @@ Bangumi for Android（Bangumi App，包名 `com.xiaoyv.bangumi`）由 xiaoyvyv �
 
 你可在客户端或 [Bangumi](https://bgm.tv/) 管理资料、收藏和已发布内容。在应用中退出登录可停止使用当前会话。可通过 Android 的应用信息页面清除缓存或存储，另行删除导出文件和备份。清除存储会同时移除本地偏好及同意记录。
 
-本客户端不另设开发者账号，无法注销站点账号。请参阅[账号与数据删除申请](bangumi-topic-account.md)联系 Bangumi 站点。是否能够注销及实际处理范围由站点决定。Pixiv 账号请在 [Pixiv](https://www.pixiv.net/) 管理。仅退出登录或卸载客户端不会删除站点账号和公开内容。
+本客户端不另设开发者账号，无法注销站点账号。可通过[站务论坛](https://bgm.tv/group/forum)向 Bangumi 站点提出申请。请先查看[账号与数据删除申请](bangumi-topic-account.md)，切勿在公开帖子中提供敏感信息。是否能够注销及实际处理范围由站点决定。Pixiv 账号请在 [Pixiv](https://www.pixiv.net/) 管理。仅退出登录或卸载客户端不会删除站点账号和公开内容。
 
 如需查询、更正、删除开发者持有的信息或撤回同意，请联系 [wanghuaiyv@gmail.com](mailto:wanghuaiyv@gmail.com)，注明服务、请求类型及必要的识别信息。请勿发送密码或令牌。我们可能需要核实身份。撤回后可停止使用并清除本地数据。
 
