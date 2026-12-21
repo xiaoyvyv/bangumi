@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Bangumi</string>
+    <string name="label_detect_subject">识别番剧来源</string>
+    <string name="label_detect_character">识别动漫人物</string>
 </resources>
