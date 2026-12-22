@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bangumi</string>
+    <string name="label_detect_subject">Identify anime source</string>
+    <string name="label_detect_character">Identify anime character</string>
+</resources>
