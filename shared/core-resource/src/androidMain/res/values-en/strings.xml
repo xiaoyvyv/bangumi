@@ -142,7 +142,7 @@
     <string name="global_music">Music</string>
     <string name="global_topic">Topic</string>
     <string name="message_topic_hint">Enter a topic</string>
-    <string name="global_sort">Sort</string>
+    <string name="global_sort">Sort:</string>
     <string name="global_sort_match">Relevance</string>
     <string name="global_sort_bookmark">Collectors</string>
     <string name="global_sort_rank">Rank</string>
@@ -156,7 +156,7 @@
     <string name="global_on">On</string>
     <string name="global_off">Off</string>
     <string name="global_all">All</string>
-    <string name="global_date">Date</string>
+    <string name="global_date">Date:</string>
     <string name="global_rating">Rating</string>
     <string name="global_rank_no">Rank</string>
     <string name="global_ep_cnt">%1$s episodes</string>
@@ -189,7 +189,7 @@
     <string name="global_mono">People</string>
     <string name="global_more_tag">More &gt;&gt;</string>
     <string name="global_input_right_link">Please enter a valid link</string>
-    <string name="global_kind">Category</string>
+    <string name="global_kind">Category:</string>
     <string name="global_staff">Position</string>
     <string name="global_help">Help</string>
     <string name="global_collection">Collection</string>
@@ -948,7 +948,7 @@
     <string name="index_page_item_replies">%1$d replies</string>
     <string name="index_page_item_updated">Updated %1$s</string>
     <string name="home_logged_in">Logged in</string>
-    <string name="home_recent_featured_prefix">Recently featured</string>
+    <string name="home_recent_featured_prefix">Recently featured:\u0020</string>
     <string name="tracking_doing_count">%1$d people watching</string>
     <string name="tracking_ep_all_watched">Mark all as watched</string>
     <string name="tracking_chap_all_completed">Mark all as read</string>
