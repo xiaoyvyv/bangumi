@@ -897,7 +897,7 @@
     <string name="type_feature_tag">Tags</string>
     <string name="type_feature_pixiv">Pixiv</string>
     <string name="type_feature_subject_browser">Browse</string>
-    <string name="type_feature_pm">Messages</string>
+    <string name="type_feature_pm">DMs</string>
     <string name="type_mono_query_collect">Collections</string>
     <string name="type_mono_query_comment">Comments</string>
     <string name="type_mono_query_dateline">Date</string>
