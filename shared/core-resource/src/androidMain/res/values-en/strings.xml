@@ -528,7 +528,7 @@
     <string name="title_timeline">Time Capsule</string>
     <string name="title_media">Rankings</string>
     <string name="title_process">Progress</string>
-    <string name="title_super">Forum</string>
+    <string name="title_super">Community</string>
     <string name="title_profile">Me</string>
     <string name="sign_up_title">Create a Bangumi account</string>
     <string name="sign_up_btn">Sign up</string>
@@ -602,7 +602,7 @@
     <string name="media_save_summary">%d want to %1$s / %d have %1$s / %d are %1$s / %d on hold / %d dropped</string>
     <string name="robot_title">Forum mascot</string>
     <string name="blog_title">Blog</string>
-    <string name="super_title">Forum</string>
+    <string name="super_title">Community</string>
     <string name="foreground_notification_channel_name">Foreground service notifications</string>
     <string name="foreground_notification_title">%1$s running</string>
     <string name="foreground_notification_text">Tap to open the home page</string>
@@ -892,7 +892,7 @@
     <string name="type_feature_hidden">Hidden</string>
     <string name="type_feature_profile">Me</string>
     <string name="type_feature_timeline">Timeline</string>
-    <string name="type_feature_rakuen">Forum</string>
+    <string name="type_feature_rakuen">Community</string>
     <string name="type_feature_magnet">Resources</string>
     <string name="type_feature_tag">Tags</string>
     <string name="type_feature_pixiv">Pixiv</string>
