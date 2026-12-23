@@ -142,7 +142,7 @@
     <string name="global_music">Music</string>
     <string name="global_topic">Topic</string>
     <string name="message_topic_hint">Enter a topic</string>
-    <string name="global_sort">Sort</string>
+    <string name="global_sort">Sort:</string>
     <string name="global_sort_match">Relevance</string>
     <string name="global_sort_bookmark">Collectors</string>
     <string name="global_sort_rank">Rank</string>
@@ -156,7 +156,7 @@
     <string name="global_on">On</string>
     <string name="global_off">Off</string>
     <string name="global_all">All</string>
-    <string name="global_date">Date</string>
+    <string name="global_date">Date:</string>
     <string name="global_rating">Rating</string>
     <string name="global_rank_no">Rank</string>
     <string name="global_ep_cnt">%1$s episodes</string>
@@ -189,7 +189,7 @@
     <string name="global_mono">People</string>
     <string name="global_more_tag">More &gt;&gt;</string>
     <string name="global_input_right_link">Please enter a valid link</string>
-    <string name="global_kind">Category</string>
+    <string name="global_kind">Category:</string>
     <string name="global_staff">Position</string>
     <string name="global_help">Help</string>
     <string name="global_collection">Collection</string>
@@ -467,7 +467,7 @@
     <string name="subject_standard_deviation">Standard deviation: %1$s</string>
     <string name="subject_standard_deviation_tip">A larger standard deviation means ratings are more spread out and less representative.\n\nσ &lt; 1.2: Viewers largely agree\n1.2 ≤ σ &lt; 1.8: Reasonable disagreement\nσ ≥ 1.8: Strong polarization</string>
     <string name="subject_score_empty">No ratings yet</string>
-    <string name="subject_score_format">%1$s% (%2$d people)</string>
+    <string name="subject_score_format" formatted="false">%1$s% (%2$d people)</string>
     <string name="subject_track_input_disable_tip">Tap a cell to use the "Watched" action to make batch changes.</string>
     <string name="episode_action_done">Watched</string>
     <string name="episode_action_skip_to">Mark up to here as watched</string>
@@ -599,7 +599,7 @@
     <string name="media_detail_title">Media details</string>
     <string name="media_save_tip">I %1$s this %2$s</string>
     <string name="media_save_click">Tap to add this %1$s to your collection</string>
-    <string name="media_save_summary">%d want to %1$s / %d have %1$s / %d are %1$s / %d on hold / %d dropped</string>
+    <string name="media_save_summary">%2$d want to %1$s / %3$d have %1$s / %4$d are %1$s / %5$d on hold / %6$d dropped</string>
     <string name="robot_title">Forum mascot</string>
     <string name="blog_title">Blog</string>
     <string name="super_title">Rakuen</string>
@@ -631,11 +631,11 @@
     <string name="syncer_database_not_install">Index database: Not installed</string>
     <string name="syncer_database_installed">Index database: Installed</string>
     <string name="syncer_bgm_data">Fetching your Bangumi collection</string>
-    <string name="syncer_bgm_data_format">Fetching your Bangumi collection: %d/%d</string>
+    <string name="syncer_bgm_data_format">Fetching your Bangumi collection: %1$d/%2$d</string>
     <string name="syncer_platform_data">Loading platform collection</string>
-    <string name="syncer_platform_data_format_wish">%1$s planned titles: %d/%d</string>
-    <string name="syncer_platform_data_format_doing">%1$s currently watching: %d/%d</string>
-    <string name="syncer_platform_data_format_done">%1$s completed titles: %d/%d</string>
+    <string name="syncer_platform_data_format_wish">%1$s planned titles: %2$d/%3$d</string>
+    <string name="syncer_platform_data_format_doing">%1$s currently watching: %2$d/%3$d</string>
+    <string name="syncer_platform_data_format_done">%1$s completed titles: %2$d/%3$d</string>
     <string name="syncer_bilibili_title">Bilibili sync</string>
     <string name="syncer_bilibili_id">Enter your Bilibili ID</string>
     <string name="syncer_dou_ban_title">Douban sync</string>
@@ -948,7 +948,7 @@
     <string name="index_page_item_replies">%1$d replies</string>
     <string name="index_page_item_updated">Updated %1$s</string>
     <string name="home_logged_in">Logged in</string>
-    <string name="home_recent_featured_prefix">Recently featured</string>
+    <string name="home_recent_featured_prefix">Recently featured:\u0020</string>
     <string name="tracking_doing_count">%1$d people watching</string>
     <string name="tracking_ep_all_watched">Mark all as watched</string>
     <string name="tracking_chap_all_completed">Mark all as read</string>
