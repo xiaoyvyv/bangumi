@@ -126,7 +126,7 @@
     <string name="global_agree">Accept</string>
     <string name="global_ignore">Ignore</string>
     <string name="global_character">Character</string>
-    <string name="global_person">Person</string>
+    <string name="global_person">People</string>
     <string name="global_blog">Blog</string>
     <string name="global_group">Group</string>
     <string name="global_unread">Unread</string>
@@ -137,7 +137,7 @@
     <string name="global_anime">Anime</string>
     <string name="global_game">Game</string>
     <string name="global_comments_cnt">%1$d discussions</string>
-    <string name="global_real">Real life</string>
+    <string name="global_real">Live-action</string>
     <string name="global_tag">Tag</string>
     <string name="global_music">Music</string>
     <string name="global_topic">Topic</string>
@@ -152,7 +152,7 @@
     <string name="global_sort_date">Release date</string>
     <string name="global_sort_update">Date added</string>
     <string name="global_sort_rate">Score</string>
-    <string name="global_nsfw">NSFW</string>
+    <string name="global_nsfw">NSFW:</string>
     <string name="global_on">On</string>
     <string name="global_off">Off</string>
     <string name="global_all">All</string>
@@ -160,7 +160,7 @@
     <string name="global_rating">Rating</string>
     <string name="global_rank_no">Rank</string>
     <string name="global_ep_cnt">%1$s episodes</string>
-    <string name="global_type">Type</string>
+    <string name="global_type">Type:</string>
     <string name="global_unknown">Unknown</string>
     <string name="global_refresh">Refresh</string>
     <string name="global_tip">Tip</string>
@@ -224,8 +224,8 @@
     <string name="global_hot_group">🔥 Popular groups</string>
     <string name="global_master">Topic creator</string>
     <string name="global_turnstile">Security check</string>
-    <string name="global_match">Match</string>
-    <string name="global_show_summary">Overview</string>
+    <string name="global_match">Match:</string>
+    <string name="global_show_summary">Overview:</string>
     <string name="global_inbox">Inbox</string>
     <string name="global_outbox">Outbox</string>
     <string name="global_self">Me</string>
@@ -235,7 +235,7 @@
     <string name="global_public">Public</string>
     <string name="global_private">Friends only</string>
     <string name="global_update">Update</string>
-    <string name="global_layout">Layout</string>
+    <string name="global_layout">Layout:</string>
     <string name="global_list">List</string>
     <string name="global_grid">Grid</string>
     <string name="global_show">Show</string>
@@ -580,7 +580,7 @@
     <string name="publish_add_subject_hint">Enter a title to search automatically</string>
     <string name="publish_add_tag">Add tag</string>
     <string name="publish_attach_subject_cannot_remove">This title cannot be removed~</string>
-    <string name="publish_tag_tip">To have your blog post appear in a channel\u0027s blog roundup on Bangumi, simply add one of these tags: Anime / Books / Music / Games / Real Life.</string>
+    <string name="publish_tag_tip">To have your blog post appear in a channel\u0027s blog roundup on Bangumi, simply add one of these tags: Anime / Books / Music / Games / Live-action.</string>
     <string name="topic_title">Details</string>
     <string name="topic_list_title">Discussion list</string>
     <string name="topic_list_all">All site discussions</string>
